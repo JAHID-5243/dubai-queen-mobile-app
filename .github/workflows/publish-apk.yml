@@ -1,0 +1,81 @@
+name: Publish APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "dubai-queen-mobile-app.zip"
+      - ".github/workflows/publish-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract source zip and publish it to the repo
+        run: |
+          if [ -f dubai-queen-mobile-app.zip ]; then
+            rm -rf /tmp/extracted && mkdir -p /tmp/extracted
+            unzip -o -q dubai-queen-mobile-app.zip -d /tmp/extracted
+            SRC=/tmp/extracted
+            if [ ! -f "$SRC/gradlew" ] && [ ! -f "$SRC/settings.gradle" ] && [ ! -f "$SRC/settings.gradle.kts" ]; then
+              INNER=$(find /tmp/extracted -maxdepth 2 -name gradlew -o -maxdepth 2 -name settings.gradle -o -maxdepth 2 -name settings.gradle.kts | head -n 1)
+              if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
+            fi
+            echo "Source root: $SRC"
+            ls -la "$SRC"
+            rsync -a --exclude '.git' "$SRC"/ ./
+            rm -f dubai-queen-mobile-app.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Publish Dubai Queen mobile app source"
+              git push
+            fi
+          fi
+          ls -la
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          GRADLEW=$(find . -maxdepth 3 -name gradlew | head -n 1)
+          if [ -z "$GRADLEW" ]; then echo "gradlew not found"; find . -maxdepth 3 | head -n 100; exit 1; fi
+          ROOT=$(dirname "$GRADLEW")
+          echo "Gradle root: $ROOT"
+          cd "$ROOT"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+          APK=$(find . -path '*/outputs/apk/*' -name '*.apk' | head -n 1)
+          if [ -z "$APK" ]; then echo "APK not found"; exit 1; fi
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "$APK" "$GITHUB_WORKSPACE/dist/DubaiQueen-v1.0.apk"
+          ls -lh "$GITHUB_WORKSPACE/dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DubaiQueen-v1.0-apk
+          path: dist/DubaiQueen-v1.0.apk
+
+      - name: Publish GitHub Release v1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 dist/DubaiQueen-v1.0.apk --clobber
+          else
+            gh release create v1.0 dist/DubaiQueen-v1.0.apk --title "Dubai Queen v1.0" --notes "Dubai Queen mobile app v1.0. Download DubaiQueen-v1.0.apk and install it on Android."
+          fi
