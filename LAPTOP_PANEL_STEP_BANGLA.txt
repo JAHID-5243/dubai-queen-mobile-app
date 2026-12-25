@@ -1,0 +1,40 @@
+Warehouse Panel laptop-এ কেমনে দেখবে — step by step
+====================================================
+
+দুইভাবে খোলা যাবে:
+
+রাস্তা ১ — Internet link দিয়ে (সবচেয়ে সহজ, GitHub Pages):
+1. Panel file pack-এর ভিতরে docs/warehouse/index.html রাখা আছে।
+2. Repo publish হওয়ার পর GitHub-এ repo → Settings → Pages →
+   Source: Deploy from a branch → Branch: main, Folder: /docs → Save।
+3. কিছুক্ষণ পর link হবে:
+   https://jahid-5243.github.io/dubai-queen-mobile-app/warehouse/
+4. Laptop-এর Chrome-এ ওই link খুলো → admin email/password দিয়ে Login।
+   (আগে SECURITY_STEP_BANGLA.txt অনুযায়ী নিজেকে admin বানাতে হবে)
+
+রাস্তা ২ — Laptop-এর file দিয়ে (internet link ছাড়া):
+1. Dubai_Queen_Warehouse_Panel.html file-টা laptop-এ copy করো।
+2. File-টাতে double click করো — Chrome-এ খুলবে।
+3. Admin login করো। (Order আসতে internet লাগবে)
+
+Admin account কেমনে খুলবে:
+1. Mobile app-এ 👤 Account → email, password, নাম, mobile দাও।
+2. Account type: Staff বেছে নাও → "নতুন Account খোলো"।
+3. তারপর Firebase console-এ নিজের UID admins list-এ true দাও
+   (SECURITY_STEP_BANGLA.txt-এর "Admin বানানো" অংশ)।
+4. GM-এর জন্যও একইভাবে আলাদা account + admins-এ true।
+
+PyCharm run অবস্থায় থাকলে কি করবে:
+1. PyCharm-এ exam project-এর main.py Run ▶ চাপ দাও।
+2. নিচে console-এ link আসবে, browser নিজে খুলবে।
+3. ওই page থেকে Customer Shop / Warehouse Panel / Invoice Print বেছে নাও।
+4. বন্ধ করতে PyCharm console-এর লাল ⏹ Stop button চাপ দাও।
+   (PyCharm বন্ধ না করলেও panel আলাদা tab-এ চলবে)
+
+Order এলে কি দেখবে:
+1. Customer mobile app থেকে order করলে Warehouse panel-এ order আসবে।
+2. Invoice photo-র format-এই দেখাবে — TAX INVOICE, table, VAT, total।
+3. 🖨 Print Invoice চাপ দিলে printer-এ A4 print হবে।
+4. Trading/Freelancer pending থাকলে Approve button দেখাবে।
+5. Driver-এর জন্য উপরে invoice/customer/shop নাম লিখে Search —
+   location link পাওয়া যাবে।

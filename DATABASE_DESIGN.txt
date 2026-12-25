@@ -22,3 +22,8 @@ Payment: COD only. Card pore.
 Firebase Rules-e dubaiqueen path-er jonno auth lagbe - parent/Jahid console-e rules
 check na korle order server-e nao jete pare (phone queue-te thakbe). Rules suggestion:
 "dubaiqueen": { ".read": "auth != null", ".write": "auth != null" }
+
+v3.0 Security: dubaiqueen/admins/{uid}=true sudhu console theke. Customer
+nijer users/orders chara kichu dekhte parbe na, total/items bodlate parbe na,
+Trading/Freelancer nije approved hote parbe na. Rules: SECURITY_RULES.json,
+step: SECURITY_STEP_BANGLA.txt. Sob FREE, payment option na.

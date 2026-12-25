@@ -1,0 +1,43 @@
+Dubai Queen Security — Firebase Rules বসানোর step (FREE, কোনো payment না)
+=====================================================================
+সাবধান: পুরো rules মুছে নতুন বসাবে না। আগের system-এর rules যেমন আছে
+তেমনই থাকবে, শুধু তার ভিতরে "dubaiqueen" অংশটা যোগ হবে।
+
+আগে বুঝো security কেমনে কাজ করবে:
+1. Login ছাড়া কেউ কিছু দেখতে/লিখতে পারবে না।
+2. Customer শুধু নিজের account আর নিজের order দেখবে। অন্যের order দেখবে না।
+3. Customer নিজের order বানাতে পারবে, cancel করতে পারবে (24 ঘণ্টা rule app-এ),
+   কিন্তু দাম/total/items বদলাতে পারবে না।
+4. Trading/Freelancer নিজে নিজে approved হতে পারবে না — pending থাকবে,
+   শুধু admin approve করবে।
+5. Warehouse/GM panel শুধু admin list-এ থাকা account-এ খুলবে।
+   অন্য কোনো customer login দিয়ে panel খুলবে না।
+6. Admin list কেউ app থেকে বদলাতে পারবে না — শুধু Firebase console থেকে তুমি।
+
+Step by step:
+1. Laptop-এ Chrome খুলো, Firebase console-এ তোমার Google account দিয়ে login করো।
+2. তোমার project খুলো → বামে Realtime Database → উপরে Rules tab।
+3. আগে পুরো rules copy করে একটা file-এ backup রাখো। (কিছু ভুল হলে ফেরত বসাবে)
+4. Rules-এর ভিতরে "rules": { ... } — এই বড় bracket-এর ভিতরে,
+   অন্য অংশগুলোর পাশে comma দিয়ে SECURITY_RULES.json file-এর
+   "dubaiqueen": { ... } অংশটা বসাও। (_comment লাইনটা বসাবে না)
+5. Publish চাপ দাও।
+6. Rules tab-এর পাশে Rules Playground / Simulator থাকলে test করো:
+   - Login ছাড়া dubaiqueen/orders পড়া → Deny হতে হবে।
+   - নিজের uid দিয়ে নিজের order পড়া → Allow।
+   - অন্যের order পড়া → Deny।
+
+Admin বানানো (Warehouse/GM):
+1. আগে app-এ 👤 Account থেকে তোমার admin email দিয়ে account খোলো।
+2. Firebase console → Authentication → Users → তোমার email-এর User UID copy করো।
+3. Realtime Database → Data tab → dubaiqueen → admins → ওই UID নামে
+   একটা child বানাও, value দাও: true
+4. GM-এর জন্যও একইভাবে তার UID admins-এ true দাও।
+5. এখন Warehouse panel-এ ওই email/password দিয়ে login করলে panel খুলবে।
+   Admin না হলে "এই account admin না" লেখা আসবে।
+
+মনে রাখো:
+- Password কাউকে দিবে না, chat-এও লিখবে না।
+- Google account-এ 2-Step Verification on রাখো।
+- Rules না বসানো পর্যন্ত order server-এ নাও যেতে পারে (phone-এ queue থাকবে)।
+- এই security free — Firebase free tier-এর মধ্যেই। Payment option আসলে নিবে না।

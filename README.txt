@@ -1,4 +1,4 @@
-Dubai Queen App v2.4 - Full Model Step 1
+Dubai Queen App v3.0 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -19,3 +19,16 @@ v2.4: Website-er baki sob — 5 language (EN/AR/ML/HI/BN, website translation), 
 
 v2.5: Checkout-e delivery date + time option — customer din bachbe (date picker, aj theke, ager din hobe na) ar somoy: joto taratari / 2 ghonta por / 4 ghonta por / nirdishto somoy (time picker). Baddhotamulok. Delivery date/time order data, invoice summary, WhatsApp order text ar Warehouse panel invoice-e dekhabe.
 v2.5 aro: My Orders button — customer nijer order dekhbe (phone-e save + login thakle server theke). Delivery date/time-er 24 ghonta age porjonto Cancel Order button; 24 ghontar kom baki thakle cancel hobe na, karon lekha dekhabe. Cancel hole status cancelled server-e jabe (offline hole queue, login/internet hole auto).
+
+v3.0: Account panel 5 language (EN/AR/ML/HI/BN) sesh. Warehouse invoice ekhon
+Jahid-er photo format-e exact TAX INVOICE structure (client/mobile/billing date/
+invoice number/address/remark, table SR/product/qty/unit/unit price/amount/
+VAT 5%/total/outgoing, terms, total/VAT/delivery/grand total, payment term,
+bill/delivery/prepared/consignee signature) — A4 print.
+Security: SECURITY_RULES.json + SECURITY_STEP_BANGLA.txt — customer sudhu nijer
+order, panel sudhu admin list, login chara keu dhukte parbe na. Rules console-e
+bosate hobe (backup niye, purono rules muche na, sudhu dubaiqueen ongsho jog).
+Warehouse panel laptop-e: docs/warehouse/index.html (GitHub Pages /docs theke
+https://jahid-5243.github.io/dubai-queen-mobile-app/warehouse/) +
+LAPTOP_PANEL_STEP_BANGLA.txt. Panel ekhon admin check kore khulbe.
+Exam pack alada zip: Dubai_Queen_Final_Project (PyCharm main.py).

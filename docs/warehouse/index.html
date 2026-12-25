@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Queen Warehouse / GM Panel</title>
+<style>
+body{font-family:system-ui,Arial;margin:0;background:#f7f3fc;color:#1d1430}
+header{background:linear-gradient(135deg,#2b0a5c,#8a2be2);color:#fff;padding:18px}
+.wrap{padding:14px;max-width:960px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #0001}
+input{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:5px 0;box-sizing:border-box}
+button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+/* ---- TAX INVOICE: photo structure ---- */
+.inv{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;border:1px solid #999;padding:18px 20px;margin:14px 0}
+.inv .top{display:flex;justify-content:space-between;gap:12px}
+.inv .logo{font-size:40px}
+.inv h1{font-size:24px;letter-spacing:1px;margin:0;text-align:center}
+.inv .co{text-align:center;font-size:12px;line-height:1.7}
+.inv .tax{text-align:center;font-size:22px;letter-spacing:4px;margin:10px 0;border-top:2px solid #000;border-bottom:1px solid #000;padding:4px}
+.inv .codbox{border:1px solid #000;text-align:center;padding:4px 14px;font-size:13px;height:fit-content}
+.inv .meta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px 18px;font-size:12.5px;margin:8px 0}
+.inv .meta b{font-weight:700}
+.inv .remark{font-size:12.5px;border-bottom:1px solid #000;padding-bottom:4px;display:flex;justify-content:space-between}
+.inv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.inv th,.inv td{border:1px solid #000;padding:5px 6px;text-align:left}
+.inv th{text-align:center;font-size:11px}
+.inv td.n,.inv th.n{text-align:right}
+.inv .bottom{display:flex;gap:0;margin-top:10px}
+.inv .terms{flex:1.4;border:1px solid #000;padding:8px;font-size:11px;line-height:1.55}
+.inv .tots{flex:1}
+.inv .tots table{margin:0}
+.inv .pay{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #000;margin-top:10px;font-size:12.5px}
+.inv .pay div{padding:7px;border-right:1px solid #000}
+.inv .pay div:last-child{border-right:0}
+.inv .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:12px;margin-top:16px}
+.inv .sign div{border-top:1px solid #000;padding-top:4px;margin-top:26px}
+.cancelled{color:#b00020;font-weight:800}
+@media print{
+  @page{size:A4;margin:10mm}
+  header,#login,#tools,.noprint{display:none!important}
+  body{background:#fff}.wrap{max-width:none;padding:0}
+  .inv{border:0;page-break-after:always;margin:0;padding:0}
+}
+</style></head><body>
+<header><h1>👑 Dubai Queen — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy) • শুধু admin login-এ খুলবে</p></header>
+<div class="wrap">
+<div class="card" id="login"><h2>Admin Login</h2>
+<input id="em" type="email" placeholder="Warehouse/GM admin email">
+<input id="pw" type="password" placeholder="Password">
+<button onclick="login()">Login</button><p id="msg"></p></div>
+<div class="card" id="tools" style="display:none">
+<h2>🔍 Driver Invoice Search</h2>
+<input id="q" placeholder="Invoice / customer / shop name"><button onclick="search()">Search</button><div id="sres"></div>
+<h2>⏳ Trading/Freelancer Approve</h2><div id="pending"></div></div>
+<h2 class="noprint">🧾 Orders / Invoice Print</h2><div id="orders"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* Company তথ্য এখানে বসাও (invoice-এ ছাপা হবে) */
+var DQ_COMPANY={name:'DUBAI QUEEN',trn:'',shopNumber:'+971 55 805 6920 (WHATSAPP)',email:'',complaints:'',address:'Dubai, UAE',salesBy:''};
+firebase.initializeApp({"apiKey": "AIzaSyBfkArvHbm6aqDZAjqW8m1R30cAX__upso", "authDomain": "hk-cosmetics-live.firebaseapp.com", "projectId": "hk-cosmetics-live", "databaseURL": "https://hk-cosmetics-live-default-rtdb.firebaseio.com"});
+var ORDERS={};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function login(){
+  firebase.auth().signInWithEmailAndPassword(em.value.trim(),pw.value).then(function(c){
+    /* শুধু admin list-এ থাকলে panel খুলবে */
+    return firebase.database().ref('dubaiqueen/admins/'+c.user.uid).once('value').then(function(s){
+      if(s.val()===true){msg.textContent='Login ✅ Admin';tools.style.display='block';listen()}
+      else{msg.textContent='❌ এই account admin না — panel খুলবে না। Admin list-এ যোগ করতে হবে (SECURITY_RULES step দেখো)।';firebase.auth().signOut()}
+    });
+  }).catch(function(e){msg.textContent=e.message});
+}
+function listen(){
+  firebase.database().ref('dubaiqueen/orders').on('value',function(s){ORDERS=s.val()||{};render()});
+  firebase.database().ref('dubaiqueen/users').on('value',function(s){var u=s.val()||{},h='';
+    Object.keys(u).forEach(function(k){if(u[k].status=='pending')h+='<div class="card"><b>'+esc(u[k].name)+'</b> '+esc(u[k].type)+'<br>Licence: '+esc(u[k].licence)+' TRN: '+esc(u[k].trn)+'<br><button onclick="approve(\''+k+'\')">Approve</button></div>'});
+    pending.innerHTML=h||'কেউ pending নাই'});
+}
+function approve(k){firebase.database().ref('dubaiqueen/users/'+k+'/status').set('approved')}
+function dstr(ts){var d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function tstr(d){return dstr(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')}
+function invoiceHTML(o){
+  var items=o.items||[],rows='',subEx=0,vatTot=0;
+  items.forEach(function(x,i){
+    var line=Number(x.price)*Number(x.qty);          /* দাম VAT সহ ধরা */
+    var ex=line/1.05,vat=line-ex;subEx+=ex;vatTot+=vat;
+    rows+='<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+(x.variant?'<br><small>'+esc(x.variant)+'</small>':'')+'</td>'
+      +'<td class="n">'+x.qty+'</td><td>pcs</td>'
+      +'<td class="n">'+(Number(x.price)/1.05).toFixed(2)+'</td>'
+      +'<td class="n">'+ex.toFixed(2)+'</td>'
+      +'<td class="n">'+vat.toFixed(2)+'</td>'
+      +'<td class="n">'+line.toFixed(2)+'</td><td>warehouse</td></tr>';
+  });
+  var del=Number(o.delivery||0),grand=Number(o.total||0);
+  var addr=[o.shop,o.building?('Building: '+o.building):'',o.room?('Room: '+o.room):'',o.address].filter(Boolean).join(', ');
+  return '<div class="inv">'
+  +'<div class="top"><div class="logo">👑</div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
+  +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
+  +'EMAIL: '+esc(DQ_COMPANY.email)+' &nbsp;&nbsp; COMPLAINTS: '+esc(DQ_COMPANY.complaints)+'<br>'
+  +'ADDRESS: '+esc(DQ_COMPANY.address)+'</div></div>'
+  +'<div class="codbox">COD<br><b>'+grand.toFixed(2)+'</b></div></div>'
+  +'<div class="tax">TAX INVOICE</div>'
+  +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')
+  +'<div class="meta">'
+  +'<div><b>CLIENT:</b> '+esc(o.name)+'</div><div><b>MOBILE NO.:</b> '+esc(o.phone)+'</div><div><b>BILLING DATE:</b> '+dstr(o.created)+'</div>'
+  +'<div><b>CUSTOMER TRN:</b> '+esc(o.trn||'')+'</div><div><b>SALES DEPARTMENT:</b> OUTDOOR</div><div><b>PRINT DATE:</b> '+tstr(new Date())+'</div>'
+  +'<div><b>INVOICE NUMBER</b> '+esc(o.invoice)+'</div><div><b>ACCOUNT TYPE:</b> '+esc(o.type||'')+'</div><div><b>SALES BY:</b> '+esc(DQ_COMPANY.salesBy)+'</div>'
+  +'<div style="grid-column:1/4"><b>CUSTOMER ADDRESS:</b> '+esc(addr)+'</div>'
+  +'<div style="grid-column:1/4"><b>NEW ADD. &amp; MOB. NO.:</b> '+(o.location?'<a href="'+esc(o.location)+'" target="_blank">📍 Delivery location (Google Maps)</a>':'')+'</div>'
+  +'</div>'
+  +'<div class="remark"><span><b>REMARK:</b> DELIVERY '+(o.deliveryWhen?esc(o.deliveryWhen):'TODAY')+' - CASH ON DELIVERY</span><span>Page 1/1</span></div>'
+  +'<table><tr><th>SR</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
+  +rows+'</table>'
+  +'<div class="bottom"><div class="terms"><b>TERMS &amp; CONDITIONS</b><br>'
+  +'1. Exchange permitted within seven (7) days from the invoice date, subject to presentation of the original invoice and items being returned in their original, unused and resalable condition.<br>'
+  +'2. No exchange or refund on hygienic products.<br>'
+  +'3. All unclaimed service items will be disposed after (12) months from the date we receive in shop/showroom.<br>'
+  +'4. The warranty period for all machines are (12) months only.<br>'
+  +'5. Special offer items/products are not eligible for exchange and return.<br>'
+  +'6. Any bounce cheques are subject for penalty of 200 dirhams.</div>'
+  +'<div class="tots"><table>'
+  +'<tr><td>TOTAL AMOUNT</td><td>AED</td><td class="n">'+subEx.toFixed(2)+'</td></tr>'
+  +'<tr><td>TOTAL VAT(5%)</td><td>AED</td><td class="n">'+vatTot.toFixed(2)+'</td></tr>'
+  +'<tr><td>DELIVERY</td><td>AED</td><td class="n">'+del.toFixed(2)+'</td></tr>'
+  +'<tr><td><b>GRAND TOTAL</b></td><td><b>AED</b></td><td class="n"><b>'+grand.toFixed(2)+'</b></td></tr>'
+  +'</table></div></div>'
+  +'<div class="pay"><div>PAYMENT TERM: COD</div><div>AMOUNT RECEIVED:</div><div>DIFFERENCE:</div></div>'
+  +'<div class="sign"><div>BILL BY:</div><div>DELIVERY BY:</div><div>ITEM PREPARED BY:</div><div>CONSIGNEE BY:</div></div>'
+  +'<p class="noprint"><button onclick="window.print()">🖨 Print Invoice</button></p>'
+  +'</div>';
+}
+function render(){var ks=Object.keys(ORDERS).sort().reverse();
+  orders.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Order নাই</div>'}
+function search(){var t=q.value.toLowerCase();
+  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop).toLowerCase().indexOf(t)>=0});
+  sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
+</script></body></html>
