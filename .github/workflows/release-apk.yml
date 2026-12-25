@@ -1,4 +1,4 @@
-name: Release APK v2.1
+name: Release APK v2.2
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release-apk.yml"
-      - "dubai-queen-mobile-app-v21.zip"
+      - "dubai-queen-mobile-app-v22.zip"
 
 permissions:
   contents: write
@@ -19,66 +19,88 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v2.1 source from zip
+      - name: Publish v2.2 source from zip to repo root
         run: |
-          if [ -f dubai-queen-mobile-app-v21.zip ]; then
-            rm -rf /tmp/v21 && mkdir -p /tmp/v21
-            unzip -q dubai-queen-mobile-app-v21.zip -d /tmp/v21
-            ANDROID_DIR=$(find /tmp/v21 -maxdepth 5 -type d -name android | head -n 1)
+          set -e
+          if [ -f dubai-queen-mobile-app-v22.zip ]; then
+            rm -rf /tmp/v22 && mkdir -p /tmp/v22
+            unzip -q dubai-queen-mobile-app-v22.zip -d /tmp/v22
+            echo "Zip contents (debug.p12 check):"
+            find /tmp/v22 -path '*android/app/debug.p12' -ls
+            ANDROID_DIR=$(find /tmp/v22 -maxdepth 5 -type d -name android | head -n 1)
             if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
             SRC=$(dirname "$ANDROID_DIR")
+            echo "Extracting from: $SRC"
+            ls -la "$SRC"
+            if [ ! -f "$SRC/android/app/debug.p12" ]; then echo "android/app/debug.p12 missing in zip"; exit 1; fi
             rsync -a --exclude '.github' --exclude '.git' "$SRC"/ ./
-            rm -f dubai-queen-mobile-app-v21.zip
+            rm -f dubai-queen-mobile-app-v22.zip
           fi
           ls -la
+          ls -l android/app/debug.p12
           python3 - <<'PY'
           import pathlib, re
           for p in pathlib.Path('android').rglob('build.gradle*'):
-              t=p.read_text(errors='ignore')
-              nt=re.sub(r'versionName\s*[=]?\s*"[^"]*"', 'versionName "2.1"', t)
-              if nt!=t:
-                  p.write_text(nt); print('patched',p)
+              t = p.read_text(errors='ignore')
+              orig = t
+              t = re.sub(r'(versionName\s*=?\s*)"[^"]*"', r'\g<1>"2.2"', t)
+              t = re.sub(r"(versionName\s*=?\s*)'[^']*'", r"\g<1>'2.2'", t)
+              def bump(m):
+                  return m.group(1) + str(max(int(m.group(2)), 22))
+              t = re.sub(r'(versionCode\s*=?\s*)(\d+)', bump, t)
+              if t != orig:
+                  p.write_text(t)
+                  print('patched', p)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git add -f android/app/debug.p12
+          git status --short
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Dubai Queen v2.1 source"
+            git commit -m "Publish Dubai Queen v2.2 source (extracted to root, incl. android/app/debug.p12)"
             git push
           else
-            echo "No source changes to publish"
+            echo "No source changes to commit"
           fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: '8.9'
 
-      - name: Build release APK
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Build debug APK (assembleDebug only)
         working-directory: android
         run: |
-          gradle assembleRelease --no-daemon
-          find app/build/outputs -name "*.apk" -print
+          if [ -f gradlew ]; then chmod +x gradlew; ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
 
-      - name: Prepare APK asset
+      - name: Prepare release asset
         run: |
-          APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          if [ -z "$APK" ]; then echo "No release APK found"; exit 1; fi
-          cp "$APK" DubaiQueen-v2.1.apk
-          ls -lh DubaiQueen-v2.1.apk
+          set -e
+          APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n 1)
+          echo "Built APK: $APK"
+          test -n "$APK"
+          cp "$APK" DubaiQueen-v2.2.apk
+          ls -lh DubaiQueen-v2.2.apk
 
-      - name: Create GitHub Release v2.1
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if gh release view v2.1 >/dev/null 2>&1; then
-            gh release upload v2.1 DubaiQueen-v2.1.apk --clobber
-          else
-            gh release create v2.1 DubaiQueen-v2.1.apk --title "Dubai Queen v2.1" --notes "Dubai Queen v2.1 Android APK. Download DubaiQueen-v2.1.apk below and install on Android."
-          fi
+      - name: Create GitHub Release v2.2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.2
+          name: Dubai Queen v2.2
+          body: |
+            Dubai Queen v2.2 (debug build, assembleDebug).
+
+            Install: download DubaiQueen-v2.2.apk below and open it on your Android phone.
+            If Android blocks it, allow "Install unknown apps" for your browser/file manager.
+          files: DubaiQueen-v2.2.apk
+          fail_on_unmatched_files: true
