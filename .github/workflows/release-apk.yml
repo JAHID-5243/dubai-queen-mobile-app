@@ -24,11 +24,9 @@ jobs:
           if [ -f dubai-queen-mobile-app-v21.zip ]; then
             rm -rf /tmp/v21 && mkdir -p /tmp/v21
             unzip -q dubai-queen-mobile-app-v21.zip -d /tmp/v21
-            find /tmp/v21 -maxdepth 3 | head -n 100
             ANDROID_DIR=$(find /tmp/v21 -maxdepth 5 -type d -name android | head -n 1)
             if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
             SRC=$(dirname "$ANDROID_DIR")
-            echo "Source root: $SRC"
             rsync -a --exclude '.github' --exclude '.git' "$SRC"/ ./
             rm -f dubai-queen-mobile-app-v21.zip
           fi
@@ -57,11 +55,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
       - name: Build release APK
         working-directory: android
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          gradle assembleRelease --no-daemon
           find app/build/outputs -name "*.apk" -print
 
       - name: Prepare APK asset
