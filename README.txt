@@ -1,4 +1,4 @@
-Dubai Queen Mobile App v1.0 TEST
-522 products, real photos where available, search, account type, cart, COD test order + invoice number.
-APK build: GitHub Actions workflow .github/workflows/build-apk.yml (gradle assembleDebug)
-Note: test/offline order; online server connect later for Warehouse print.
+Dubai Queen App v1.1
+Professional gold-crown icon, 522 products, 46 real photos, search, category, 5 account types, cart qty +/-, checkout name/mobile/address, COD/Card, invoice number.
+Build: GitHub Actions gradle -p android assembleDebug
+Note: offline test app; online server/Warehouse print connect later. All types show Salon price until server prices set.
