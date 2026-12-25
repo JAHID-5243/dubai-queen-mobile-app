@@ -1,0 +1,68 @@
+name: Publish Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Move extracted source to repo root
+        run: |
+          if [ -d dubai-queen-mobile-app/android ]; then
+            rsync -a dubai-queen-mobile-app/ ./
+            rm -rf dubai-queen-mobile-app
+          fi
+          rm -f .github/workflows/publish-apk.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Move Dubai Queen source to repository root"
+            git push
+          fi
+          ls -la
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build APK
+        run: |
+          gradle -p android assembleDebug --stacktrace
+          APK=$(find android -path '*/outputs/apk/*' -name '*.apk' | head -n 1)
+          if [ -z "$APK" ]; then echo "APK not found"; find android -name '*.apk'; exit 1; fi
+          mkdir -p dist
+          cp "$APK" dist/DubaiQueen-v1.0.apk
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DubaiQueen-v1.0-apk
+          path: dist/DubaiQueen-v1.0.apk
+
+      - name: Publish GitHub Release v1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 dist/DubaiQueen-v1.0.apk --clobber
+          else
+            gh release create v1.0 dist/DubaiQueen-v1.0.apk --title "Dubai Queen v1.0" --notes "Dubai Queen mobile app v1.0. Download DubaiQueen-v1.0.apk and install it on Android."
+          fi
