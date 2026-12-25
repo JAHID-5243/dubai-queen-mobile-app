@@ -1,4 +1,4 @@
 plugins{id 'com.android.application'}
 android{namespace 'com.dubaiqueen.app';compileSdk 34
-defaultConfig{applicationId 'com.dubaiqueen.app';minSdk 24;targetSdk 34;versionCode 2;versionName '1.1'}
+defaultConfig{applicationId 'com.dubaiqueen.app';minSdk 24;targetSdk 34;versionCode 5;versionName '1.4'}
 buildTypes{release{minifyEnabled false}}}
