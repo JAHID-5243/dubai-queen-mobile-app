@@ -1,4 +1,4 @@
-name: Release APK v2.2
+name: Release APK v2.3
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release-apk.yml"
-      - "dubai-queen-mobile-app-v22.zip"
+      - "dubai-queen-mobile-app-v23.zip"
 
 permissions:
   contents: write
@@ -19,22 +19,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v2.2 source from zip to repo root
+      - name: Publish v2.3 source from zip to repo root (keep android/app/debug.p12 same)
         run: |
           set -e
-          if [ -f dubai-queen-mobile-app-v22.zip ]; then
-            rm -rf /tmp/v22 && mkdir -p /tmp/v22
-            unzip -q dubai-queen-mobile-app-v22.zip -d /tmp/v22
+          if [ -f dubai-queen-mobile-app-v23.zip ]; then
+            if [ ! -f android/app/debug.p12 ]; then echo "Existing android/app/debug.p12 missing; cannot preserve it"; exit 1; fi
+            cp android/app/debug.p12 /tmp/debug.p12.keep
+            sha256sum android/app/debug.p12
+            rm -rf /tmp/v23 && mkdir -p /tmp/v23
+            unzip -q dubai-queen-mobile-app-v23.zip -d /tmp/v23
             echo "Zip contents (debug.p12 check):"
-            find /tmp/v22 -path '*android/app/debug.p12' -ls
-            ANDROID_DIR=$(find /tmp/v22 -maxdepth 5 -type d -name android | head -n 1)
+            find /tmp/v23 -path '*android/app/debug.p12' -ls || true
+            ANDROID_DIR=$(find /tmp/v23 -maxdepth 5 -type d -name android | head -n 1)
             if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
             SRC=$(dirname "$ANDROID_DIR")
             echo "Extracting from: $SRC"
             ls -la "$SRC"
-            if [ ! -f "$SRC/android/app/debug.p12" ]; then echo "android/app/debug.p12 missing in zip"; exit 1; fi
             rsync -a --exclude '.github' --exclude '.git' "$SRC"/ ./
-            rm -f dubai-queen-mobile-app-v22.zip
+            mkdir -p android/app
+            cp /tmp/debug.p12.keep android/app/debug.p12
+            echo "Restored preserved android/app/debug.p12:"
+            sha256sum android/app/debug.p12
+            rm -f dubai-queen-mobile-app-v23.zip
           fi
           ls -la
           ls -l android/app/debug.p12
@@ -43,10 +49,10 @@ jobs:
           for p in pathlib.Path('android').rglob('build.gradle*'):
               t = p.read_text(errors='ignore')
               orig = t
-              t = re.sub(r'(versionName\s*=?\s*)"[^"]*"', r'\g<1>"2.2"', t)
-              t = re.sub(r"(versionName\s*=?\s*)'[^']*'", r"\g<1>'2.2'", t)
+              t = re.sub(r'(versionName\s*=?\s*)"[^"]*"', r'\g<1>"2.3"', t)
+              t = re.sub(r"(versionName\s*=?\s*)'[^']*'", r"\g<1>'2.3'", t)
               def bump(m):
-                  return m.group(1) + str(max(int(m.group(2)), 22))
+                  return m.group(1) + str(max(int(m.group(2)), 23))
               t = re.sub(r'(versionCode\s*=?\s*)(\d+)', bump, t)
               if t != orig:
                   p.write_text(t)
@@ -58,10 +64,8 @@ jobs:
           git add -f android/app/debug.p12
           git status --short
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Dubai Queen v2.2 source (extracted to root, incl. android/app/debug.p12)"
+            git commit -m "Publish Dubai Queen v2.3 source (extracted to root, keep android/app/debug.p12 same)"
             git push
-          else
-            echo "No source changes to commit"
           fi
 
       - name: Set up JDK 17
@@ -70,37 +74,38 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Accept Android SDK licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Build debug APK (assembleDebug only)
-        working-directory: android
         run: |
-          if [ -f gradlew ]; then chmod +x gradlew; ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
+          set -e
+          ls -l android/app/debug.p12
+          chmod +x android/gradlew || true
+          cd android
+          ./gradlew assembleDebug --stacktrace
+          find . -name '*.apk' -ls
 
       - name: Prepare release asset
         run: |
           set -e
-          APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n 1)
-          echo "Built APK: $APK"
-          test -n "$APK"
-          cp "$APK" DubaiQueen-v2.2.apk
-          ls -lh DubaiQueen-v2.2.apk
+          mkdir -p release
+          APK=$(find android -path '*outputs/apk/debug/*.apk' | head -n 1)
+          if [ -z "$APK" ]; then APK=$(find android -name '*.apk' | head -n 1); fi
+          echo "APK: $APK"
+          cp "$APK" release/DubaiQueen-v2.3.apk
+          ls -lh release/DubaiQueen-v2.3.apk
 
-      - name: Create GitHub Release v2.2
+      - name: Create GitHub Release v2.3
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2
-          name: Dubai Queen v2.2
+          tag_name: v2.3
+          name: Dubai Queen v2.3
+          files: release/DubaiQueen-v2.3.apk
           body: |
-            Dubai Queen v2.2 (debug build, assembleDebug).
+            Dubai Queen v2.3
 
-            Install: download DubaiQueen-v2.2.apk below and open it on your Android phone.
-            If Android blocks it, allow "Install unknown apps" for your browser/file manager.
-          files: DubaiQueen-v2.2.apk
-          fail_on_unmatched_files: true
+            - Source extracted from dubai-queen-mobile-app-v23.zip to repo root
+            - Kept existing android/app/debug.p12 same
+            - Built with assembleDebug only
+            - Asset: DubaiQueen-v2.3.apk
