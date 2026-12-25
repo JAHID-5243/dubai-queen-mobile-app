@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Queen Warehouse / GM Panel</title>
+<style>body{font-family:system-ui,Arial;margin:0;background:#f7f3fc;color:#1d1430}header{background:linear-gradient(135deg,#2b0a5c,#8a2be2);color:#fff;padding:18px}.wrap{padding:14px;max-width:900px;margin:auto}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #0001}input{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:5px 0;box-sizing:border-box}button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}@media print{header,#login,#tools{display:none}.card{box-shadow:none}}</style></head><body>
+<header><h1>👑 Dubai Queen — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy)</p></header><div class="wrap">
+<div class="card" id="login"><h2>Login</h2><input id="em" type="email" placeholder="Warehouse/GM email"><input id="pw" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="msg"></p></div>
+<div class="card" id="tools" style="display:none"><h2>🔍 Driver Invoice Search</h2><input id="q" placeholder="Invoice / customer / shop name"><button onclick="search()">Search</button><div id="sres"></div>
+<h2>⏳ Trading/Freelancer Approve</h2><div id="pending"></div></div>
+<h2>🧾 Orders</h2><div id="orders"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({"apiKey": "AIzaSyBfkArvHbm6aqDZAjqW8m1R30cAX__upso", "authDomain": "hk-cosmetics-live.firebaseapp.com", "projectId": "hk-cosmetics-live", "databaseURL": "https://hk-cosmetics-live-default-rtdb.firebaseio.com"});var ORDERS={};
+function login(){firebase.auth().signInWithEmailAndPassword(em.value.trim(),pw.value).then(function(){msg.textContent='Login ✅';tools.style.display='block';listen()}).catch(function(e){msg.textContent=e.message})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function listen(){firebase.database().ref('dubaiqueen/orders').on('value',function(s){ORDERS=s.val()||{};render()});
+ firebase.database().ref('dubaiqueen/users').on('value',function(s){var u=s.val()||{},h='';Object.keys(u).forEach(function(k){if(u[k].status=='pending')h+='<div class="card"><b>'+esc(u[k].name)+'</b> '+esc(u[k].type)+'<br>Licence: '+esc(u[k].licence)+' TRN: '+esc(u[k].trn)+'<br><button onclick="approve(\''+k+'\')">Approve</button></div>'});pending.innerHTML=h||'কেউ pending নাই'})}
+function approve(k){firebase.database().ref('dubaiqueen/users/'+k+'/status').set('approved')}
+function orderCard(o){var rows=(o.items||[]).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>x'+x.qty+'</td><td>'+Number(x.price*x.qty).toFixed(2)+'</td></tr>'}).join('');
+ return '<div class="card"><h3>TAX INVOICE — Dubai Queen</h3><p>Invoice: <b>'+esc(o.invoice)+'</b> • '+esc(o.type||'')+' • COD</p><p>'+esc(o.name)+' • '+esc(o.phone)+'<br>🏪 '+esc(o.shop)+'<br>🏢 '+esc(o.building)+' 🚪 Room '+esc(o.room)+'<br>🏠 '+esc(o.address)+'<br>📍 <a target="_blank" href="'+esc(o.location)+'">Delivery location</a></p><table>'+rows+'</table><h3>Grand Total: AED '+Number(o.total).toFixed(2)+'</h3><button onclick="window.print()">🖨 Print</button></div>'}
+function render(){var ks=Object.keys(ORDERS).sort().reverse();orders.innerHTML=ks.length?ks.map(function(k){return orderCard(ORDERS[k])}).join(''):'<div class="card">Order নাই</div>'}
+function search(){var t=q.value.toLowerCase();var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop).toLowerCase().indexOf(t)>=0});sres.innerHTML=ks.length?ks.map(function(k){return orderCard(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
+</script></body></html>

@@ -1,4 +1,9 @@
-Dubai Queen App v1.4
-Professional gold-crown icon, 522 products, 46 real photos, search, category, 5 account types, cart qty +/-, checkout name/mobile/address + GPS location button / Google Maps link, COD/Card, invoice number.
-Build: GitHub Actions gradle -p android assembleDebug
-Note: offline test app; customer location stays on phone until server connect (then Warehouse/driver get it). online server/Warehouse print connect later. All types show Salon price until server prices set.
+Dubai Queen App v2.1 - Full Model Step 1
+Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
+522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
+Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
+Warehouse/GM panel: Dubai_Queen_Warehouse_Panel.html (order, print, approve, driver search)
+Database design: DATABASE_DESIGN.txt
+
+Stock: prottek product card-e customer 'Stock: X pcs' dekhbe; stock 0 hole Out of stock, cart-e jog hobe na.
+Stock ekhon placeholder 10 pcs sob product-e — Warehouse panel theke stock bodlano porer step.

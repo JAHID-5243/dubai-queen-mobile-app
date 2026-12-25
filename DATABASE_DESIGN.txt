@@ -1,0 +1,24 @@
+Dubai Queen Full Model - Step 1 (FREE)
+Database: Firebase Realtime Database free tier, existing project reuse, alada path: dubaiqueen/
+Live HK path chhoya hobe na.
+
+dubaiqueen/
+  users/{uid}: name, phone, email, type(Individual|Salon/Spa|Trading|Freelancer|Staff),
+               licence, trn, status(pending|approved), created
+  orders/{invoice}: invoice, uid, email, type, name, phone, shop, building, room,
+               address, location(Google Maps link), payment(COD), items[{name,qty,price}],
+               total, status(new), created
+  products/: pore (ekhon app-e 522 product + 46 photo embedded, 4 price field pore server-e)
+               price_individual, price_salon, price_trading_freelancer, price_staff, stock
+
+Account: Firebase Auth email/password (free). Trading/Freelancer licence+TRN -> status pending,
+Warehouse/GM panel theke approve. Baki type approved.
+Order: app -> dubaiqueen/orders. Internet/login na thakle phone-e queue (localStorage),
+login+internet hole auto pathiye dibe.
+Warehouse/GM: ek-i panel (same copy) - order list, invoice print, approve, driver search.
+Driver: invoice/customer/shop search -> location link.
+Payment: COD only. Card pore.
+
+Firebase Rules-e dubaiqueen path-er jonno auth lagbe - parent/Jahid console-e rules
+check na korle order server-e nao jete pare (phone queue-te thakbe). Rules suggestion:
+"dubaiqueen": { ".read": "auth != null", ".write": "auth != null" }
