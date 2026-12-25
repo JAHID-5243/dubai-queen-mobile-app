@@ -1,4 +1,4 @@
-name: Release APK v1.1
+name: Release APK v1.4
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release-apk.yml"
-      - "dubai-queen-mobile-app-v11.zip"
+      - "dubai-queen-mobile-app-v14.zip"
 
 permissions:
   contents: write
@@ -19,67 +19,59 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v1.1 source from zip
+      - name: Publish v1.4 source from zip
         run: |
-          if [ -f dubai-queen-mobile-app-v11.zip ]; then
-            rm -rf /tmp/v11 && mkdir -p /tmp/v11
-            unzip -q dubai-queen-mobile-app-v11.zip -d /tmp/v11
-            find /tmp/v11 -maxdepth 3 | head -n 100
-            ANDROID_DIR=$(find /tmp/v11 -maxdepth 5 -type d -name android | head -n 1)
+          if [ -f dubai-queen-mobile-app-v14.zip ]; then
+            rm -rf /tmp/v14 && mkdir -p /tmp/v14
+            unzip -q dubai-queen-mobile-app-v14.zip -d /tmp/v14
+            find /tmp/v14 -maxdepth 3 | head -n 100
+            ANDROID_DIR=$(find /tmp/v14 -maxdepth 5 -type d -name android | head -n 1)
             if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
             SRC=$(dirname "$ANDROID_DIR")
             echo "Source root: $SRC"
             rsync -a --exclude '.github' --exclude '.git' "$SRC"/ ./
-            rm -f dubai-queen-mobile-app-v11.zip
+            rm -f dubai-queen-mobile-app-v14.zip
           fi
           ls -la
           python3 - <<'PY'
-          import pathlib, re
-          for p in pathlib.Path('android').rglob('build.gradle*'):
-              t = p.read_text(errors='ignore')
-              n = re.sub(r'(versionName\s*=?\s*)"[^"]+"', r'\g<1>"1.1"', t)
-              n = re.sub(r"(versionName\s*=?\s*)'[^']+'", r"\g<1>'1.1'", n)
-              if n != t:
-                  p.write_text(n); print('versionName set to 1.1 in', p)
+          import re, pathlib
+          p = pathlib.Path('android/app/build.gradle')
+          s = p.read_text()
+          s2 = re.sub(r'versionName\s+"[^"]+"', 'versionName "1.4"', s)
+          p.write_text(s2)
+          print([l for l in s2.splitlines() if 'version' in l.lower()])
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish Dubai Queen v1.1 source"
-            git push
-          fi
+          git diff --cached --quiet || git commit -m "Dubai Queen v1.4 source"
+          git push || true
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7"
+          gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Build debug APK
+        run: gradle -p android assembleDebug --stacktrace
+
+      - name: Prepare APK asset
         run: |
-          gradle -p android assembleDebug --stacktrace
-          APK=$(find android/app/build/outputs/apk -name "*.apk" | head -n 1)
-          echo "Built: $APK"
-          test -n "$APK"
-          cp "$APK" DubaiQueen-v1.1.apk
-          ls -lh DubaiQueen-v1.1.apk
+          find android -name "*.apk" -print
+          cp android/app/build/outputs/apk/debug/app-debug.apk DubaiQueen-v1.4.apk
+          ls -lh DubaiQueen-v1.4.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DubaiQueen-v1.1-apk
-          path: DubaiQueen-v1.1.apk
+          name: DubaiQueen-v1.4
+          path: DubaiQueen-v1.4.apk
 
-      - name: Create GitHub Release v1.1
+      - name: Create GitHub Release v1.4
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.1 >/dev/null 2>&1; then
-            gh release upload v1.1 DubaiQueen-v1.1.apk --clobber
-            gh release edit v1.1 --title "Dubai Queen v1.1" --notes "Download DubaiQueen-v1.1.apk and install it on your Android phone. You may need to allow installing apps from your browser/files app."
-          else
-            gh release create v1.1 DubaiQueen-v1.1.apk --title "Dubai Queen v1.1" --notes "Download DubaiQueen-v1.1.apk and install it on your Android phone. You may need to allow installing apps from your browser/files app."
-          fi
+          gh release create v1.4 DubaiQueen-v1.4.apk --title "Dubai Queen v1.4" --notes "Dubai Queen Android app v1.4. Direct APK: DubaiQueen-v1.4.apk" || gh release upload v1.4 DubaiQueen-v1.4.apk --clobber
