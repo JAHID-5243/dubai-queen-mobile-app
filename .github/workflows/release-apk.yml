@@ -1,4 +1,4 @@
-name: Release APK v2.5
+name: Release APK v3.0
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release-apk.yml"
-      - "dubai-queen-mobile-app-v25.zip"
+      - "dubai-queen-mobile-app-v30.zip"
 
 permissions:
   contents: write
@@ -19,17 +19,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v2.5 source from zip to repo root (keep android/app/debug.p12 same)
+      - name: Publish v3.0 source from zip to repo root (keep android/app/debug.p12 same)
         run: |
           set -e
-          if [ -f dubai-queen-mobile-app-v25.zip ]; then
+          if [ -f dubai-queen-mobile-app-v30.zip ]; then
             if [ ! -f android/app/debug.p12 ]; then echo "Existing android/app/debug.p12 missing; cannot preserve it"; exit 1; fi
             cp android/app/debug.p12 /tmp/debug.p12.keep
             sha256sum android/app/debug.p12
-            rm -rf /tmp/v25 && mkdir -p /tmp/v25
-            unzip -q dubai-queen-mobile-app-v25.zip -d /tmp/v25
-            find /tmp/v25 -path '*android/app/debug.p12' -ls || true
-            ANDROID_DIR=$(find /tmp/v25 -maxdepth 5 -type d -name android | head -n 1)
+            rm -rf /tmp/v30 && mkdir -p /tmp/v30
+            unzip -q dubai-queen-mobile-app-v30.zip -d /tmp/v30
+            find /tmp/v30 -path '*android/app/debug.p12' -ls || true
+            ANDROID_DIR=$(find /tmp/v30 -maxdepth 5 -type d -name android | head -n 1)
             if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
             SRC=$(dirname "$ANDROID_DIR")
             echo "Extracting from: $SRC"
@@ -39,19 +39,20 @@ jobs:
             cp /tmp/debug.p12.keep android/app/debug.p12
             echo "Restored preserved android/app/debug.p12:"
             sha256sum android/app/debug.p12
-            rm -f dubai-queen-mobile-app-v25.zip dubai-queen-mobile-app-v23.zip dubai-queen-mobile-app-v24.zip
+            rm -f dubai-queen-mobile-app-v30.zip
           fi
           ls -la
+          ls -la docs || echo "No docs folder"
           ls -l android/app/debug.p12
           python3 - <<'PY'
           import pathlib, re
           for p in pathlib.Path('android').rglob('build.gradle*'):
               t = p.read_text(errors='ignore')
               orig = t
-              t = re.sub(r'(versionName\s*=?\s*)"[^"]*"', r'\g<1>"2.5"', t)
-              t = re.sub(r"(versionName\s*=?\s*)'[^']*'", r"\g<1>'2.5'", t)
+              t = re.sub(r'(versionName\s*=?\s*)"[^"]*"', r'\g<1>"3.0"', t)
+              t = re.sub(r"(versionName\s*=?\s*)'[^']*'", r"\g<1>'3.0'", t)
               def bump(m):
-                  return m.group(1) + str(max(int(m.group(2)), 25))
+                  return m.group(1) + str(max(int(m.group(2)), 30))
               t = re.sub(r'(versionCode\s*=?\s*)(\d+)', bump, t)
               if t != orig:
                   p.write_text(t)
@@ -63,7 +64,7 @@ jobs:
           git add -f android/app/debug.p12
           git status --short
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Dubai Queen v2.5 source (extracted to root, keep android/app/debug.p12 same)"
+            git commit -m "Publish Dubai Queen v3.0 source (extracted to root, keep android/app/debug.p12 same)"
             git push
           fi
 
@@ -93,20 +94,20 @@ jobs:
           APK=$(find android -path '*outputs/apk/debug/*.apk' | head -n 1)
           if [ -z "$APK" ]; then APK=$(find android -name '*.apk' | head -n 1); fi
           echo "APK: $APK"
-          cp "$APK" DubaiQueen-v2.5.apk
-          ls -lh DubaiQueen-v2.5.apk
+          cp "$APK" DubaiQueen-v3.0.apk
+          ls -lh DubaiQueen-v3.0.apk
 
-      - name: Create GitHub Release v2.5
+      - name: Create GitHub Release v3.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.5
-          name: Dubai Queen v2.5
-          files: DubaiQueen-v2.5.apk
+          tag_name: v3.0
+          name: Dubai Queen v3.0
+          files: DubaiQueen-v3.0.apk
           fail_on_unmatched_files: true
           body: |
-            Dubai Queen v2.5
+            Dubai Queen v3.0
 
-            - Source extracted from dubai-queen-mobile-app-v25.zip to repo root
+            - Source extracted from dubai-queen-mobile-app-v30.zip to repo root
             - Kept existing android/app/debug.p12 same
             - Built with assembleDebug only
-            - Asset: DubaiQueen-v2.5.apk
+            - Asset: DubaiQueen-v3.0.apk
