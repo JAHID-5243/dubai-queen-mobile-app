@@ -1,4 +1,4 @@
-Dubai Queen App v2.1 - Full Model Step 1
+Dubai Queen App v2.2 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -7,3 +7,8 @@ Database design: DATABASE_DESIGN.txt
 
 Stock: prottek product card-e customer 'Stock: X pcs' dekhbe; stock 0 hole Out of stock, cart-e jog hobe na.
 Stock ekhon placeholder 10 pcs sob product-e — Warehouse panel theke stock bodlano porer step.
+
+v2.2: Fixed debug keystore (android/app/debug.p12) — sob version-e eki signature thakbe,
+update install-e "package appears to be invalid" asbe na. Keystore file delete/regenerate korbe na.
+Build: assembleDebug (signed). Phone-e ekbar purono app uninstall kore v2.2 install korte hobe,
+tarpor theke update sorasori hobe.
