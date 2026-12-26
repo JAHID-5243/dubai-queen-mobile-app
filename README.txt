@@ -1,4 +1,4 @@
-Dubai Queen App v4.2 - Full Model Step 1
+Dubai Queen App v4.3 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -111,3 +111,10 @@ gold crown logo purple badge-e. Warehouse panel header-eo eki colour.
 Invoice print-e DUBAI QUEEN purple/gold gradient, crown logo, TAX INVOICE
 purple/gold line, table header purple/gold, COD box gold — print-eo colour
 asbe (print-color-adjust exact). Icon ager purple/gold crown-i ache.
+
+
+v4.3: Warehouse panel-e Driver Invoice Search result ar Orders-e boro
+green 'Google Maps-e Location khulun' button + customer name/phone/address
+sposto dekhabe (location pin na thakle sotorko lekha + address diye Maps
+search). Cancelled order alada lal 'Cancelled Orders' section-e, active
+order alada section-e. Invoice print ager motoi (location button print-e asbe na).

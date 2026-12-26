@@ -31,6 +31,16 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .inv .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:12px;margin-top:14px}
 .inv .sign div{border-bottom:1px solid #000;padding-bottom:26px}
 .cancelled{color:#b00020;font-weight:800}
+.locbox{border:3px solid #1b8a3c;background:#eaffef;border-radius:14px;padding:14px;margin:0 0 14px;font-family:system-ui,Arial}
+.locbox .loctitle{font-size:20px;font-weight:900;color:#0b5c24;margin:0 0 6px}
+.locbox .locaddr{font-size:16px;line-height:1.5;color:#1d1430;margin:4px 0 10px}
+.locbtn{display:block;text-align:center;background:linear-gradient(135deg,#1b8a3c,#0b5c24);color:#fff!important;text-decoration:none;font-size:20px;font-weight:900;padding:16px 12px;border-radius:12px;margin:8px 0;box-shadow:0 3px 10px #0003}
+.locbtn:active{transform:scale(.99)}
+.locbox .noloc{color:#b00020;font-weight:800;font-size:16px}
+.cancel-banner{background:#b00020;color:#fff;text-align:center;font-size:22px;font-weight:900;padding:12px;border-radius:12px;margin:0 0 12px}
+.cancel-sec{border:3px solid #b00020;background:#fff1f1;border-radius:16px;padding:14px;margin:18px 0}
+.cancel-sec>h2{color:#b00020;margin:0 0 6px}
+.active-sec>h2{color:#0b5c24}
 @media print{
   @page{size:A4;margin:10mm}
   header,#login,#tools,.noprint{display:none!important}
@@ -77,6 +87,24 @@ function listen(){
 function approve(k){firebase.database().ref('dubaiqueen/users/'+k+'/status').set('approved')}
 function dstr(ts){var d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function tstr(d){return dstr(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')}
+function mapsURL(o){
+  var loc=String(o.location||'').trim();
+  if(/^https?:\/\//i.test(loc))return loc;
+  if(/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(loc))return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);
+  var addr=[o.shop,o.shopRoom?('Shop/Room '+o.shopRoom):(o.room?('Room '+o.room):''),o.building,o.address].filter(Boolean).join(', ');
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc||addr||'Dubai, UAE');
+}
+function locationHTML(o){
+  var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
+  var has=!!String(o.location||'').trim();
+  return '<div class="locbox noprint">'
+    +(o.status=='cancelled'?'<div class="cancel-banner">❌ CANCELLED ORDER — এই order বাতিল</div>':'')
+    +'<p class="loctitle">📍 Delivery Location</p>'
+    +'<p class="locaddr"><b>'+esc(o.name||'')+'</b>'+(o.phone?' • 📞 '+esc(o.phone):'')+'<br>'+esc(addr||'Address দেওয়া নাই')+'</p>'
+    +(has?'':'<p class="noloc">⚠️ Customer location pin দেয় নাই — address দিয়ে Maps-এ খুঁজুন</p>')
+    +'<a class="locbtn" href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener">📍 Google Maps-এ Location খুলুন</a>'
+    +'</div>';
+}
 function invoiceHTML(o){
   var items=o.items||[],rows='',subEx=0,vatTot=0;
   items.forEach(function(x,i){
@@ -91,7 +119,7 @@ function invoiceHTML(o){
   });
   var del=Number(o.delivery||0),grand=Number(o.total||0);
   var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
-  return '<div class="inv">'
+  return '<div class="inv">'+locationHTML(o)
   +'<div class="top"><div class="logo"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
   +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
   +'EMAIL: '+esc(DQ_COMPANY.email)+' &nbsp;&nbsp; COMPLAINTS: '+esc(DQ_COMPANY.complaints)+'<br>'
@@ -104,7 +132,7 @@ function invoiceHTML(o){
   +'<div><b>CUSTOMER TRN:</b> '+esc(o.trn||'')+'</div><div><b>SALES DEPARTMENT:</b> OUTDOOR</div><div><b>PRINT DATE:</b> '+tstr(new Date())+'</div>'
   +'<div><b>INVOICE NUMBER</b> '+esc(o.invoice)+'</div><div></div><div><b>SALES BY:</b> '+esc(DQ_COMPANY.salesBy)+'</div>'
   +'<div style="grid-column:1/4"><b>CUSTOMER ADDRESS:</b> '+esc(addr)+'</div>'
-  +'<div style="grid-column:1/4"><b>NEW ADD. &amp; MOB. NO.:</b> '+(o.location?'<a href="'+esc(o.location)+'" target="_blank">📍 Delivery location (Google Maps)</a>':'')+'</div>'
+  +'<div style="grid-column:1/4"><b>NEW ADD. &amp; MOB. NO.:</b> '+(o.location?'<a href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener" style="font-size:16px;font-weight:900;color:#0b5c24">📍 Delivery location (Google Maps) — খুলুন</a>':'')+'</div>'
   +'</div>'
   +'<div class="remark"><span><b>REMARK:</b> DELIVERY '+(o.deliveryWhen?esc(o.deliveryWhen):'TODAY')+' - CASH ON DELIVERY</span><span>第1/1页</span></div>'
   +'<table><tr><th>SR</th><th>CODE</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
@@ -129,7 +157,14 @@ function invoiceHTML(o){
   +'</div>';
 }
 function render(){var ks=Object.keys(ORDERS).sort().reverse();
-  orders.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Order নাই</div>'}
+  if(!ks.length){orders.innerHTML='<div class="card">Order নাই</div>';return}
+  var act=ks.filter(function(k){return ORDERS[k].status!='cancelled'});
+  var can=ks.filter(function(k){return ORDERS[k].status=='cancelled'});
+  var h='<div class="active-sec"><h2 class="noprint">✅ Active Orders ('+act.length+')</h2>'
+    +(act.length?act.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Active order নাই</div>')+'</div>';
+  h+='<div class="cancel-sec"><h2 class="noprint">❌ Cancelled Orders ('+can.length+') — বাতিল order</h2>'
+    +(can.length?can.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<p>Cancelled order নাই</p>')+'</div>';
+  orders.innerHTML=h}
 function search(){var t=q.value.toLowerCase();
   var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')+' '+(o.items||[]).map(function(x){return (x.code||'')+' '+x.name}).join(' ')).toLowerCase().indexOf(t)>=0});
   sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
