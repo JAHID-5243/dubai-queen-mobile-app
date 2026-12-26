@@ -91,7 +91,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.0</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.1</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -651,7 +651,7 @@ function invoiceHTML(o){
   items.forEach(function(x,i){
     var line=Number(x.price)*Number(x.qty);
     var ex=line/1.05,vat=line-ex;subEx+=ex;vatTot+=vat;
-    rows+='<tr><td>'+(i+1)+'</td><td><b>'+esc(x.code||'—')+'</b></td><td>'+esc(x.name)+(x.code?' '+esc(x.code):'')+((x.pack||x.variant)?' ('+esc(x.pack||x.variant)+')':'')+'</td>'
+    rows+='<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+(x.code?' '+esc(x.code):'')+((x.pack||x.variant)?' ('+esc(x.pack||x.variant)+')':'')+'</td>'
       +'<td class="n">'+x.qty+'</td><td>pcs</td>'
       +'<td class="n">'+(Number(x.price)/1.05).toFixed(2)+'</td>'
       +'<td class="n">'+ex.toFixed(2)+'</td><td class="n">'+vat.toFixed(2)+'</td>'
@@ -677,7 +677,7 @@ function invoiceHTML(o){
   +'<div style="grid-column:1/4"><b>NEW ADD. &amp; MOB. NO.:</b> '+(o.location?'<a href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener" style="font-size:16px;font-weight:900;color:#0b5c24">📍 Delivery location (Google Maps) — খুলুন</a>':'')+'</div>'
   +'</div>'
   +'<div class="remark"><span><b>REMARK:</b> DELIVERY '+(o.deliveryWhen?esc(o.deliveryWhen):'TODAY')+' - CASH ON DELIVERY</span><span>第1/1页</span></div>'
-  +'<table><tr><th>SR</th><th>CODE</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
+  +'<table><tr><th>SR</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
   +rows+'</table>'
   +'<div class="bottom"><div class="terms"><b>TERMS &amp; CONDITIONS</b><br>'
   +'1. Exchange and refunds are permitted within seven (7) days from the invoice date, subject to presentation of the original invoice and items being returned in their original, unused and resalable condition.<br>'

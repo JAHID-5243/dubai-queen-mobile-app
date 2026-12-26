@@ -140,3 +140,11 @@ Prothombar panel-e '522 Product Server-e bosao' button chapte hobe.
 Order hole stock kombe, cancel hole stock ferot, edit hole hisab milbe —
 panel khola thakle sathe sathe, bondho thakle panel khullei reconcile hobe.
 Trading/Freelancer pending thakle app-e price dekhabe na (approval por dekhabe).
+
+
+v5.1: Invoice photo-r moto exact — PRODUCT NAME & DESCRIPTION ek column-e
+name + code + (pack), alada CODE column nai. Table: SR / PRODUCT NAME &
+DESCRIPTION / QTY / UNIT / UNIT PRICE / AMOUNT / VAT(5%) / TOTAL AMOUNT /
+outgoing. Header, TAX INVOICE, client/mobile/billing, terms, totals,
+payment, signature photo structure-ei. Dubai Queen naam/colour ar print-only
+Location QR ager motoi thakbe (admin panel screen-e QR dekhabe na).
