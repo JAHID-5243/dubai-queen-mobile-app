@@ -19,8 +19,8 @@ android {
         applicationId 'com.dubaiqueen.app'
         minSdk 24
         targetSdk 34
-        versionCode 16
-        versionName '3.4'
+        versionCode 17
+        versionName '3.6'
     }
     buildTypes {
         debug {

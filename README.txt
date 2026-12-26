@@ -1,4 +1,4 @@
-Dubai Queen App v3.4 - Full Model Step 1
+Dubai Queen App v3.6 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -68,3 +68,8 @@ v3.4: Cancel rule bodol — ajke order korle kal sokal 9tar agei cancel
 cancel bondho, karon 5 bhashay dekhabe. My Orders-e cancel deadline
 (date + 9:00 AM) clear lekha thakbe. Delivery rule ager motoi:
 kal bikal 2ta-rat 10ta, kal theke sorbochcho +7 din (1 week).
+
+
+v3.6: Account panel-e Forgot password button — email dile Firebase
+password reset email jabe, Bangla message dekhabe. Error message-o
+sohoj Banglay (email already use hole Login / Forgot password bolbe).

@@ -47,7 +47,7 @@ body.dark #chatpanel{background:#241737;color:#f2ecff}
 <div class="bar"><input id="q" placeholder="Search product…" oninput="shown=48;render()"><select id="type" onchange="render()"><option>Individual</option><option>Salon / Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
 <div class="langbar"><button class="langbtn" data-lang="en" onclick="setLang('en')">English</button><button class="langbtn" data-lang="ar" onclick="setLang('ar')">العربية</button><button class="langbtn" data-lang="ml" onclick="setLang('ml')">മലയാളം</button><button class="langbtn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button><button class="langbtn" data-lang="bn" onclick="setLang('bn')">বাংলা</button></div><div class="chips" id="chips"></div><div id="counttxt"></div>
 <div id="panel" class="sheet"></div><div class="grid" id="grid"></div><div id="morewrap"><button id="morebtn" onclick="showMore()"></button></div>
-<footer>Dubai Queen • v3.4</footer>
+<footer>Dubai Queen • v3.6</footer>
 <button id="darkbtn" onclick="toggleDark()">🌙</button>
 <button id="chatbtn" onclick="toggleChat()" aria-label="Chat">💬</button>
 <div id="chatpanel"><div id="chathead"><div><b id="chattitle"></b><br><small id="chatsub"></small></div><button onclick="toggleChat()">✕</button></div><div id="chatmsgs"></div><div id="chatchips"></div><form id="chatform" onsubmit="chatSend(event)"><input id="chatinput" autocomplete="off"><button id="chatsend" type="submit"></button></form></div>
@@ -190,6 +190,7 @@ if(localStorage.getItem('dq_dark')=='1'){document.body.classList.add('dark');doc
 <div id="licbox" style="display:none"><label id="lb_lic">Trade Licence number *</label><input id="alic"><label id="lb_trn">TRN number *</label><input id="atrn"><p id="licnote">Trading/Freelancer: Warehouse approve করার পর price দেখা যাবে।</p></div>
 <button class="wide" id="regbtn" onclick="dqRegister()">নতুন Account খোলো</button>
 <button class="wide" style="background:#fff;color:#6a1bb0;border:2px solid #6a1bb0" id="loginbtn" onclick="dqLogin()">Login</button>
+<button class="wide" style="background:#fff;color:#b91c1c;border:2px solid #b91c1c" id="forgotbtn" onclick="dqForgot()">Forgot password? / পাসওয়ার্ড ভুলে গেছি</button>
 <button class="wide" style="background:#eee;color:#333" id="closebtn" onclick="hideAcct()">বন্ধ করো</button>
 </div></div>
 <script>
@@ -197,13 +198,13 @@ var DQCFG={"apiKey": "AIzaSyBfkArvHbm6aqDZAjqW8m1R30cAX__upso", "authDomain": "h
 try{if(window.firebase){firebase.initializeApp(DQCFG);firebase.auth().onAuthStateChanged(function(u){dqUser=u;window.dqUser=u;if(u){firebase.database().ref('dubaiqueen/users/'+u.uid).once('value').then(function(s){dqProfile=s.val();dqAcctLabel();dqSyncQueue();dqSyncCancels()})}else{dqProfile=null;dqAcctLabel()}})}}catch(e){}
 
 var ATR={
-en:{account:'Account',title:'👑 Dubai Queen Account',email:'Email *',pass:'Password *',name:'Name',mobile:'Mobile / WhatsApp',type:'Account type',lic:'Trade Licence number *',trn:'TRN number *',licnote:'Trading/Freelancer: prices will show after Warehouse approval.',reg:'Create new account',login:'Login',close:'Close',needlic:'Licence + TRN required',neednet:'Internet needed to open account',done:'Account created ✅',pending:'Account created — Warehouse approval pending',logdone:'Login done ✅'},
-ar:{account:'الحساب',title:'👑 حساب دبي كوين',email:'البريد الإلكتروني *',pass:'كلمة المرور *',name:'الاسم',mobile:'الجوال / واتساب',type:'نوع الحساب',lic:'رقم الرخصة التجارية *',trn:'رقم TRN *',licnote:'التداول/العمل الحر: ستظهر الأسعار بعد موافقة المستودع.',reg:'إنشاء حساب جديد',login:'تسجيل الدخول',close:'إغلاق',needlic:'الرخصة + TRN مطلوبان',neednet:'يلزم الإنترنت لفتح الحساب',done:'تم إنشاء الحساب ✅',pending:'تم إنشاء الحساب — بانتظار موافقة المستودع',logdone:'تم تسجيل الدخول ✅'},
-ml:{account:'അക്കൗണ്ട്',title:'👑 ദുബായ് ക്വീൻ അക്കൗണ്ട്',email:'ഇമെയിൽ *',pass:'പാസ്‌വേഡ് *',name:'പേര്',mobile:'മൊബൈൽ / WhatsApp',type:'അക്കൗണ്ട് തരം',lic:'ട്രേഡ് ലൈസൻസ് നമ്പർ *',trn:'TRN നമ്പർ *',licnote:'Trading/Freelancer: Warehouse അംഗീകാരത്തിന് ശേഷം വില കാണാം.',reg:'പുതിയ അക്കൗണ്ട് തുറക്കൂ',login:'ലോഗിൻ',close:'അടയ്ക്കൂ',needlic:'ലൈസൻസ് + TRN വേണം',neednet:'അക്കൗണ്ട് തുറക്കാൻ ഇന്റർനെറ്റ് വേണം',done:'അക്കൗണ്ട് ഉണ്ടാക്കി ✅',pending:'അക്കൗണ്ട് ഉണ്ടാക്കി — Warehouse അംഗീകാരം ബാക്കി',logdone:'ലോഗിൻ ചെയ്തു ✅'},
-hi:{account:'खाता',title:'👑 दुबई क्वीन खाता',email:'ईमेल *',pass:'पासवर्ड *',name:'नाम',mobile:'मोबाइल / WhatsApp',type:'खाता प्रकार',lic:'ट्रेड लाइसेंस नंबर *',trn:'TRN नंबर *',licnote:'Trading/Freelancer: Warehouse मंज़ूरी के बाद कीमत दिखेगी।',reg:'नया खाता खोलें',login:'लॉगिन',close:'बंद करें',needlic:'लाइसेंस + TRN ज़रूरी है',neednet:'खाता खोलने के लिए इंटरनेट चाहिए',done:'खाता बन गया ✅',pending:'खाता बन गया — Warehouse मंज़ूरी बाकी',logdone:'लॉगिन हो गया ✅'},
-bn:{account:'Account',title:'👑 Dubai Queen Account',email:'Email *',pass:'Password *',name:'নাম / Name',mobile:'Mobile / WhatsApp',type:'Account type',lic:'Trade Licence number *',trn:'TRN number *',licnote:'Trading/Freelancer: Warehouse approve করার পর price দেখা যাবে।',reg:'নতুন Account খোলো',login:'Login',close:'বন্ধ করো',needlic:'Licence + TRN দিতে হবে',neednet:'Internet লাগবে account খুলতে',done:'Account হয়েছে ✅',pending:'Account হয়েছে — Warehouse approve বাকি',logdone:'Login হয়েছে ✅'}};
+en:{account:'Account',title:'👑 Dubai Queen Account',email:'Email *',pass:'Password *',name:'Name',mobile:'Mobile / WhatsApp',type:'Account type',lic:'Trade Licence number *',trn:'TRN number *',licnote:'Trading/Freelancer: prices will show after Warehouse approval.',reg:'Create new account',login:'Login',close:'Close',needlic:'Licence + TRN required',neednet:'Internet needed to open account',done:'Account created ✅',pending:'Account created — Warehouse approval pending',logdone:'Login done ✅',forgot:'Forgot password? / পাসওয়ার্ড ভুলে গেছি'},
+ar:{account:'الحساب',title:'👑 حساب دبي كوين',email:'البريد الإلكتروني *',pass:'كلمة المرور *',name:'الاسم',mobile:'الجوال / واتساب',type:'نوع الحساب',lic:'رقم الرخصة التجارية *',trn:'رقم TRN *',licnote:'التداول/العمل الحر: ستظهر الأسعار بعد موافقة المستودع.',reg:'إنشاء حساب جديد',login:'تسجيل الدخول',close:'إغلاق',needlic:'الرخصة + TRN مطلوبان',neednet:'يلزم الإنترنت لفتح الحساب',done:'تم إنشاء الحساب ✅',pending:'تم إنشاء الحساب — بانتظار موافقة المستودع',logdone:'تم تسجيل الدخول ✅',forgot:'نسيت كلمة المرور؟ / পাসওয়ার্ড ভুলে গেছি'},
+ml:{account:'അക്കൗണ്ട്',title:'👑 ദുബായ് ക്വീൻ അക്കൗണ്ട്',email:'ഇമെയിൽ *',pass:'പാസ്‌വേഡ് *',name:'പേര്',mobile:'മൊബൈൽ / WhatsApp',type:'അക്കൗണ്ട് തരം',lic:'ട്രേഡ് ലൈസൻസ് നമ്പർ *',trn:'TRN നമ്പർ *',licnote:'Trading/Freelancer: Warehouse അംഗീകാരത്തിന് ശേഷം വില കാണാം.',reg:'പുതിയ അക്കൗണ്ട് തുറക്കൂ',login:'ലോഗിൻ',close:'അടയ്ക്കൂ',needlic:'ലൈസൻസ് + TRN വേണം',neednet:'അക്കൗണ്ട് തുറക്കാൻ ഇന്റർനെറ്റ് വേണം',done:'അക്കൗണ്ട് ഉണ്ടാക്കി ✅',pending:'അക്കൗണ്ട് ഉണ്ടാക്കി — Warehouse അംഗീകാരം ബാക്കി',logdone:'ലോഗിൻ ചെയ്തു ✅',forgot:'പാസ്‌വേഡ് മറന്നോ? / পাসওয়ার্ড ভুলে গেছি'},
+hi:{account:'खाता',title:'👑 दुबई क्वीन खाता',email:'ईमेल *',pass:'पासवर्ड *',name:'नाम',mobile:'मोबाइल / WhatsApp',type:'खाता प्रकार',lic:'ट्रेड लाइसेंस नंबर *',trn:'TRN नंबर *',licnote:'Trading/Freelancer: Warehouse मंज़ूरी के बाद कीमत दिखेगी।',reg:'नया खाता खोलें',login:'लॉगिन',close:'बंद करें',needlic:'लाइसेंस + TRN ज़रूरी है',neednet:'खाता खोलने के लिए इंटरनेट चाहिए',done:'खाता बन गया ✅',pending:'खाता बन गया — Warehouse मंज़ूरी बाकी',logdone:'लॉगिन हो गया ✅',forgot:'पासवर्ड भूल गए? / পাসওয়ার্ড ভুলে গেছি'},
+bn:{account:'Account',title:'👑 Dubai Queen Account',email:'Email *',pass:'Password *',name:'নাম / Name',mobile:'Mobile / WhatsApp',type:'Account type',lic:'Trade Licence number *',trn:'TRN number *',licnote:'Trading/Freelancer: Warehouse approve করার পর price দেখা যাবে।',reg:'নতুন Account খোলো',login:'Login',close:'বন্ধ করো',needlic:'Licence + TRN দিতে হবে',neednet:'Internet লাগবে account খুলতে',done:'Account হয়েছে ✅',pending:'Account হয়েছে — Warehouse approve বাকি',logdone:'Login হয়েছে ✅',forgot:'Forgot password? / পাসওয়ার্ড ভুলে গেছি'}};
 function A(k){var l=(typeof lang!=='undefined'?lang:'en');return (ATR[l]&&ATR[l][k])||ATR.en[k]||k}
-function applyAcctLang(){var m={accttitle:'title',lb_email:'email',lb_pass:'pass',lb_name:'name',lb_mobile:'mobile',lb_type:'type',lb_lic:'lic',lb_trn:'trn',licnote:'licnote',regbtn:'reg',loginbtn:'login',closebtn:'close'};
+function applyAcctLang(){var m={accttitle:'title',lb_email:'email',lb_pass:'pass',lb_name:'name',lb_mobile:'mobile',lb_type:'type',lb_lic:'lic',lb_trn:'trn',licnote:'licnote',regbtn:'reg',loginbtn:'login',forgotbtn:'forgot',closebtn:'close'};
  Object.keys(m).forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=A(m[id])});
  var b=document.getElementById('acctbtn');if(b&&!dqUser)b.textContent='👤 '+A('account');
  var mo=document.getElementById('myordbtn');if(mo)mo.textContent=X('myorders');}
@@ -211,15 +212,33 @@ function dqAcctLabel(){var b=document.getElementById('acctbtn');if(b)b.textConte
 function showAcct(){applyAcctLang();document.getElementById('acct').style.display='grid';var t=document.getElementById('atype');t.onchange=function(){document.getElementById('licbox').style.display=(t.value=='Trading'||t.value=='Freelancer')?'block':'none'}}
 function hideAcct(){document.getElementById('acct').style.display='none'}
 function dqMsg(s){document.getElementById('acctstat').textContent=s}
+function dqErr(e){var c=(e&&e.code)||'';
+ if(c=='auth/email-already-in-use')return 'এই email দিয়ে আগেই account আছে। নতুন account খুলতে হবে না — Login করো। Password মনে না থাকলে Forgot password চাপো।';
+ if(c=='auth/invalid-credential'||c=='auth/wrong-password'||c=='auth/user-not-found')return 'Email বা password ভুল হয়েছে। ঠিক করে আবার দাও। Password মনে না থাকলে Forgot password চাপো।';
+ if(c=='auth/weak-password')return 'Password কমপক্ষে 6 অক্ষর দিতে হবে।';
+ if(c=='auth/invalid-email'||c=='auth/missing-email')return 'Email ঠিক করে লেখো।';
+ if(c=='auth/missing-password')return 'Password দাও।';
+ if(c=='auth/too-many-requests')return 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ wait করে তারপর একবার চাপো।';
+ if(c=='auth/network-request-failed')return 'Internet পাওয়া যাচ্ছে না। Internet চালু করে আবার চাপো।';
+ if(c=='auth/user-disabled')return 'এই account বন্ধ আছে। Warehouse-এ যোগাযোগ করো।';
+ if(c=='auth/operation-not-allowed')return 'এখন account খোলা যাচ্ছে না। পরে আবার চাপো।';
+ return 'হয়নি, আবার চেষ্টা করো। Password মনে না থাকলে Forgot password চাপো।'+(c?' ('+c+')':'')}
+function dqForgot(){var em=aemail.value.trim();
+ if(!em){dqMsg('আগে উপরে তোমার email লেখো, তারপর Forgot password চাপো।');return}
+ if(!window.firebase){dqMsg('Internet লাগবে। Internet চালু করে আবার চাপো।');return}
+ dqMsg('Email পাঠাচ্ছি, একটু wait করো…');
+ firebase.auth().sendPasswordResetEmail(em).then(function(){dqMsg('✅ Password বদলানোর email পাঠানো হয়েছে '+em+'-এ। Gmail খুলে email-এর link চাপো, নতুন password দাও, তারপর এখানে এসে Login করো। Email না পেলে Spam folder দেখো।')}).catch(function(e){dqMsg(dqErr(e))})}
 function dqRegister(){var em=aemail.value.trim(),pw=apass.value,ty=atype.value;
+ if(!em){dqMsg('Email লেখো।');return} if(!pw||pw.length<6){dqMsg('Password কমপক্ষে 6 অক্ষর দিতে হবে।');return}
  if(ty=='Trading'||ty=='Freelancer'){if(!alic.value.trim()||!atrn.value.trim()){dqMsg(A('needlic'));return}}
  if(!window.firebase){dqMsg(A('neednet'));return}
  firebase.auth().createUserWithEmailAndPassword(em,pw).then(function(c){
   var prof={name:aname.value.trim(),phone:aphone.value.trim(),email:em,type:ty,licence:alic.value.trim(),trn:atrn.value.trim(),status:(ty=='Trading'||ty=='Freelancer')?'pending':'approved',created:Date.now()};
   return firebase.database().ref('dubaiqueen/users/'+c.user.uid).set(prof).then(function(){dqProfile=prof;dqMsg(prof.status=='pending'?A('pending'):A('done'));dqAcctLabel()});
- }).catch(function(e){dqMsg(e.message)})}
-function dqLogin(){if(!window.firebase){dqMsg('Internet লাগবে');return}
- firebase.auth().signInWithEmailAndPassword(aemail.value.trim(),apass.value).then(function(){dqMsg(A('logdone'));hideAcct()}).catch(function(e){dqMsg(e.message)})}
+ }).catch(function(e){dqMsg(dqErr(e))})}
+function dqLogin(){if(!aemail.value.trim()){dqMsg('Email লেখো।');return} if(!apass.value){dqMsg('Password দাও। Password মনে না থাকলে Forgot password চাপো।');return}
+ if(!window.firebase){dqMsg('Internet লাগবে। Internet চালু করে আবার চাপো।');return}
+ firebase.auth().signInWithEmailAndPassword(aemail.value.trim(),apass.value).then(function(){dqMsg(A('logdone'));hideAcct()}).catch(function(e){dqMsg(dqErr(e))})}
 function dqSendOrder(o){try{var q=JSON.parse(localStorage.getItem('dq_queue')||'[]');q.push(o);localStorage.setItem('dq_queue',JSON.stringify(q))}catch(e){}
  dqSyncQueue()}
 function dqSyncQueue(){if(!window.firebase||!dqUser)return;var q=[];try{q=JSON.parse(localStorage.getItem('dq_queue')||'[]')}catch(e){}
