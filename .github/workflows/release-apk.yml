@@ -1,11 +1,11 @@
-name: Release APK v3.5
+name: Release APK v3.6
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "dubai-queen-mobile-app-v34.zip"
+      - "dubai-queen-mobile-app-v36.zip"
 
 permissions:
   contents: write
@@ -18,13 +18,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract v3.4 zip to repo root (keep ORIGINAL debug.p12 from zip, no overrides)
+      - name: Extract v3.6 zip to repo root (keep ORIGINAL debug.p12 from zip, no overrides)
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v34.zip ]; then echo "dubai-queen-mobile-app-v34.zip missing"; exit 1; fi
-          rm -rf /tmp/v34 && mkdir -p /tmp/v34
-          unzip -q dubai-queen-mobile-app-v34.zip -d /tmp/v34
-          ANDROID_DIR=$(find /tmp/v34 -maxdepth 5 -type d -name android | head -n 1)
+          if [ ! -f dubai-queen-mobile-app-v36.zip ]; then echo "dubai-queen-mobile-app-v36.zip missing"; exit 1; fi
+          rm -rf /tmp/v36 && mkdir -p /tmp/v36
+          unzip -q dubai-queen-mobile-app-v36.zip -d /tmp/v36
+          ANDROID_DIR=$(find /tmp/v36 -maxdepth 5 -type d -name android | head -n 1)
           if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
           SRC=$(dirname "$ANDROID_DIR")
           echo "Extracting root from: $SRC"
@@ -64,41 +64,41 @@ jobs:
           set -e
           APK=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
           echo "APK: $APK"
-          cp "$APK" DubaiQueen-v3.5.apk
+          cp "$APK" DubaiQueen-v3.6.apk
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           echo "SDK: $SDK"
           APKSIGNER=$(ls "$SDK"/build-tools/*/apksigner | sort -V | tail -n 1)
           echo "apksigner: $APKSIGNER"
-          "$APKSIGNER" verify --verbose --print-certs DubaiQueen-v3.5.apk
+          "$APKSIGNER" verify --verbose --print-certs DubaiQueen-v3.6.apk
           AAPT=$(ls "$SDK"/build-tools/*/aapt | sort -V | tail -n 1)
-          "$AAPT" dump badging DubaiQueen-v3.5.apk | head -n 5
-          ls -lh DubaiQueen-v3.5.apk
-          sha256sum DubaiQueen-v3.5.apk
+          "$AAPT" dump badging DubaiQueen-v3.6.apk | head -n 5
+          ls -lh DubaiQueen-v3.6.apk
+          sha256sum DubaiQueen-v3.6.apk
 
       - name: Commit extracted source (original debug.p12, versionCode 16)
         run: |
           set -e
-          rm -f dubai-queen-mobile-app-v34.zip
+          rm -f dubai-queen-mobile-app-v36.zip
           rm -rf android/app/build android/build android/.gradle .gradle build
           rm -f android/local.properties local.properties
           rm -rf .github
           git checkout HEAD -- .github
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- . ":(exclude)DubaiQueen-v3.5.apk"
+          git add -A -- . ":(exclude)DubaiQueen-v3.6.apk"
           git status --short
-          if git diff --cached --quiet; then echo "No source changes to commit"; else git commit -m "Rebuild v3.5 from v3.4 zip: original debug.p12, versionCode 16 unchanged"; git push origin HEAD:main; fi
+          if git diff --cached --quiet; then echo "No source changes to commit"; else git commit -m "Rebuild v3.6 from v3.6 zip: original debug.p12, versionCode 16 unchanged"; git push origin HEAD:main; fi
 
-      - name: Create GitHub Release v3.5
+      - name: Create GitHub Release v3.6
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          NOTES="Dubai Queen v3.5 - urgent fix rebuild. Built with assembleDebug from the v3.4 source zip extracted to repo root, keeping the ORIGINAL android/app/debug.p12 from the zip (not restored or overridden) and the pack versionCode 16 unchanged (no version override), using the pack build.gradle signing exactly. APK verified signed with apksigner verify in the workflow log."
-          if gh release view v3.5 >/dev/null 2>&1; then
-            gh release upload v3.5 DubaiQueen-v3.5.apk --clobber
-            gh release edit v3.5 --title "Dubai Queen v3.5" --notes "$NOTES" --latest
+          NOTES="Dubai Queen v3.6 - urgent fix rebuild. Built with assembleDebug from the v3.6 source zip extracted to repo root, keeping the ORIGINAL android/app/debug.p12 from the zip (not restored or overridden) and the pack versionCode 16 unchanged (no version override), using the pack build.gradle signing exactly. APK verified signed with apksigner verify in the workflow log."
+          if gh release view v3.6 >/dev/null 2>&1; then
+            gh release upload v3.6 DubaiQueen-v3.6.apk --clobber
+            gh release edit v3.6 --title "Dubai Queen v3.6" --notes "$NOTES" --latest
           else
-            gh release create v3.5 DubaiQueen-v3.5.apk --title "Dubai Queen v3.5" --notes "$NOTES" --latest
+            gh release create v3.6 DubaiQueen-v3.6.apk --title "Dubai Queen v3.6" --notes "$NOTES" --latest
           fi
-          gh release view v3.5
+          gh release view v3.6
