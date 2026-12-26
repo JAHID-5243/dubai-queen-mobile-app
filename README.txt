@@ -171,3 +171,5 @@ app-e Staff/Trading/Freelancer customer oi dam-i dekhbe (ctn/pcs duitai),
 server-e purono dam thakleo app auto hisab dekhabe.
 Server-e bosate dq-products-final-prices.json Firebase dubaiqueen/products node-e
 import korte hobe (stock 100 ctn oporibortito; import-e stock 100 reset hobe).
+
+v5.8: Agent order status bolte parbe - invoice number dile position (New/Preparing/Out for Delivery/Delivered), delivery date/time, driver ber hole janabe (app khola thakle status bodlale agent nije janabe). My Orders-e status timeline.
