@@ -49,7 +49,7 @@ body.dark #chatpanel{background:#241737;color:#f2ecff}
 <div class="bar"><input id="q" placeholder="Search product…" oninput="dqSearch()"><select id="type" onchange="render()"><option>Individual</option><option>Salon / Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
 <div class="langbar"><button class="langbtn" data-lang="en" onclick="setLang('en')">English</button><button class="langbtn" data-lang="ar" onclick="setLang('ar')">العربية</button><button class="langbtn" data-lang="ml" onclick="setLang('ml')">മലയാളം</button><button class="langbtn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button><button class="langbtn" data-lang="bn" onclick="setLang('bn')">বাংলা</button></div><div class="chips" id="chips"></div><div id="counttxt"></div>
 <div id="panel" class="sheet"></div><div class="grid" id="grid"></div><div id="morewrap"><button id="morebtn" onclick="showMore()"></button></div>
-<footer><span style="color:#6a1bb0;font-weight:800;letter-spacing:.6px">DUBAI</span> <span style="color:#b8860b;font-weight:800;letter-spacing:.6px">QUEEN</span> • v5.9</footer>
+<footer><span style="color:#6a1bb0;font-weight:800;letter-spacing:.6px">DUBAI</span> <span style="color:#b8860b;font-weight:800;letter-spacing:.6px">QUEEN</span> • v6.0</footer>
 <button id="darkbtn" onclick="toggleDark()">🌙</button>
 <button id="chatbtn" onclick="toggleChat()" aria-label="Chat">💬</button>
 <div id="chatpanel"><div id="chathead"><div><b id="chattitle"></b><br><small id="chatsub"></small></div><button onclick="toggleChat()">✕</button></div><div id="chatmsgs"></div><div id="chatchips"></div><form id="chatform" onsubmit="chatSend(event)"><input id="chatinput" autocomplete="off"><button id="chatsend" type="submit"></button></form></div>
@@ -89,7 +89,7 @@ function updTotals(){let it=items(),sub=it.reduce((s,x)=>s+x.uprice*x.q,0);let a
 function D(k){if(k=='chipStatus')return osT('chip');return (DQA[lang]&&DQA[lang][k])||DQA.en[k]||k}
 let chatOpened=false;
 
-/* ---- v5.8 order status: agent + My Orders timeline ---- */
+/* ---- v6.0 order status: agent + My Orders timeline ---- */
 const OS_STEPS=['new','preparing','out','delivered'];
 const OS_L={en:{new:'🆕 New',preparing:'📦 Preparing',out:'🚚 Out for Delivery',delivered:'✅ Delivered',cancelled:'❌ Cancelled',pos:'Order position',del:'Delivery',driverOut:'🚚 Driver has left with your order — it is on the way to you.',driverWait:'Driver has not left yet. The driver will leave for your delivery on the date/time above.',driverDone:'✅ Your order has been delivered.',ask:'Please type your invoice number (example: DQ-261226-1608) and I will tell you the order position, delivery date/time and whether the driver has left.',notFound:'I could not find that invoice in your account. Please check the invoice number, and make sure you are logged in with the same account used for the order.',login:'Please log in first with the same account used for the order, then type your invoice number.',latest:'Your latest order:',chip:'📦 Order Status',changed:'📦 Order update'},
 bn:{new:'🆕 নতুন (New)',preparing:'📦 তৈরি হচ্ছে (Preparing)',out:'🚚 ডেলিভারিতে বের হয়েছে (Out for Delivery)',delivered:'✅ ডেলিভারি হয়ে গেছে (Delivered)',cancelled:'❌ Cancelled',pos:'Order এখন কোন position-এ',del:'Delivery',driverOut:'🚚 Driver আপনার order নিয়ে বের হয়ে গেছে — এখন আপনার দিকে আসছে।',driverWait:'Driver এখনো বের হয় নাই। উপরের delivery date/time-এ driver delivery-র জন্য বের হবে।',driverDone:'✅ আপনার order delivery হয়ে গেছে।',ask:'আপনার invoice number লিখুন (যেমন: DQ-261226-1608), আমি order কোন position-এ আছে, delivery date/time আর driver বের হয়েছে কিনা বলে দিব।',notFound:'এই invoice আপনার account-এ পেলাম না। Invoice number ঠিক আছে কিনা দেখুন, আর order-এর সময়ের একই account-এ login করুন।',login:'আগে order-এর সময়ের একই account-এ login করুন, তারপর invoice number লিখুন।',latest:'আপনার সবশেষ order:',chip:'📦 Order Status',changed:'📦 Order update'},
@@ -280,8 +280,8 @@ let dw=delWhen();let miss=[];if(!nm)miss.push('নাম (Name)');if(!ph)miss.pu
 if(miss.length){alert('সব তথ্য দিতে হবে। বাকি আছে:\n• '+miss.join('\n• '));return}
 let inv='DQ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Date.now().toString().slice(-4);
 let it=items(),subtotal=it.reduce((s,x)=>s+x.uprice*x.q,0);let area=(document.getElementById('area')||{}).value||'dubai';let del=delCharge(subtotal,area);let total=subtotal+del;
-try{let _ord={area:area,subtotal:subtotal,delivery:del,invoice:inv,name:nm,phone:ph,shop:shop,shopRoom:shopRoom,building:bld,room:room,address:ad,location:loc,deliveryDate:dw.date,deliverySlot:dw.slot,deliveryTime:dw.time,deliveryWhen:dw.label,deliveryAt:dw.at,cancelBy:new Date(dw.date+'T09:00:00').getTime(),payment:'COD',items:it.map(x=>({id:x.p.id,code:x.p.code||'',name:x.p.name+(x.color?' ('+x.color+')':''),color:x.color,variant:(V[x.p.id]&&V[x.p.id].v)||'',pack:x.p.pack||((V[x.p.id]&&V[x.p.id].pk)||''),qty:x.q,unit:x.unit,pcsPerCtn:pcsPerCtn(x.p),price:x.uprice})),total:total,status:'new',type:(dqProfile?dqProfile.type:'Individual'),created:Date.now()};try{let _mo=JSON.parse(localStorage.getItem('dq_myorders')||'[]');_mo.unshift(_ord);localStorage.setItem('dq_myorders',JSON.stringify(_mo.slice(0,50)))}catch(e2){}try{dqSendOrder(_ord)}catch(e3){}}catch(e){}
-document.getElementById('panel').innerHTML=`<h2>${X('done')}</h2><p>${X('invoice')}: <b>${inv}</b></p><p>${esc(nm)} • ${esc(ph)}</p>`+(shop?`<p>🏪 Shop: ${esc(shop)}</p>`:'')+(bld?`<p>🏢 Building: ${esc(bld)}</p>`:'')+(shopRoom?`<p>🚪 Shop / Room: ${esc(shopRoom)}</p>`:'')+(ad?`<p>🏠 ${esc(ad)}</p>`:'')+`<p>🗓️ ${X('deldate')}: <b>${esc(dw.label)}</b></p>`+(loc?`<p>📍 <a class="loclink" href="${esc(loc)}" target="_blank">Delivery location (Google Maps)</a><br><small>${esc(loc)}</small></p>`:'')+it.map(x=>`<div class="row"><span>${esc(x.p.name)}${x.p.code?' <b>['+esc(x.p.code)+']</b>':''}${x.color?' ('+esc(x.color)+')':''} × ${x.q} ${x.unit}</span><b>${(x.uprice*x.q).toFixed(2)}</b></div>`).join('')+`<div class="totrow"><span>${T('subtotal')}</span><span>AED ${subtotal.toFixed(2)}</span></div><div class="totrow"><span>${T('delivery')} (${area})</span><span>${area=='intl'?T('cargoTBD'):(del==0?T('free'):'AED '+del.toFixed(2))}</span></div><h3>${X('grand')}: AED ${total.toFixed(2)}</h3><p class="note">Test order — location এখন এই phone-এই আছে। Online server connect হলে order + location Warehouse panel ও driver পাবে এবং invoice print হবে।</p>`;
+try{let _ord={area:area,subtotal:subtotal,delivery:del,invoice:inv,name:nm,phone:ph,shop:shop,shopRoom:shopRoom,building:bld,room:room,address:ad,location:loc,deliveryDate:dw.date,deliverySlot:dw.slot,deliveryTime:dw.time,deliveryWhen:dw.label,deliveryAt:dw.at,cancelBy:new Date(dw.date+'T09:00:00').getTime(),payment:'COD',items:it.map(x=>({id:x.p.id,code:x.p.code||'',name:x.p.name+(x.color?' ('+x.color+')':''),color:x.color||'',variant:(V[x.p.id]&&V[x.p.id].v)||'',pack:x.p.pack||((V[x.p.id]&&V[x.p.id].pk)||''),qty:x.q,unit:x.unit,pcsPerCtn:pcsPerCtn(x.p),price:x.uprice})),total:total,status:'new',type:(dqProfile?dqProfile.type:'Individual'),created:Date.now()};try{let _mo=JSON.parse(localStorage.getItem('dq_myorders')||'[]');_mo.unshift(_ord);localStorage.setItem('dq_myorders',JSON.stringify(_mo.slice(0,50)))}catch(e2){}try{dqSendOrder(_ord)}catch(e3){}}catch(e){}
+document.getElementById('panel').innerHTML=`<h2>${X('done')}</h2><p>${X('invoice')}: <b>${inv}</b></p><p>${esc(nm)} • ${esc(ph)}</p>`+(shop?`<p>🏪 Shop: ${esc(shop)}</p>`:'')+(bld?`<p>🏢 Building: ${esc(bld)}</p>`:'')+(shopRoom?`<p>🚪 Shop / Room: ${esc(shopRoom)}</p>`:'')+(ad?`<p>🏠 ${esc(ad)}</p>`:'')+`<p>🗓️ ${X('deldate')}: <b>${esc(dw.label)}</b></p>`+(loc?`<p>📍 <a class="loclink" href="${esc(loc)}" target="_blank">Delivery location (Google Maps)</a><br><small>${esc(loc)}</small></p>`:'')+it.map(x=>`<div class="row"><span>${esc(x.p.name)}${x.p.code?' <b>['+esc(x.p.code)+']</b>':''}${x.color?' ('+esc(x.color)+')':''} × ${x.q} ${x.unit}</span><b>${(x.uprice*x.q).toFixed(2)}</b></div>`).join('')+`<div class="totrow"><span>${T('subtotal')}</span><span>AED ${subtotal.toFixed(2)}</span></div><div class="totrow"><span>${T('delivery')} (${area})</span><span>${area=='intl'?T('cargoTBD'):(del==0?T('free'):'AED '+del.toFixed(2))}</span></div><h3>${X('grand')}: AED ${total.toFixed(2)}</h3><p class="note" id="dqsyncstat">⏳ Order server-এ পাঠানো হচ্ছে… একটু wait করো, app বন্ধ করো না।</p>`;
 cart={};count();window.scrollTo(0,0)}
 if(localStorage.getItem('dq_dark')=='1'){document.body.classList.add('dark');document.getElementById('darkbtn').textContent='☀️'}applyLang();render()</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -352,11 +352,31 @@ function dqRegister(){var em=aemail.value.trim(),pw=apass.value,ty=atype.value;
 function dqLogin(){if(!aemail.value.trim()){dqMsg('Email লেখো।');return} if(!apass.value){dqMsg('Password দাও। Password মনে না থাকলে Forgot password চাপো।');return}
  if(!window.firebase){dqMsg('Internet লাগবে। Internet চালু করে আবার চাপো।');return}
  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){return firebase.auth().signInWithEmailAndPassword(aemail.value.trim(),apass.value)}).then(function(){dqMsg(A('logdone'));hideAcct()}).catch(function(e){dqMsg(dqErr(e))})}
-function dqSendOrder(o){try{var q=JSON.parse(localStorage.getItem('dq_queue')||'[]');q.push(o);localStorage.setItem('dq_queue',JSON.stringify(q))}catch(e){}
+function dqClean(o){return JSON.parse(JSON.stringify(o,function(k,v){return v===undefined?'':v}))}
+function dqSyncStat(txt){var e=document.getElementById('dqsyncstat');if(e)e.textContent=txt}
+function dqSendOrder(o){try{var q=JSON.parse(localStorage.getItem('dq_queue')||'[]');if(!q.some(function(x){return x.invoice==o.invoice}))q.push(dqClean(o));localStorage.setItem('dq_queue',JSON.stringify(q))}catch(e){}
  dqSyncQueue()}
-function dqSyncQueue(){if(!window.firebase||!dqUser)return;var q=[];try{q=JSON.parse(localStorage.getItem('dq_queue')||'[]')}catch(e){}
- if(!q.length)return;var o=q[0];o.uid=dqUser.uid;o.email=dqUser.email;
- firebase.database().ref('dubaiqueen/orders/'+o.invoice).set(o).then(function(){q.shift();localStorage.setItem('dq_queue',JSON.stringify(q));dqSyncQueue()}).catch(function(){})}
+var _dqSyncing=false,_dqRetry=null;
+function dqSyncQueue(){if(_dqSyncing)return;var q=[];try{q=JSON.parse(localStorage.getItem('dq_queue')||'[]')}catch(e){}
+ if(!q.length){dqSyncStat('✅ Order server-এ পৌঁছেছে — Warehouse panel-এ দেখা যাবে।');return}
+ if(!window.firebase||!dqUser){dqSyncStat('⏳ Login/internet হলে order server-এ যাবে। App খোলা রাখো।');return}
+ _dqSyncing=true;var pending=q.slice(),failed=[],done=0;
+ function next(i){
+   if(i>=pending.length){_dqSyncing=false;
+     try{localStorage.setItem('dq_queue',JSON.stringify(failed))}catch(e){}
+     if(failed.length){dqSyncStat('⏳ '+failed.length+'টা order এখনো server-এ যায় নাই — internet check করো, app নিজে আবার পাঠাবে।');
+       clearTimeout(_dqRetry);_dqRetry=setTimeout(dqSyncQueue,15000);}
+     else dqSyncStat('✅ Order server-এ পৌঁছেছে — Warehouse panel-এ দেখা যাবে।');
+     return}
+   var o=dqClean(pending[i]);delete o._err;o.uid=dqUser.uid;o.email=dqUser.email;
+   firebase.database().ref('dubaiqueen/orders/'+o.invoice).set(o)
+     .then(function(){done++;next(i+1)})
+     .catch(function(err){o._err=(err&&err.code)||'sync-failed';failed.push(o);next(i+1)});
+ }
+ next(0)}
+window.dqSyncQueue=dqSyncQueue;
+window.addEventListener('online',function(){setTimeout(dqSyncQueue,500)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(dqSyncQueue,500)});
 function dqSyncCancels(){if(!window.firebase||!dqUser)return;var q=[];try{q=JSON.parse(localStorage.getItem('dq_cancelqueue')||'[]')}catch(e){}if(!q.length)return;var inv=q[0];firebase.database().ref('dubaiqueen/orders/'+inv).update({status:'cancelled',cancelledAt:Date.now()}).then(function(){q.shift();localStorage.setItem('dq_cancelqueue',JSON.stringify(q));dqSyncCancels()}).catch(function(){})}
 window.dqSyncCancels=dqSyncCancels;
 function dqSyncEdits(){if(!window.firebase||!dqUser)return;var q=[];try{q=JSON.parse(localStorage.getItem('dq_editqueue')||'[]')}catch(e){}if(!q.length)return;var o=q[0];o.uid=dqUser.uid;o.email=dqUser.email;firebase.database().ref('dubaiqueen/orders/'+o.invoice).update(o).then(function(){q.shift();localStorage.setItem('dq_editqueue',JSON.stringify(q));dqSyncEdits()}).catch(function(){})}

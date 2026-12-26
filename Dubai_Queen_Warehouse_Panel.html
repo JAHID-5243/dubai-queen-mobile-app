@@ -98,7 +98,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.9</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.0</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -167,8 +167,8 @@ table.tbl tr:hover td{background:#faf6ff}
 <section class="page" id="page-orders">
 <div class="card"><h2>🧾 Orders</h2>
 <div class="toolbar"><input id="oq" placeholder="Invoice / customer / shop / phone" oninput="renderOrders()">
-<select id="ofilter" onchange="renderOrders()"><option value="">All status</option><option value="new">New</option><option value="preparing">Preparing</option><option value="out">Out for Delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
-<div class="tblwrap" id="olist"></div></div>
+<select id="ofilter" onchange="renderOrders()"><option value="" selected>All status</option><option value="new">New</option><option value="preparing">Preparing</option><option value="out">Out for Delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+<p><button class="btn sm" id="orefresh" onclick="refreshOrders()">🔄 Refresh Orders</button> <span class="muted" id="ostatus"></span></p><div class="tblwrap" id="olist"></div></div>
 <div id="odetail"></div>
 </section>
 
@@ -273,7 +273,7 @@ function stockDiff(deducted,desired){
   return out; /* + = stock ফেরত, - = stock কমবে */
 }
 function desiredStockItems(o){
-  if(!o||o.status=='cancelled')return{};
+  if(!o||String(o.status||'').toLowerCase()=='cancelled')return{};
   var pm={};try{productList().forEach(function(pr){pm[String(pr.id)]=pr})}catch(e){}
   var m={};(o.items||[]).forEach(function(x){if(x.id!=null&&x.id!==''){var k=String(x.id);m[k]=Math.round(((m[k]||0)+itemCtnQty(x,pm[k]))*1e6)/1e6}});
   return m;
@@ -316,7 +316,7 @@ function login(){
     return firebase.auth().signInWithEmailAndPassword(em.value.trim(),pw.value);
   }).catch(function(e){msg.textContent=e.message});
 }
-function logout(){firebase.auth().signOut()}
+function logout(){_listening=false;firebase.auth().signOut()}
 firebase.auth().onAuthStateChanged(function(u){
   if(!u){ME=null;document.getElementById('layout').style.display='none';document.getElementById('loginwrap').style.display='block';
     document.getElementById('logoutbtn').style.display='none';document.getElementById('who').textContent='';return}
@@ -331,7 +331,7 @@ firebase.auth().onAuthStateChanged(function(u){
 });
 var _listening=false;
 function listen(){if(_listening)return;_listening=true;
-  ref('orders').on('value',function(s){ORDERS=s.val()||{};renderAll();reconcileAllStock()});
+  ref('orders').on('value',function(s){ORDERS=s.val()||{};var e=document.getElementById('ostatus');if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock()},function(err){var e=document.getElementById('ostatus');if(e)e.textContent='❌ Order আসে নাই: '+(err&&err.message||err)+' — Refresh চাপো'});
   ref('users').on('value',function(s){USERS=s.val()||{};renderAll()});
   ref('customers').on('value',function(s){CUSTOMERS=s.val()||{};renderAll()});
   ref('products').on('value',function(s){PRODUCTS=s.val();SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();reconcileAllStock()});
@@ -339,6 +339,7 @@ function listen(){if(_listening)return;_listening=true;
   ref('driverCodes').on('value',function(s){DRIVERCODES=s.val()||{};renderCodes()});
   ref('stockHistory').limitToLast(200).on('value',function(s){STOCKHIST=s.val()||{};renderStockHist()});
 }
+function refreshOrders(){var e=document.getElementById('ostatus');if(e)e.textContent='⏳ Refresh হচ্ছে…';try{ref('orders').off()}catch(x){}ref('orders').on('value',function(s){ORDERS=s.val()||{};renderAll();reconcileAllStock()},function(err){if(e)e.textContent='❌ '+(err&&err.message||err)});ref('orders').once('value').then(function(s){ORDERS=s.val()||{};if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock()}).catch(function(err){if(e)e.textContent='❌ '+(err&&err.message||err)})}
 function showPage(p){
   document.querySelectorAll('#sidebar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')==p)});
   document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id=='page-'+p)});
@@ -491,27 +492,38 @@ function renderStockHist(){
 /* order -> stock: panel reconcile (order/cancel/edit সব) */
 var _reconBusy={};
 function reconcileAllStock(){
-  if(!SEEDED||!ME)return;
+  if(!PRODUCTS||!ME)return;
   Object.keys(ORDERS).forEach(function(inv){reconcileOrderStock(inv)});
 }
+function canonStock(o){var r={};Object.keys(o||{}).sort().forEach(function(k){r[k]=Number(o[k])||0});return JSON.stringify(r)}
 function reconcileOrderStock(inv){
-  var o=ORDERS[inv];if(!o||_reconBusy[inv])return;
+  var o=ORDERS[inv];if(!o||_reconBusy[inv]||!PRODUCTS)return;
   var desired=desiredStockItems(o),deducted=o.stockDeductedItems||{};
   var diff=stockDiff(deducted,desired);
   if(!Object.keys(diff).length)return;
+  /* ordered product server-এ না থাকলে আগে বসাও (stock 100 ctn), তারপর কমাও */
+  var missing=Object.keys(desired).filter(function(id){return !PRODUCTS[id]});
+  if(missing.length){
+    var upd={};missing.forEach(function(id){var sp=SEED.filter(function(x){return String(x.id)==String(id)})[0];
+      if(sp)upd[id]={id:sp.id,code:sp.code||'',name:sp.name,cat:sp.cat||'',pack:sp.pack||'',photo:'',stock:100,active:true,prices:seedPrices(sp),price:Number(sp.price)||0,updatedAt:Date.now()}});
+    if(Object.keys(upd).length){ref('products').update(upd).then(function(){reconcileOrderStock(inv)}).catch(function(){});return}
+  }
   _reconBusy[inv]=true;
-  /* claim: দুই panel একসাথে চালালে একজনই পাবে */
   ref('orders/'+inv+'/stockDeductedItems').transaction(function(cur){
-    var curS=JSON.stringify(cur||{}),oldS=JSON.stringify(deducted);
-    if(curS!==oldS)return; /* abort — অন্য panel করেছে */
+    if(canonStock(cur)!==canonStock(deducted))return;
     return desired;
   }).then(function(res){
     if(!res.committed){_reconBusy[inv]=false;return}
-    var type=o.status=='cancelled'?'cancel-return':(Object.keys(deducted).length?'edit-adjust':'order');
+    var type=String(o.status||'').toLowerCase()=='cancelled'?'cancel-return':(Object.keys(deducted).length?'edit-adjust':'order');
     var jobs=Object.keys(diff).map(function(id){return applyStockDelta(id,diff[id],type,o.invoice||inv,'')});
     return Promise.all(jobs).then(function(){
-      ref('orders/'+inv).update({stockDeducted:Object.keys(desired).length>0,stockAt:Date.now()});
+      return ref('orders/'+inv).update({stockDeducted:Object.keys(desired).length>0,stockAt:Date.now()});
+    }).then(function(){_reconBusy[inv]=false})
+    .catch(function(err){
+      /* stock কমা fail হলে claim ফেরত — পরে আবার চেষ্টা হবে, হিসাব আটকাবে না */
       _reconBusy[inv]=false;
+      ref('orders/'+inv+'/stockDeductedItems').set(deducted).catch(function(){});
+      var e=document.getElementById('ostatus');if(e)e.textContent='❌ Stock কমে নাই: '+(err&&err.message||err)+' — Refresh চাপো';
     });
   }).catch(function(){_reconBusy[inv]=false});
 }
@@ -529,7 +541,7 @@ function orderRows(ks){
 function renderOrders(){
   var q=(document.getElementById('oq').value||'').toLowerCase(),f=document.getElementById('ofilter').value;
   var ks=Object.keys(ORDERS).sort(function(a,b){return (ORDERS[b].created||0)-(ORDERS[a].created||0)})
-    .filter(function(k){var o=ORDERS[k];return (!f||(o.status||'new')==f)
+    .filter(function(k){var o=ORDERS[k];return (!f||String(o.status||'new').toLowerCase()==f)
       &&(!q||((o.invoice||k)+' '+o.name+' '+o.shop+' '+o.phone).toLowerCase().indexOf(q)>=0)});
   olist.innerHTML=ks.length?orderRows(ks):'<p class="muted">Order নাই</p>';
 }
