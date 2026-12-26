@@ -28,10 +28,6 @@ jobs:
           if [ -z "$ROOT" ]; then ROOT=/tmp/pkg; fi
           echo "Package root: $ROOT"
           ls -la "$ROOT"
-          echo "=== Pack workflow (as shipped) ==="
-          cat "$ROOT"/.github/workflows/*.yml 2>/dev/null || echo "(none in pack)"
-          echo "=== build.gradle signing/version (exact) ==="
-          grep -nE "versionCode|versionName|signingConfig|storeFile|storePassword|keyAlias|keyPassword" "$ROOT"/android/app/build.gradle || true
           rsync -a --exclude='.git' "$ROOT"/ ./
           cp /tmp/debug.p12.orig android/app/debug.p12
           rm -rf /tmp/pkg
@@ -44,14 +40,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: Build debug APK (assembleDebug) and verify signing
         run: |
           set -e
           if [ ! -f dubai-queen-mobile-app-v39.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cd ..
+          gradle -p android assembleDebug --no-daemon
           cp android/app/build/outputs/apk/debug/app-debug.apk DubaiQueen-v3.9.apk
           cp DubaiQueen-v3.9.apk /tmp/DubaiQueen-v3.9.apk
           ls -lh DubaiQueen-v3.9.apk
