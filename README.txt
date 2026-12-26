@@ -90,3 +90,16 @@ delivery date/time bodol, address bodol. Cancelled order-eo Edit kore abar
 active kora jabe (deadline age hole). Save hole total abar hisab, server-e
 update jabe (offline hole queue, login/internet hole auto). Deadline par
 hole Edit hobe na, karon 5 bhashay dekhabe.
+
+v4.1: Invoice-e product code number soho asbe — prottek item line-e code.
+Warehouse panel invoice print Jahid-er photo structure-e (TAX INVOICE,
+client/mobile/billing date/customer TRN/sales dept/print date/invoice
+number/sales by/address/new add & mob/remark, table SR/CODE/PRODUCT NAME
+& DESCRIPTION/QTY/UNIT/UNIT PRICE/AMOUNT/VAT(5%)/TOTAL AMOUNT/outgoing,
+description-eo name + code + pack photo-r moto, terms 7 point photo-r
+lekha, total/VAT/grand total, payment term/amount received/difference,
+bill/delivery/item prepared/consignee signature) — A4 print.
+Cart, My Orders, Edit Order, Order Done invoice ar WhatsApp order-eo
+code dekhabe. Order data-te item-er id/code/pack save hobe; purono
+order-e code na thakle product name diye code khuje dekhabe. Warehouse
+search-e product code diyeo khonja jabe.

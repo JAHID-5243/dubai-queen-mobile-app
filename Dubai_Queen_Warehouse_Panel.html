@@ -28,8 +28,8 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .inv .pay{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #000;margin-top:10px;font-size:12.5px}
 .inv .pay div{padding:7px;border-right:1px solid #000}
 .inv .pay div:last-child{border-right:0}
-.inv .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:12px;margin-top:16px}
-.inv .sign div{border-top:1px solid #000;padding-top:4px;margin-top:26px}
+.inv .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:12px;margin-top:14px}
+.inv .sign div{border-bottom:1px solid #000;padding-bottom:26px}
 .cancelled{color:#b00020;font-weight:800}
 @media print{
   @page{size:A4;margin:10mm}
@@ -82,7 +82,7 @@ function invoiceHTML(o){
   items.forEach(function(x,i){
     var line=Number(x.price)*Number(x.qty);          /* দাম VAT সহ ধরা */
     var ex=line/1.05,vat=line-ex;subEx+=ex;vatTot+=vat;
-    rows+='<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+(x.variant?'<br><small>'+esc(x.variant)+'</small>':'')+'</td>'
+    rows+='<tr><td>'+(i+1)+'</td><td><b>'+esc(x.code||'—')+'</b></td><td>'+esc(x.name)+(x.code?' '+esc(x.code):'')+((x.pack||x.variant)?' ('+esc(x.pack||x.variant)+')':'')+'</td>'
       +'<td class="n">'+x.qty+'</td><td>pcs</td>'
       +'<td class="n">'+(Number(x.price)/1.05).toFixed(2)+'</td>'
       +'<td class="n">'+ex.toFixed(2)+'</td>'
@@ -102,24 +102,25 @@ function invoiceHTML(o){
   +'<div class="meta">'
   +'<div><b>CLIENT:</b> '+esc(o.name)+'</div><div><b>MOBILE NO.:</b> '+esc(o.phone)+'</div><div><b>BILLING DATE:</b> '+dstr(o.created)+'</div>'
   +'<div><b>CUSTOMER TRN:</b> '+esc(o.trn||'')+'</div><div><b>SALES DEPARTMENT:</b> OUTDOOR</div><div><b>PRINT DATE:</b> '+tstr(new Date())+'</div>'
-  +'<div><b>INVOICE NUMBER</b> '+esc(o.invoice)+'</div><div><b>ACCOUNT TYPE:</b> '+esc(o.type||'')+'</div><div><b>SALES BY:</b> '+esc(DQ_COMPANY.salesBy)+'</div>'
+  +'<div><b>INVOICE NUMBER</b> '+esc(o.invoice)+'</div><div></div><div><b>SALES BY:</b> '+esc(DQ_COMPANY.salesBy)+'</div>'
   +'<div style="grid-column:1/4"><b>CUSTOMER ADDRESS:</b> '+esc(addr)+'</div>'
   +'<div style="grid-column:1/4"><b>NEW ADD. &amp; MOB. NO.:</b> '+(o.location?'<a href="'+esc(o.location)+'" target="_blank">📍 Delivery location (Google Maps)</a>':'')+'</div>'
   +'</div>'
-  +'<div class="remark"><span><b>REMARK:</b> DELIVERY '+(o.deliveryWhen?esc(o.deliveryWhen):'TODAY')+' - CASH ON DELIVERY</span><span>Page 1/1</span></div>'
-  +'<table><tr><th>SR</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
+  +'<div class="remark"><span><b>REMARK:</b> DELIVERY '+(o.deliveryWhen?esc(o.deliveryWhen):'TODAY')+' - CASH ON DELIVERY</span><span>第1/1页</span></div>'
+  +'<table><tr><th>SR</th><th>CODE</th><th>PRODUCT NAME &amp; DESCRIPTION</th><th>QTY</th><th>UNIT</th><th>UNIT PRICE</th><th>AMOUNT</th><th>VAT(5%)</th><th>TOTAL AMOUNT</th><th>outgoing</th></tr>'
   +rows+'</table>'
   +'<div class="bottom"><div class="terms"><b>TERMS &amp; CONDITIONS</b><br>'
-  +'1. Exchange permitted within seven (7) days from the invoice date, subject to presentation of the original invoice and items being returned in their original, unused and resalable condition.<br>'
-  +'2. No exchange or refund on hygienic products.<br>'
+  +'1. Exchange and refunds are permitted within seven (7) days from the invoice date, subject to presentation of the original invoice and items being returned in their original, unused and resalable condition.<br>'
+  +'2. No exchange or refund on hygienic products, see full details in store.<br>'
   +'3. All unclaimed service items will be disposed after (12) months from the date we receive in shop/showroom.<br>'
   +'4. The warranty period for all machines are (12) months only.<br>'
-  +'5. Special offer items/products are not eligible for exchange and return.<br>'
-  +'6. Any bounce cheques are subject for penalty of 200 dirhams.</div>'
+  +'5. Lamps/heater and all parts of machines are not including in the warranty.<br>'
+  +'6. Special offer items/products are not eligible for exchange and return.<br>'
+  +'7. Any bounce cheques are subject for penalty of 200 dirhams.</div>'
   +'<div class="tots"><table>'
   +'<tr><td>TOTAL AMOUNT</td><td>AED</td><td class="n">'+subEx.toFixed(2)+'</td></tr>'
   +'<tr><td>TOTAL VAT(5%)</td><td>AED</td><td class="n">'+vatTot.toFixed(2)+'</td></tr>'
-  +'<tr><td>DELIVERY</td><td>AED</td><td class="n">'+del.toFixed(2)+'</td></tr>'
+  +(del>0?'<tr><td>DELIVERY</td><td>AED</td><td class="n">'+del.toFixed(2)+'</td></tr>':'')
   +'<tr><td><b>GRAND TOTAL</b></td><td><b>AED</b></td><td class="n"><b>'+grand.toFixed(2)+'</b></td></tr>'
   +'</table></div></div>'
   +'<div class="pay"><div>PAYMENT TERM: COD</div><div>AMOUNT RECEIVED:</div><div>DIFFERENCE:</div></div>'
@@ -130,6 +131,6 @@ function invoiceHTML(o){
 function render(){var ks=Object.keys(ORDERS).sort().reverse();
   orders.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Order নাই</div>'}
 function search(){var t=q.value.toLowerCase();
-  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')).toLowerCase().indexOf(t)>=0});
+  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')+' '+(o.items||[]).map(function(x){return (x.code||'')+' '+x.name}).join(' ')).toLowerCase().indexOf(t)>=0});
   sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
 </script></body></html>
