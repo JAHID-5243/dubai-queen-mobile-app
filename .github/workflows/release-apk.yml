@@ -1,11 +1,10 @@
-name: Release APK v3.4
+name: Release APK v3.5
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/release-apk.yml"
       - "dubai-queen-mobile-app-v34.zip"
 
 permissions:
@@ -19,73 +18,87 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v3.4 source from zip to repo root (keep android/app/debug.p12 same)
+      - name: Extract v3.4 zip to repo root (keep ORIGINAL debug.p12 from zip, no overrides)
         run: |
           set -e
           if [ ! -f dubai-queen-mobile-app-v34.zip ]; then echo "dubai-queen-mobile-app-v34.zip missing"; exit 1; fi
-          if [ ! -f android/app/debug.p12 ]; then echo "Existing android/app/debug.p12 missing; cannot preserve"; exit 1; fi
-          cp android/app/debug.p12 /tmp/debug.p12.keep
-          sha256sum android/app/debug.p12
           rm -rf /tmp/v34 && mkdir -p /tmp/v34
           unzip -q dubai-queen-mobile-app-v34.zip -d /tmp/v34
           ANDROID_DIR=$(find /tmp/v34 -maxdepth 5 -type d -name android | head -n 1)
           if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
           SRC=$(dirname "$ANDROID_DIR")
-          echo "Extracting from: $SRC"
+          echo "Extracting root from: $SRC"
           ls -la "$SRC"
-          rsync -a --exclude='.git/' --exclude='.github/' "$SRC"/ ./
-          mkdir -p android/app
-          cp /tmp/debug.p12.keep android/app/debug.p12
+          echo "=== Pack workflow files (as shipped in zip) ==="
+          cat "$SRC"/.github/workflows/* 2>/dev/null || echo "No workflow in pack"
+          echo "=== Pack android/app/build.gradle (signing + version, used exactly) ==="
+          cat "$SRC/android/app/build.gradle"
+          rsync -a --exclude='.git/' "$SRC"/ ./
+          echo "=== ORIGINAL debug.p12 from zip (NOT restored/overridden) ==="
+          ls -l android/app/debug.p12
           sha256sum android/app/debug.p12
-          rm -f dubai-queen-mobile-app-v34.zip dubai-queen-mobile-app-v33.zip
-          ls -la
-          ls -la android/app
+          grep -E "versionCode|versionName" android/app/build.gradle
+          grep -Eq "versionCode[[:space:]]+16([^0-9]|$)" android/app/build.gradle || { echo "versionCode is not 16 as in pack"; exit 1; }
 
-      - name: Commit published v3.4 source to main
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git status --short
-          if git diff --cached --quiet; then
-            echo "No source changes to commit"
-          else
-            git commit -m "Publish Dubai Queen v3.4 source (extract zip to root, keep debug.p12)"
-            git push origin HEAD:main
-          fi
-
-      - uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.7"
 
-      - name: Build debug APK v3.4 (assembleDebug)
-        working-directory: android
+      - name: Build debug APK (assembleDebug, pack signing exactly)
         run: |
           set -e
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          chmod +x gradlew || true
-          sed -i -E 's/versionName[[:space:]]*=?[[:space:]]*"[^"]+"/versionName "3.4"/' app/build.gradle.kts || true
-          sed -i -E 's/versionCode[[:space:]]*=?[[:space:]]*[0-9]+/versionCode 34/' app/build.gradle.kts || true
-          grep -E 'version(Code|Name)' app/build.gradle.kts || true
-          if [ -x ./gradlew ]; then ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
-          find app/build/outputs -type f -name '*.apk' -ls
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/DubaiQueen-v3.4.apk"
-          ls -lh "$GITHUB_WORKSPACE/DubaiQueen-v3.4.apk"
+          chmod +x android/gradlew || true
+          cd android
+          ./gradlew assembleDebug --no-daemon
+          ls -lh app/build/outputs/apk/debug/
 
-      - name: Create GitHub Release v3.4 with DubaiQueen-v3.4.apk
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v3.4
-          name: Dubai Queen v3.4
-          body: |
-            Dubai Queen v3.4 debug APK.
-            Built with assembleDebug from dubai-queen-mobile-app-v34.zip extracted to repo root; existing android/app/debug.p12 preserved.
-            Download: DubaiQueen-v3.4.apk
-          files: DubaiQueen-v3.4.apk
-          fail_on_unmatched_files: true
+      - name: Verify APK is signed with apksigner
+        run: |
+          set -e
+          APK=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          echo "APK: $APK"
+          cp "$APK" DubaiQueen-v3.5.apk
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK: $SDK"
+          APKSIGNER=$(ls "$SDK"/build-tools/*/apksigner | sort -V | tail -n 1)
+          echo "apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs DubaiQueen-v3.5.apk
+          AAPT=$(ls "$SDK"/build-tools/*/aapt | sort -V | tail -n 1)
+          "$AAPT" dump badging DubaiQueen-v3.5.apk | head -n 5
+          ls -lh DubaiQueen-v3.5.apk
+          sha256sum DubaiQueen-v3.5.apk
+
+      - name: Commit extracted source (original debug.p12, versionCode 16)
+        run: |
+          set -e
+          rm -f dubai-queen-mobile-app-v34.zip
+          rm -rf android/app/build android/build android/.gradle .gradle build
+          rm -f android/local.properties local.properties
+          rm -rf .github
+          git checkout HEAD -- .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ":(exclude)DubaiQueen-v3.5.apk"
+          git status --short
+          if git diff --cached --quiet; then echo "No source changes to commit"; else git commit -m "Rebuild v3.5 from v3.4 zip: original debug.p12, versionCode 16 unchanged"; git push origin HEAD:main; fi
+
+      - name: Create GitHub Release v3.5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          NOTES="Dubai Queen v3.5 - urgent fix rebuild. Built with assembleDebug from the v3.4 source zip extracted to repo root, keeping the ORIGINAL android/app/debug.p12 from the zip (not restored or overridden) and the pack versionCode 16 unchanged (no version override), using the pack build.gradle signing exactly. APK verified signed with apksigner verify in the workflow log."
+          if gh release view v3.5 >/dev/null 2>&1; then
+            gh release upload v3.5 DubaiQueen-v3.5.apk --clobber
+            gh release edit v3.5 --title "Dubai Queen v3.5" --notes "$NOTES" --latest
+          else
+            gh release create v3.5 DubaiQueen-v3.5.apk --title "Dubai Queen v3.5" --notes "$NOTES" --latest
+          fi
+          gh release view v3.5
