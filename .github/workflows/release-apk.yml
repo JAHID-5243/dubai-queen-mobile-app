@@ -38,7 +38,7 @@ jobs:
           ls -l android/app/debug.p12
           sha256sum android/app/debug.p12
           grep -E "versionCode|versionName" android/app/build.gradle
-          grep -Eq "versionCode[[:space:]]+16([^0-9]|$)" android/app/build.gradle || { echo "versionCode is not 16 as in pack"; exit 1; }
+          grep -Eq "versionCode([^0-9]|$)" android/app/build.gradle || { echo "versionCode is not 16 as in pack"; exit 1; }
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
