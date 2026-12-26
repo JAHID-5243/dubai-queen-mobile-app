@@ -1,10 +1,10 @@
-name: Release APK v4.2
+name: Release APK v4.3
 
 on:
   push:
     branches: [main]
     paths:
-      - "dubai-queen-mobile-app-v42.zip"
+      - "dubai-queen-mobile-app-v43.zip"
       - ".github/workflows/release-apk.yml"
   workflow_dispatch:
 
@@ -17,13 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract v4.2 zip to repo root (keep ORIGINAL debug.p12, no signing override)
+      - name: Extract v4.3 zip to repo root (keep ORIGINAL debug.p12, no signing override)
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v42.zip ]; then echo "Zip not in repo yet - waiting for upload"; exit 0; fi
+          if [ ! -f dubai-queen-mobile-app-v43.zip ]; then echo "Zip not in repo yet - waiting for upload"; exit 0; fi
           cp android/app/debug.p12 /tmp/debug.p12.orig
           mkdir -p /tmp/pkg
-          unzip -o -q dubai-queen-mobile-app-v42.zip -d /tmp/pkg
+          unzip -o -q dubai-queen-mobile-app-v43.zip -d /tmp/pkg
           ROOT=$(find /tmp/pkg -maxdepth 3 -type d -name android | head -n1 | xargs -r dirname)
           if [ -z "$ROOT" ]; then ROOT=/tmp/pkg; fi
           echo "Package root: $ROOT"
@@ -31,8 +31,8 @@ jobs:
           rsync -a --exclude='.git' "$ROOT"/ ./
           cp /tmp/debug.p12.orig android/app/debug.p12
           rm -rf /tmp/pkg
-          grep -qE "versionName[[:space:]]+['\"]4.2['\"]" android/app/build.gradle
-          echo "Extracted v4.2 to root; kept original debug.p12; versionName 4.2 confirmed"
+          grep -qE "versionName[[:space:]]+['\"]4.3['\"]" android/app/build.gradle
+          echo "Extracted v4.3 to root; kept original debug.p12; versionName 4.3 confirmed"
           ls -la
 
       - name: Set up JDK 17
@@ -49,37 +49,37 @@ jobs:
       - name: Build debug APK (assembleDebug) and verify signing
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v42.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
+          if [ ! -f dubai-queen-mobile-app-v43.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
           gradle -p android assembleDebug --no-daemon
-          cp android/app/build/outputs/apk/debug/app-debug.apk DubaiQueen-v4.2.apk
-          cp DubaiQueen-v4.2.apk /tmp/DubaiQueen-v4.2.apk
-          ls -lh DubaiQueen-v4.2.apk
-          sha256sum DubaiQueen-v4.2.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk DubaiQueen-v4.3.apk
+          cp DubaiQueen-v4.3.apk /tmp/DubaiQueen-v4.3.apk
+          ls -lh DubaiQueen-v4.3.apk
+          sha256sum DubaiQueen-v4.3.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
-          "$BT/apksigner" verify --print-certs DubaiQueen-v4.2.apk
-          "$BT/aapt" dump badging DubaiQueen-v4.2.apk | head -n 5
+          "$BT/apksigner" verify --print-certs DubaiQueen-v4.3.apk
+          "$BT/aapt" dump badging DubaiQueen-v4.3.apk | head -n 5
 
-      - name: Commit extracted v4.2 source to main
+      - name: Commit extracted v4.3 source to main
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v42.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
+          if [ ! -f dubai-queen-mobile-app-v43.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f dubai-queen-mobile-app-v42.zip DubaiQueen-v4.2.apk
+          rm -f dubai-queen-mobile-app-v43.zip DubaiQueen-v4.3.apk
           rm -rf .github
           git checkout HEAD -- .github
           git add -A
           git status --short
-          git diff --cached --quiet || git commit -m "Dubai Queen v4.2 (extracted to root, kept original debug.p12)"
+          git diff --cached --quiet || git commit -m "Dubai Queen v4.3 (extracted to root, kept original debug.p12)"
           git push
 
-      - name: Create GitHub Release v4.2 with DubaiQueen-v4.2.apk
+      - name: Create GitHub Release v4.3 with DubaiQueen-v4.3.apk
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          if [ ! -f /tmp/DubaiQueen-v4.2.apk ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
-          ls -lh /tmp/DubaiQueen-v4.2.apk
-          gh release delete v4.2 --yes --cleanup-tag 2>/dev/null || true
-          gh release create v4.2 /tmp/DubaiQueen-v4.2.apk --title "Dubai Queen v4.2" --notes "Dubai Queen v4.2 - extracted to repo root, original debug.p12 kept, built with assembleDebug. Asset: DubaiQueen-v4.2.apk"
-          gh release view v4.2
+          if [ ! -f /tmp/DubaiQueen-v4.3.apk ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
+          ls -lh /tmp/DubaiQueen-v4.3.apk
+          gh release delete v4.3 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v4.3 /tmp/DubaiQueen-v4.3.apk --title "Dubai Queen v4.3" --notes "Dubai Queen v4.3 - extracted to repo root, original debug.p12 kept, built with assembleDebug. Asset: DubaiQueen-v4.3.apk"
+          gh release view v4.3
