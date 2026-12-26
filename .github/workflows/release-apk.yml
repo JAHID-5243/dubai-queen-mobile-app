@@ -1,10 +1,10 @@
-name: Release APK v3.8
+name: Release APK v3.9
 
 on:
   push:
     branches: [main]
     paths:
-      - "dubai-queen-mobile-app-v38.zip"
+      - "dubai-queen-mobile-app-v39.zip"
       - ".github/workflows/release-apk.yml"
   workflow_dispatch:
 
@@ -17,12 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract v3.8 zip to repo root (keep ORIGINAL debug.p12, no signing override)
+      - name: Extract v3.9 zip to repo root (keep ORIGINAL debug.p12, no signing override)
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v38.zip ]; then echo "Zip not in repo yet - waiting for upload"; exit 0; fi
+          if [ ! -f dubai-queen-mobile-app-v39.zip ]; then echo "Zip not in repo yet - waiting for upload"; exit 0; fi
+          cp android/app/debug.p12 /tmp/debug.p12.orig
           mkdir -p /tmp/pkg
-          unzip -o -q dubai-queen-mobile-app-v38.zip -d /tmp/pkg
+          unzip -o -q dubai-queen-mobile-app-v39.zip -d /tmp/pkg
           ROOT=$(find /tmp/pkg -maxdepth 3 -type d -name android | head -n1 | xargs -r dirname)
           if [ -z "$ROOT" ]; then ROOT=/tmp/pkg; fi
           echo "Package root: $ROOT"
@@ -30,78 +31,56 @@ jobs:
           echo "=== Pack workflow (as shipped) ==="
           cat "$ROOT"/.github/workflows/*.yml 2>/dev/null || echo "(none in pack)"
           echo "=== build.gradle signing/version (exact) ==="
-          grep -nE "versionCode|versionName|signingConfig|storeFile|storePassword|keyAlias|keyPassword" "$ROOT/android/app/build.gradle"
+          grep -nE "versionCode|versionName|signingConfig|storeFile|storePassword|keyAlias|keyPassword" "$ROOT"/android/app/build.gradle || true
           rsync -a --exclude='.git' "$ROOT"/ ./
+          cp /tmp/debug.p12.orig android/app/debug.p12
           rm -rf /tmp/pkg
-          grep -qE "versionName[[:space:]]+['\"]3.8['\"]" android/app/build.gradle
-          test -f android/app/debug.p12
-          sha256sum android/app/debug.p12
+          grep -qE "versionName[[:space:]]+['\"]3.9['\"]" android/app/build.gradle
+          echo "Extracted v3.9 to root; kept original debug.p12; versionName 3.9 confirmed"
           ls -la
-          ls -la android/app/
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK (preinstalled on runner)
+      - name: Build debug APK (assembleDebug) and verify signing
         run: |
           set -e
-          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n1)
-          echo "sdkmanager: $SDKM"
-          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
+          if [ ! -f dubai-queen-mobile-app-v39.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk DubaiQueen-v3.9.apk
+          cp DubaiQueen-v3.9.apk /tmp/DubaiQueen-v3.9.apk
+          ls -lh DubaiQueen-v3.9.apk
+          sha256sum DubaiQueen-v3.9.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
+          "$BT/apksigner" verify --print-certs DubaiQueen-v3.9.apk
+          "$BT/aapt" dump badging DubaiQueen-v3.9.apk | head -n 5
 
-      - name: Install Gradle 8.7
+      - name: Commit extracted v3.9 source to main
         run: |
           set -e
-          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
-          unzip -q gradle-8.7-bin.zip
-          echo "$PWD/gradle-8.7/bin" >> "$GITHUB_PATH"
-
-      - name: Build debug APK (assembleDebug)
-        run: |
-          set -e
-          if [ ! -f dubai-queen-mobile-app-v38.zip ]; then echo "No zip, skipping build"; exit 0; fi
-          gradle -p android assembleDebug --stacktrace
-          ls -lh android/app/build/outputs/apk/debug/
-          cp android/app/build/outputs/apk/debug/*.apk DubaiQueen-v3.8.apk
-          ls -lh DubaiQueen-v3.8.apk
-          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.8.apk
-
-      - name: Commit extracted source to main
-        run: |
-          set -e
-          if [ ! -f DubaiQueen-v3.8.apk ]; then echo "No APK built, skipping commit/release"; exit 0; fi
-          cp DubaiQueen-v3.8.apk /tmp/DubaiQueen-v3.8.apk
+          if [ ! -f dubai-queen-mobile-app-v39.zip ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f dubai-queen-mobile-app-v38.zip gradle-8.7-bin.zip
-          rm -rf gradle-8.7 DubaiQueen-v3.8.apk android/app/build android/build android/.gradle .gradle
+          rm -f dubai-queen-mobile-app-v39.zip DubaiQueen-v3.9.apk
           rm -rf .github
-          git checkout HEAD -- .github || true
+          git checkout HEAD -- .github
           git add -A
           git status --short
-          if ! git diff --cached --quiet; then
-            git commit -m "Dubai Queen v3.8 source (extracted to repo root)"
-            git push
-          else
-            echo "No changes to commit"
-          fi
+          git diff --cached --quiet || git commit -m "Dubai Queen v3.9 (extracted to root, kept original debug.p12)"
+          git push
 
-      - name: Publish Release v3.8
+      - name: Create GitHub Release v3.9 with DubaiQueen-v3.9.apk
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          if [ ! -f /tmp/DubaiQueen-v3.8.apk ]; then echo "No APK, skipping release"; exit 0; fi
-          cp /tmp/DubaiQueen-v3.8.apk DubaiQueen-v3.8.apk
-          ls -lh DubaiQueen-v3.8.apk
-          if gh release view v3.8 >/dev/null 2>&1; then
-            gh release upload v3.8 DubaiQueen-v3.8.apk --clobber
-            gh release edit v3.8 --title "Dubai Queen v3.8" --latest
-          else
-            gh release create v3.8 DubaiQueen-v3.8.apk --title "Dubai Queen v3.8" --notes "Dubai Queen v3.8 - download DubaiQueen-v3.8.apk and install on Android." --latest
-          fi
-          gh release view v3.8
+          if [ ! -f /tmp/DubaiQueen-v3.9.apk ]; then echo "Zip not in repo yet - skipping"; exit 0; fi
+          ls -lh /tmp/DubaiQueen-v3.9.apk
+          gh release delete v3.9 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v3.9 /tmp/DubaiQueen-v3.9.apk --title "Dubai Queen v3.9" --notes "Dubai Queen v3.9 - debug APK (assembleDebug), signed with original debug.p12. Asset: DubaiQueen-v3.9.apk"
+          gh release view v3.9
