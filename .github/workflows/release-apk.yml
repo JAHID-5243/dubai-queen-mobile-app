@@ -1,104 +1,99 @@
-name: Release APK v3.6
+name: Release APK v3.7
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "dubai-queen-mobile-app-v36.zip"
+      - "dubai-queen-mobile-app-v37.zip"
+      - ".github/workflows/release-apk.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Extract v3.6 zip to repo root (keep ORIGINAL debug.p12 from zip, no overrides)
+      - name: Extract v3.7 zip to repo root (keep ORIGINAL debug.p12, no signing override)
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v36.zip ]; then echo "dubai-queen-mobile-app-v36.zip missing"; exit 1; fi
-          rm -rf /tmp/v36 && mkdir -p /tmp/v36
-          unzip -q dubai-queen-mobile-app-v36.zip -d /tmp/v36
-          ANDROID_DIR=$(find /tmp/v36 -maxdepth 5 -type d -name android | head -n 1)
-          if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
-          SRC=$(dirname "$ANDROID_DIR")
-          echo "Extracting root from: $SRC"
-          ls -la "$SRC"
-          echo "=== Pack workflow files (as shipped in zip) ==="
-          cat "$SRC"/.github/workflows/* 2>/dev/null || echo "No workflow in pack"
-          echo "=== Pack android/app/build.gradle (signing + version, used exactly) ==="
-          cat "$SRC/android/app/build.gradle"
-          rsync -a --exclude='.git/' "$SRC"/ ./
-          echo "=== ORIGINAL debug.p12 from zip (NOT restored/overridden) ==="
-          ls -l android/app/debug.p12
+          if [ ! -f dubai-queen-mobile-app-v37.zip ]; then echo "Zip not in repo yet - waiting for upload"; exit 0; fi
+          mkdir -p /tmp/pkg
+          unzip -o -q dubai-queen-mobile-app-v37.zip -d /tmp/pkg
+          ROOT=$(find /tmp/pkg -maxdepth 3 -type d -name android | head -n1 | xargs -r dirname)
+          if [ -z "$ROOT" ]; then ROOT=/tmp/pkg; fi
+          echo "Package root: $ROOT"
+          ls -la "$ROOT"
+          echo "=== Pack workflow (as shipped) ==="
+          cat "$ROOT"/.github/workflows/*.yml 2>/dev/null || echo "(none in pack)"
+          echo "=== build.gradle signing/version (exact) ==="
+          grep -nE "versionCode|versionName|signingConfig|storeFile|storePassword|keyAlias|keyPassword" "$ROOT/android/app/build.gradle"
+          rsync -a --exclude='.git' "$ROOT"/ ./
+          rm -rf /tmp/pkg
+          grep -qE "versionName[[:space:]]+['\"]3.7['\"]" android/app/build.gradle
+          test -f android/app/debug.p12
           sha256sum android/app/debug.p12
-          grep -E "versionCode|versionName" android/app/build.gradle
-          grep -Eq "versionCode([^0-9]|$)" android/app/build.gradle || { echo "versionCode is not 16 as in pack"; exit 1; }
+          ls -la
+          ls -la android/app/
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
-      - name: Set up Gradle 8.7
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: "8.7"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Build debug APK (assembleDebug, pack signing exactly)
+      - name: Install Gradle 8.7
         run: |
           set -e
-          echo Using pack workflow build command exactly
-          pwd
-          gradle -p android assembleDebug
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+          echo "$PWD/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK (assembleDebug)
+        run: |
+          set -e
+          if [ ! -f dubai-queen-mobile-app-v37.zip ]; then echo "No zip, skipping build"; exit 0; fi
+          gradle -p android assembleDebug --stacktrace
           ls -lh android/app/build/outputs/apk/debug/
+          cp android/app/build/outputs/apk/debug/*.apk DubaiQueen-v3.7.apk
+          ls -lh DubaiQueen-v3.7.apk
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.7.apk || $ANDROID_SDK_ROOT/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.7.apk || find $ANDROID_HOME -name apksigner | head -1 | xargs -I{} {} verify --print-certs DubaiQueen-v3.7.apk
 
-      - name: Verify APK is signed with apksigner
+      - name: Commit extracted source to main
         run: |
           set -e
-          APK=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
-          echo "APK: $APK"
-          cp "$APK" DubaiQueen-v3.6.apk
-          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          echo "SDK: $SDK"
-          APKSIGNER=$(ls "$SDK"/build-tools/*/apksigner | sort -V | tail -n 1)
-          echo "apksigner: $APKSIGNER"
-          "$APKSIGNER" verify --verbose --print-certs DubaiQueen-v3.6.apk
-          AAPT=$(ls "$SDK"/build-tools/*/aapt | sort -V | tail -n 1)
-          "$AAPT" dump badging DubaiQueen-v3.6.apk | head -n 5
-          ls -lh DubaiQueen-v3.6.apk
-          sha256sum DubaiQueen-v3.6.apk
-
-      - name: Commit extracted source (original debug.p12, versionCode 16)
-        run: |
-          set -e
-          rm -f dubai-queen-mobile-app-v36.zip
-          rm -rf android/app/build android/build android/.gradle .gradle build
-          rm -f android/local.properties local.properties
-          rm -rf .github
-          git checkout HEAD -- .github
+          if [ ! -f DubaiQueen-v3.7.apk ]; then echo "No APK built, skipping commit/release"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- . ":(exclude)DubaiQueen-v3.6.apk"
+          rm -f dubai-queen-mobile-app-v37.zip gradle-8.7-bin.zip
+          rm -rf gradle-8.7 DubaiQueen-v3.7.apk
+          git checkout HEAD -- .github || true
+          git add -A
           git status --short
-          if git diff --cached --quiet; then echo "No source changes to commit"; else git commit -m "Rebuild v3.6 from v3.6 zip: original debug.p12, versionCode 16 unchanged"; git push origin HEAD:main; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Dubai Queen v3.7 source (extracted to repo root)"
+            git push
+          else
+            echo "No changes to commit"
+          fi
 
-      - name: Create GitHub Release v3.6
+      - name: Publish Release v3.7
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          NOTES="Dubai Queen v3.6 - urgent fix rebuild. Built with assembleDebug from the v3.6 source zip extracted to repo root, keeping the ORIGINAL android/app/debug.p12 from the zip (not restored or overridden) and the pack versionCode 16 unchanged (no version override), using the pack build.gradle signing exactly. APK verified signed with apksigner verify in the workflow log."
-          if gh release view v3.6 >/dev/null 2>&1; then
-            gh release upload v3.6 DubaiQueen-v3.6.apk --clobber
-            gh release edit v3.6 --title "Dubai Queen v3.6" --notes "$NOTES" --latest
+          if [ ! -f android/app/build/outputs/apk/debug/app-debug.apk ] && ! ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then echo "No APK, skipping release"; exit 0; fi
+          cp android/app/build/outputs/apk/debug/*.apk DubaiQueen-v3.7.apk
+          ls -lh DubaiQueen-v3.7.apk
+          if gh release view v3.7 >/dev/null 2>&1; then
+            gh release upload v3.7 DubaiQueen-v3.7.apk --clobber
+            gh release edit v3.7 --title "Dubai Queen v3.7" --latest
           else
-            gh release create v3.6 DubaiQueen-v3.6.apk --title "Dubai Queen v3.6" --notes "$NOTES" --latest
+            gh release create v3.7 DubaiQueen-v3.7.apk --title "Dubai Queen v3.7" --notes "Dubai Queen v3.7 - download DubaiQueen-v3.7.apk and install on Android." --latest
           fi
-          gh release view v3.6
+          gh release view v3.7
