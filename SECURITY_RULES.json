@@ -14,7 +14,7 @@
     "orders": {
       "$invoice": {
         ".read": "auth != null && (data.child('uid').val() === auth.uid || root.child('dubaiqueen/admins/' + auth.uid).val() === true)",
-        ".write": "auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid && newData.child('invoice').val() === data.child('invoice').val() && newData.child('total').val() === data.child('total').val() && newData.child('items').val() === data.child('items').val()))"
+        ".write": "auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid && newData.child('invoice').val() === data.child('invoice').val() && newData.child('total').val() === data.child('total').val() && newData.child('items').val() === data.child('items').val()) || (data.exists() && !newData.exists() && data.child('uid').val() === auth.uid && data.child('status').val() === 'cancelled'))"
       },
       ".indexOn": [
         "uid"

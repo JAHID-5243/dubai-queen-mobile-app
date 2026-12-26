@@ -181,3 +181,16 @@ history thakbe (company record delete hobe na). Remove kora old
 invoice My Orders-er niche Removed Invoice list theke Restore kore
 firiye ana jabe (undo). Active/delivered ba
 onner order remove kora jabe na.
+
+v6.1: Order PERMANENT delete option app + panel duitai.
+App My Orders-e nijer cancelled order-e Permanent Delete button
+(Removed Invoice list-eo), double confirm, server theke order node
+delete, restore ar hobe na. Login/internet na thakle phone-e queue
+thakbe, pore nije server theke delete hobe. Active/delivered ba
+onner order app theke permanent delete hobe na.
+Panel Orders-e admin Permanent Delete button (jekono status),
+double confirm, delivered na hole stock ferot, history audit thakbe.
+IMPORTANT: app theke customer permanent delete server-e kaj korte
+SECURITY_RULES.json-er notun dubaiqueen ongsho Firebase console-e
+bosate hobe (purono HK rules muche na, backup niye). Admin account
+diye delete ager rules-eo hobe.

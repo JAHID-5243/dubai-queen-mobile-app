@@ -98,7 +98,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.0</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.1</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -536,7 +536,7 @@ function orderRows(ks){
     +'<td>'+esc(o.deliveryWhen||o.deliveryDate||'')+'</td><td><b>'+money(o.total)+'</b></td>'
     +'<td><select onchange="setOrderStatus(\''+k+'\',this.value)" style="width:auto">'
     +Object.keys(STATUS).map(function(s){return '<option value="'+s+'"'+(s==st?' selected':'')+'>'+STATUS[s]+'</option>'}).join('')+'</select></td>'
-    +'<td><button class="btn sm" onclick="viewOrder(\''+k+'\')">🧾 Invoice</button></td></tr>'}).join('')+'</table>';
+    +'<td><button class="btn sm" onclick="viewOrder(\''+k+'\')">🧾 Invoice</button> <button class="btn sm red" onclick="deleteOrderPermanent(\''+k+'\')">🗑️ Permanent Delete</button></td></tr>'}).join('')+'</table>';
 }
 function renderOrders(){
   var q=(document.getElementById('oq').value||'').toLowerCase(),f=document.getElementById('ofilter').value;
@@ -550,6 +550,43 @@ function setOrderStatus(inv,st){
     audit('order-status',inv+' -> '+st);
     if(ORDERS[inv]){ORDERS[inv].status=st;reconcileOrderStock(inv)}
   }).catch(function(e){alert('❌ '+e.message);renderOrders()});
+}
+
+/* ---------- v6.1 permanent delete (admin, double confirm, stock return) ---------- */
+function deleteOrderPermanent(inv){
+  var o=ORDERS[inv];if(!o){alert('Order পাওয়া যায় নাই — Refresh চাপো');return}
+  if(_reconBusy[inv]){alert('⏳ এই order-এর stock হিসাব চলছে — একটু পরে আবার চেষ্টা করো');return}
+  var st=String(o.status||'new').toLowerCase();
+  var deducted=o.stockDeductedItems||{};
+  var returnStock=(st!='delivered'&&st!='completed')?deducted:{};
+  var stockNote=Object.keys(returnStock).length?'Stock ফেরত যাবে।':(st=='delivered'||st=='completed'?'Delivered order — stock ফেরত যাবে না।':'Stock ফেরতের কিছু নাই।');
+  if(!confirm('⚠️ PERMANENT DELETE?\n'+(o.invoice||inv)+' • '+(o.name||'')+' • '+money(o.total)+' • '+(STATUS[st]||st)+'\nএই order server + panel থেকে চিরদিনের জন্য delete হবে, আর ফিরিয়ে আনা যাবে না।\n'+stockNote))return;
+  if(!confirm('শেষ confirm — সত্যিই permanent delete করবে?\n'+(o.invoice||inv)))return;
+  _reconBusy[inv]=true;
+  ref('orders/'+inv+'/stockDeductedItems').transaction(function(cur){
+    if(canonStock(cur)!==canonStock(deducted))return;
+    return {};
+  }).then(function(res){
+    if(!res.committed)throw new Error('stock হিসাব বদলে গেছে — Refresh করে আবার চেষ্টা করো');
+    var jobs=Object.keys(returnStock).map(function(id){return applyStockDelta(id,Number(returnStock[id])||0,'delete-return',o.invoice||inv,'permanent delete')});
+    return Promise.all(jobs);
+  }).then(function(){
+    return ref('orders/'+inv).remove();
+  }).then(function(){
+    _reconBusy[inv]=false;
+    audit('order-permanent-delete',(o.invoice||inv)+' '+(o.name||'')+' '+money(o.total)+' status='+st);
+    delete ORDERS[inv];
+    if(typeof odetail!=='undefined')odetail.innerHTML='';
+    var e=document.getElementById('ostatus');if(e)e.textContent='✅ '+(o.invoice||inv)+' permanent delete হয়েছে';
+    renderAll();
+    alert('✅ Order permanent delete হয়েছে\n'+(o.invoice||inv));
+  }).catch(function(err){
+    _reconBusy[inv]=false;
+    /* delete fail হলে claim ফেরত — reconcile আবার stock হিসাব মিলিয়ে নেবে */
+    ref('orders/'+inv+'/stockDeductedItems').set(deducted).catch(function(){});
+    alert('❌ Permanent delete হয় নাই: '+((err&&err.message)||err)+'\nRefresh করে আবার চেষ্টা করো।');
+    renderOrders();
+  });
 }
 function viewOrder(inv){
   showPage('orders');
