@@ -44,8 +44,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Android SDK (preinstalled on runner)
+        run: |
+          set -e
+          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n1)
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Gradle 8.7
         run: |
@@ -62,7 +68,7 @@ jobs:
           ls -lh android/app/build/outputs/apk/debug/
           cp android/app/build/outputs/apk/debug/*.apk DubaiQueen-v3.7.apk
           ls -lh DubaiQueen-v3.7.apk
-          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.7.apk || $ANDROID_SDK_ROOT/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.7.apk || find $ANDROID_HOME -name apksigner | head -1 | xargs -I{} {} verify --print-certs DubaiQueen-v3.7.apk
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs DubaiQueen-v3.7.apk
 
       - name: Commit extracted source to main
         run: |
@@ -87,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          if [ ! -f android/app/build/outputs/apk/debug/app-debug.apk ] && ! ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then echo "No APK, skipping release"; exit 0; fi
+          if ! ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then echo "No APK, skipping release"; exit 0; fi
           cp android/app/build/outputs/apk/debug/*.apk DubaiQueen-v3.7.apk
           ls -lh DubaiQueen-v3.7.apk
           if gh release view v3.7 >/dev/null 2>&1; then
