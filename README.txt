@@ -1,4 +1,4 @@
-Dubai Queen App v3.9 - Full Model Step 1
+Dubai Queen App v4.0 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -83,3 +83,10 @@ v3.8: Shop + Room number ek line-e pasapasi. App halka: 24 card kore render, sea
 
 v3.9: Shop number + Room number ekta-i field 'Shop / Room number' (Shop name alada). Order-e shopRoom jabe, purono room field-eo eki value compatibility.
 v3.9 login: ekbar login hole app bondho/khulleo login thakbe (Firebase LOCAL persistence + local save, password save hoy na). Account-e login obostha clear, Logout button ache.
+
+v4.0: My Orders-e Edit Order option — cancel deadline (delivery din sokal
+9ta) age customer order edit korte parbe: item qty barano/komano, item bad,
+delivery date/time bodol, address bodol. Cancelled order-eo Edit kore abar
+active kora jabe (deadline age hole). Save hole total abar hisab, server-e
+update jabe (offline hole queue, login/internet hole auto). Deadline par
+hole Edit hobe na, karon 5 bhashay dekhabe.

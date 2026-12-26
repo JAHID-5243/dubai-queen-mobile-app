@@ -98,7 +98,7 @@ function invoiceHTML(o){
   +'ADDRESS: '+esc(DQ_COMPANY.address)+'</div></div>'
   +'<div class="codbox">COD<br><b>'+grand.toFixed(2)+'</b></div></div>'
   +'<div class="tax">TAX INVOICE</div>'
-  +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')
+  +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')+(o.editedAt?'<p style="text-align:center;color:#6a1bb0;font-weight:800">✏️ EDITED by customer</p>':'')
   +'<div class="meta">'
   +'<div><b>CLIENT:</b> '+esc(o.name)+'</div><div><b>MOBILE NO.:</b> '+esc(o.phone)+'</div><div><b>BILLING DATE:</b> '+dstr(o.created)+'</div>'
   +'<div><b>CUSTOMER TRN:</b> '+esc(o.trn||'')+'</div><div><b>SALES DEPARTMENT:</b> OUTDOOR</div><div><b>PRINT DATE:</b> '+tstr(new Date())+'</div>'
