@@ -1,4 +1,4 @@
-Dubai Queen App v3.2 - Full Model Step 1
+Dubai Queen App v3.4 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -51,3 +51,20 @@ jekono somoy (3tar age hole order hobe na). Earliest hobe order+20 ghonta
 ebong bikal 3ta — dutori pore jeta, setai. Checkout-e earliest delivery
 date/time clear lekha dekhabe 5 bhashay. WhatsApp order-eo eki niyom.
 Cancel Order ager motoi: delivery-r 10 ghonta age porjonto cancel kora jabe.
+
+v3.3: Final delivery rule — ekhon order korle delivery kal bikal 2tar por
+theke rat 10ta porjonto. Customer chaile 2 din por ba 1 week porer date-o
+nite parbe (kal theke sorbochcho +7 din). Time slot: joto taratari = bikal
+2ta, 2 ghonta por = bikal 4ta, 4 ghonta por = sondha 6ta, nirdishto somoy =
+bikal 2ta-rat 10tar moddhe jekono somoy (er baire hole order hobe na).
+20 ghonta rule thakbe: earliest hobe kal bikal 2ta ebong order+20 ghonta —
+dutori pore jeta, setai; rat 10ta periye gele porer din bikal 2ta.
+Checkout lekha 5 bhashay update. WhatsApp order-eo eki niyom.
+Cancel Order ager motoi: delivery-r 10 ghonta age porjonto cancel kora jabe.
+
+
+v3.4: Cancel rule bodol — ajke order korle kal sokal 9tar agei cancel
+ korte hobe. Cancel deadline = delivery date-er sokal 9:00. 9tar por
+cancel bondho, karon 5 bhashay dekhabe. My Orders-e cancel deadline
+(date + 9:00 AM) clear lekha thakbe. Delivery rule ager motoi:
+kal bikal 2ta-rat 10ta, kal theke sorbochcho +7 din (1 week).
