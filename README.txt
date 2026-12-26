@@ -1,4 +1,4 @@
-Dubai Queen App v3.0 - Full Model Step 1
+Dubai Queen App v3.2 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -32,3 +32,22 @@ Warehouse panel laptop-e: docs/warehouse/index.html (GitHub Pages /docs theke
 https://jahid-5243.github.io/dubai-queen-mobile-app/warehouse/) +
 LAPTOP_PANEL_STEP_BANGLA.txt. Panel ekhon admin check kore khulbe.
 Exam pack alada zip: Dubai_Queen_Final_Project (PyCharm main.py).
+
+v3.1: Delivery earliest porer din bikal 4ta theke (rat 10tay order korleo porer
+din dupur/bikal 4ta theke jekono somoy delivery pabe), sorbochcho 1 week (7 din)
+porjonto date beche neowa jabe. Time slot beche neowa date-e: joto taratari =
+bikal 4ta, 2 ghonta por = sondha 6ta, 4 ghonta por = rat 8ta, nirdishto somoy =
+bikal 4tar por jekono somoy (4tar age hole order hobe na). Checkout-e earliest
+delivery date/time clear lekha dekhabe. WhatsApp order-eo eki niyom.
+Cancel Order: delivery-r 10 ghonta age porjonto cancel kora jabe (age 24 ghonta
+chilo); 10 ghontar kom baki thakle cancel bondho, karon 5 bhashay dekhabe.
+My Orders-e cancel niyom lekha thakbe.
+
+v3.2: Delivery rule bodol — order-er 20 ghonta por theke delivery, delivery
+time bikal 3ta theke shuru. Date kal theke sorbochcho 1 week (7 din) porjonto.
+Time slot beche neowa date-e: joto taratari = bikal 3ta, 2 ghonta por =
+bikal 5ta, 4 ghonta por = sondha 7ta, nirdishto somoy = bikal 3tar por
+jekono somoy (3tar age hole order hobe na). Earliest hobe order+20 ghonta
+ebong bikal 3ta — dutori pore jeta, setai. Checkout-e earliest delivery
+date/time clear lekha dekhabe 5 bhashay. WhatsApp order-eo eki niyom.
+Cancel Order ager motoi: delivery-r 10 ghonta age porjonto cancel kora jabe.
