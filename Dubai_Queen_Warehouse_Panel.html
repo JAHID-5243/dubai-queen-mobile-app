@@ -1,12 +1,56 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Queen Warehouse / GM Panel</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Queen Admin Panel</title>
 <style>
-body{font-family:system-ui,Arial;margin:0;background:#f7f3fc;color:#1d1430}*{ -webkit-print-color-adjust:exact;print-color-adjust:exact }
-header{background:linear-gradient(135deg,#2b0a5c,#6a1bb0 55%,#8a2be2);color:#fff;padding:18px;border-bottom:4px solid #f2b93b}header h1 .brandname{background:linear-gradient(90deg,#fff3c4,#ffd95e 40%,#f2b93b 68%,#fff0a8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-transform:uppercase;letter-spacing:1px;filter:drop-shadow(0 1px 1px #0008)}header .crown{display:inline-grid;place-items:center;vertical-align:middle;width:54px;height:54px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#a855f7 0,#6a1bb0 48%,#2b0a5c 100%);border:2px solid #f2b93b;margin-right:10px}
-.wrap{padding:14px;max-width:960px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #0001}
-input{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:5px 0;box-sizing:border-box}
-button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
-/* ---- TAX INVOICE: photo structure ---- */
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f7f3fc;color:#1d1430}
+a{color:#6a1bb0}
+#topbar{background:linear-gradient(135deg,#2b0a5c,#6a1bb0 55%,#8a2be2);color:#fff;padding:14px 20px;border-bottom:4px solid #f2b93b;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#topbar .crown{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#a855f7 0,#6a1bb0 48%,#2b0a5c 100%);border:2px solid #f2b93b;flex:none}
+#topbar h1{margin:0;font-size:26px;letter-spacing:1px}
+#topbar h1 .brandname{background:linear-gradient(90deg,#fff3c4,#ffd95e 40%,#f2b93b 68%,#fff0a8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-transform:uppercase}
+#topbar p{margin:2px 0 0;color:#ffe9a8;font-weight:600;font-size:14px}
+#topbar .sp{flex:1}
+#layout{display:flex;min-height:calc(100vh - 92px)}
+#sidebar{width:228px;flex:none;background:linear-gradient(180deg,#2b0a5c,#4c1d95);padding:16px 12px}
+#sidebar button{display:flex;width:100%;align-items:center;gap:10px;background:transparent;color:#e9ddff;border:0;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;cursor:pointer;text-align:left;margin:3px 0}
+#sidebar button:hover{background:#ffffff22}
+#sidebar button.on{background:linear-gradient(90deg,#f2b93b,#ffd95e);color:#2b0a5c}
+#sidebar .badge{margin-left:auto;background:#b00020;color:#fff;border-radius:999px;padding:1px 9px;font-size:13px}
+#sidebar button.on .badge{background:#b00020;color:#fff}
+#main{flex:1;padding:18px;min-width:0;max-width:1240px}
+.page{display:none}.page.on{display:block}
+.card{background:#fff;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 3px 14px #3b147014}
+.card h2{margin:0 0 12px;color:#4c1d95}
+input,select,textarea{padding:11px;border:1px solid #ddd2f2;border-radius:10px;width:100%;margin:5px 0;box-sizing:border-box;font-size:15px;background:#fff}
+label{font-weight:700;font-size:13px;color:#4c1d95;display:block;margin:10px 0 2px}
+button.btn{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0;font-size:15px}
+button.btn.gold{background:linear-gradient(90deg,#f2b93b,#ffd95e);color:#2b0a5c}
+button.btn.green{background:#0a7d4f}button.btn.red{background:#b00020}button.btn.grey{background:#6b6480}
+button.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}#layout{flex-direction:column}#sidebar{width:auto;display:flex;flex-wrap:wrap}#sidebar button{width:auto}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px #3b147014;border-top:5px solid #6a1bb0}
+.stat.gold{border-top-color:#f2b93b}.stat.green{border-top-color:#0a7d4f}.stat.red{border-top-color:#b00020}
+.stat .num{font-size:30px;font-weight:900;color:#4c1d95}.stat .lbl{color:#7a718c;font-weight:700}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.tbl th{background:linear-gradient(180deg,#6a1bb0,#4c1d95);color:#ffe9a8;padding:9px 8px;text-align:left}
+table.tbl td{border-bottom:1px solid #eee5fa;padding:8px;vertical-align:middle}
+table.tbl tr:hover td{background:#faf6ff}
+.tblwrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800;font-size:12.5px;background:#efe7fb;color:#4c1d95}
+.pill.new{background:#dbeafe;color:#1d4ed8}.pill.preparing{background:#fef3c7;color:#92400e}.pill.out{background:#e0e7ff;color:#3730a3}
+.pill.delivered{background:#d1fae5;color:#065f46}.pill.cancelled{background:#fee2e2;color:#b00020}.pill.pending{background:#fef3c7;color:#92400e}.pill.approved{background:#d1fae5;color:#065f46}
+.alert{border-radius:14px;padding:14px 16px;margin:0 0 16px;font-weight:700}
+.alert.warn{background:#fff7d6;border:2px solid #f2b93b;color:#7a4a00}
+.alert.bad{background:#fff1f1;border:2px solid #b00020;color:#b00020}
+.alert.ok{background:#eaffef;border:2px solid #0a7d4f;color:#0b5c24}
+.low{color:#b00020;font-weight:900}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{width:auto;flex:1;min-width:170px}
+#loginwrap{max-width:440px;margin:36px auto;padding:0 14px}
+.thumb{width:44px;height:44px;object-fit:cover;border-radius:9px;background:#efe7fb;vertical-align:middle}
+.muted{color:#7a718c;font-size:13.5px}
+/* ---- TAX INVOICE: photo structure (v4.4, unchanged) ---- */
 .inv{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;border:1px solid #999;padding:18px 20px;margin:14px 0}
 .inv .top{display:flex;justify-content:space-between;gap:12px}
 .inv .logo{width:72px;height:72px;border-radius:16px;background:radial-gradient(circle at 50% 42%,#a855f7 0,#6a1bb0 48%,#2b0a5c 100%);border:2px solid #f2b93b;display:grid;place-items:center;flex:none}.inv .logo svg{width:56px;height:40px}
@@ -15,7 +59,6 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .inv .tax{text-align:center;font-size:22px;font-weight:800;color:#4c1d95;letter-spacing:4px;margin:10px 0;border-top:3px solid #f2b93b;border-bottom:2px solid #6a1bb0;padding:4px}
 .inv .codbox{border:2px solid #6a1bb0;background:linear-gradient(180deg,#fff7d6,#ffe9a8);color:#2b0a5c;text-align:center;padding:4px 14px;font-size:13px;height:fit-content;border-radius:8px}
 .inv .meta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px 18px;font-size:12.5px;margin:8px 0}
-.inv .meta b{font-weight:700}
 .inv .remark{font-size:12.5px;border-bottom:1px solid #000;padding-bottom:4px;display:flex;justify-content:space-between}
 .inv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
 .inv th,.inv td{border:1px solid #000;padding:5px 6px;text-align:left}
@@ -23,11 +66,9 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .inv td.n,.inv th.n{text-align:right}
 .inv .bottom{display:flex;gap:0;margin-top:10px}
 .inv .terms{flex:1.4;border:1px solid #000;padding:8px;font-size:11px;line-height:1.55}
-.inv .tots{flex:1}
-.inv .tots table{margin:0}
+.inv .tots{flex:1}.inv .tots table{margin:0}
 .inv .pay{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #000;margin-top:10px;font-size:12.5px}
-.inv .pay div{padding:7px;border-right:1px solid #000}
-.inv .pay div:last-child{border-right:0}
+.inv .pay div{padding:7px;border-right:1px solid #000}.inv .pay div:last-child{border-right:0}
 .inv .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;font-size:12px;margin-top:14px}
 .inv .sign div{border-bottom:1px solid #000;padding-bottom:26px}
 .cancelled{color:#b00020;font-weight:800}
@@ -35,59 +76,553 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .locbox .loctitle{font-size:20px;font-weight:900;color:#0b5c24;margin:0 0 6px}
 .locbox .locaddr{font-size:16px;line-height:1.5;color:#1d1430;margin:4px 0 10px}
 .locbtn{display:block;text-align:center;background:linear-gradient(135deg,#1b8a3c,#0b5c24);color:#fff!important;text-decoration:none;font-size:20px;font-weight:900;padding:16px 12px;border-radius:12px;margin:8px 0;box-shadow:0 3px 10px #0003}
-.locbtn:active{transform:scale(.99)}
 .locbox .noloc{color:#b00020;font-weight:800;font-size:16px}
 .cancel-banner{background:#b00020;color:#fff;text-align:center;font-size:22px;font-weight:900;padding:12px;border-radius:12px;margin:0 0 12px}
-.qrbox{display:none} .cancel-sec{border:3px solid #b00020;background:#fff1f1;border-radius:16px;padding:14px;margin:18px 0}
-.cancel-sec>h2{color:#b00020;margin:0 0 6px}
-.active-sec>h2{color:#0b5c24}
+.qrbox{display:none}
+#printOnly{display:none}
 @media print{
   @page{size:A4;margin:10mm}
-  header,#login,#tools,.noprint{display:none!important}
-  body{background:#fff}.wrap{max-width:none;padding:0}
-  .inv{border:0;page-break-after:always;margin:0;padding:0} .qrbox{display:block!important;text-align:center;width:124px;flex:none;border:2px solid #6a1bb0;border-radius:10px;padding:6px;background:#fff} .qrbox svg,.qrbox img{width:108px;height:108px;display:block;margin:auto} .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
+  body>*{display:none!important}
+  #printOnly{display:block!important}
+  .inv{border:0;margin:0;padding:0}
+  .noprint{display:none!important}
+  .qrbox{display:block!important;text-align:center;width:124px;flex:none;border:2px solid #6a1bb0;border-radius:10px;padding:6px;background:#fff}
+  .qrbox svg,.qrbox img{width:108px;height:108px;display:block;margin:auto}
+  .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header><h1><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><span class="brandname">Dubai Queen</span> — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy) • শুধু admin login-এ খুলবে</p></header>
-<div class="wrap">
-<div class="card" id="login"><h2>Admin Login</h2>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.0</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+
+<div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
 <input id="pw" type="password" placeholder="Password">
-<button onclick="login()">Login</button><p id="msg"></p></div>
-<div class="card" id="tools" style="display:none">
-<h2>🔍 Driver Invoice Search</h2>
-<input id="q" placeholder="Invoice / customer / shop name"><button onclick="search()">Search</button><div id="sres"></div>
-<h2>⏳ Trading/Freelancer Approve</h2><div id="pending"></div></div>
-<h2 class="noprint">🧾 Orders / Invoice Print</h2><div id="orders"></div>
+<button class="btn" onclick="login()">Login</button><p id="msg"></p></div></div>
+
+<div id="layout" style="display:none">
+<nav id="sidebar">
+<button data-page="dashboard" class="on" onclick="showPage('dashboard')">📊 Dashboard</button>
+<button data-page="products" onclick="showPage('products')">🛍️ Products</button>
+<button data-page="stock" onclick="showPage('stock')">📦 Stock<span class="badge" id="lowbadge" style="display:none"></span></button>
+<button data-page="orders" onclick="showPage('orders')">🧾 Orders</button>
+<button data-page="customers" onclick="showPage('customers')">👥 Customers<span class="badge" id="pendbadge" style="display:none"></span></button>
+<button data-page="driver" onclick="showPage('driver')">🚚 Driver Search</button>
+<button data-page="reports" onclick="showPage('reports')">📈 Reports</button>
+<button data-page="codes" onclick="showPage('codes')">🔑 Driver Codes</button>
+<button data-page="settings" onclick="showPage('settings')">⚙️ Settings</button>
+</nav>
+<main id="main">
+
+<section class="page on" id="page-dashboard">
+<div id="dashalerts"></div>
+<div class="stats" id="dashstats"></div>
+<div class="card"><h2>🆕 Recent Orders</h2><div class="tblwrap" id="dashrecent"></div></div>
+<div class="card"><h2>⚠️ Low Stock</h2><div class="tblwrap" id="dashlow"></div></div>
+</section>
+
+<section class="page" id="page-products">
+<div id="seedbox"></div>
+<div class="card"><h2 id="prodformtitle">➕ Add Product</h2>
+<input type="hidden" id="pf_id">
+<div class="grid2"><div><label>Product name *</label><input id="pf_name" placeholder="Product name"></div>
+<div><label>Code</label><input id="pf_code" placeholder="e.g. JQ01"></div></div>
+<div class="grid3"><div><label>Category</label><input id="pf_cat" list="catlist" placeholder="cosmetics / furniture / spa / supplies"><datalist id="catlist"><option value="cosmetics"><option value="furniture"><option value="spa"><option value="supplies"></datalist></div>
+<div><label>Pack / variant</label><input id="pf_pack" placeholder="e.g. 24 pcs/ctn"></div>
+<div><label>Stock (pcs)</label><input id="pf_stock" type="number" min="0" value="10"></div></div>
+<label>Photo URL (https://…)</label><input id="pf_photo" placeholder="Photo link — খালি রাখলে আগের photo থাকবে">
+<div class="grid4">
+<div><label>💰 Individual price</label><input id="pf_pi" type="number" step="0.01" min="0"></div>
+<div><label>💰 Salon / Spa price</label><input id="pf_ps" type="number" step="0.01" min="0"></div>
+<div><label>💰 Trading / Freelancer price</label><input id="pf_pt" type="number" step="0.01" min="0"></div>
+<div><label>💰 Staff price</label><input id="pf_pst" type="number" step="0.01" min="0"></div></div>
+<label><input type="checkbox" id="pf_active" checked style="width:auto"> Active (customer দেখতে পাবে)</label>
+<div><button class="btn gold" onclick="saveProduct()">💾 Save Product</button><button class="btn grey" onclick="clearProductForm()">Clear / New</button><span id="pf_msg" class="muted"></span></div>
 </div>
+<div class="card"><h2>🛍️ Products</h2>
+<div class="toolbar"><input id="pq" placeholder="Search name / code / category" oninput="renderProducts()"><select id="pcat" onchange="renderProducts()"><option value="">All category</option></select></div>
+<div id="pcount" class="muted"></div><div class="tblwrap" id="plist"></div></div>
+</section>
+
+<section class="page" id="page-stock">
+<div id="stockalert"></div>
+<div class="card"><h2>📦 Stock In / Out</h2>
+<label>Product (name/code লিখে বেছে নাও)</label><input id="sf_prod" list="prodlist" placeholder="Product name or code"><datalist id="prodlist"></datalist>
+<div class="grid3"><div><label>Type</label><select id="sf_type"><option value="in">⬆️ Stock In (যোগ)</option><option value="out">⬇️ Stock Out (বাদ)</option></select></div>
+<div><label>Qty (pcs) *</label><input id="sf_qty" type="number" min="1" value="1"></div>
+<div><label>Note</label><input id="sf_note" placeholder="e.g. new carton / damaged"></div></div>
+<button class="btn gold" onclick="stockInOut()">💾 Save Stock</button><span id="sf_msg" class="muted"></span>
+<p class="muted">Order হলে stock নিজে নিজে কমবে, cancel হলে ফেরত আসবে (panel খোলা থাকলে সাথে সাথে, বন্ধ থাকলে panel খুললেই হিসাব মিলবে)।</p></div>
+<div class="card"><h2>📋 Stock List (কম stock আগে)</h2>
+<div class="toolbar"><input id="sq" placeholder="Search name / code" oninput="renderStock()"></div>
+<div class="tblwrap" id="slist"></div></div>
+<div class="card"><h2>🕘 Stock History (in / out / order / cancel)</h2><div class="tblwrap" id="shist"></div></div>
+</section>
+
+<section class="page" id="page-orders">
+<div class="card"><h2>🧾 Orders</h2>
+<div class="toolbar"><input id="oq" placeholder="Invoice / customer / shop / phone" oninput="renderOrders()">
+<select id="ofilter" onchange="renderOrders()"><option value="">All status</option><option value="new">New</option><option value="preparing">Preparing</option><option value="out">Out for Delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+<div class="tblwrap" id="olist"></div></div>
+<div id="odetail"></div>
+</section>
+
+<section class="page" id="page-customers">
+<div class="card"><h2>➕ Add Customer</h2>
+<div class="grid2"><div><label>Name *</label><input id="cf_name"></div><div><label>Mobile *</label><input id="cf_phone"></div></div>
+<div class="grid2"><div><label>Email</label><input id="cf_email" type="email"></div><div><label>Shop name</label><input id="cf_shop"></div></div>
+<div class="grid3"><div><label>Type</label><select id="cf_type"><option>Individual</option><option>Salon / Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
+<div><label>TRN</label><input id="cf_trn"></div><div><label>Licence no.</label><input id="cf_lic"></div></div>
+<label>Address</label><input id="cf_addr">
+<button class="btn gold" onclick="addCustomer()">💾 Add Customer</button><span id="cf_msg" class="muted"></span></div>
+<div class="card"><h2>👥 Customers</h2>
+<div class="toolbar"><input id="cq" placeholder="Search name / phone / shop / type" oninput="renderCustomers()"></div>
+<div class="tblwrap" id="clist"></div></div>
+</section>
+
+<section class="page" id="page-driver">
+<div class="card"><h2>🔍 Driver Invoice Search</h2>
+<input id="q" placeholder="Invoice / customer / shop name"><button class="btn" onclick="search()">Search</button><div id="sres"></div></div>
+</section>
+
+<section class="page" id="page-reports">
+<div class="stats" id="repstats"></div>
+<div class="card"><h2>📈 Daily Sales (শেষ 14 দিন)</h2><div class="tblwrap" id="dailyrep"></div>
+<button class="btn" onclick="downloadCSV()">⬇️ Download Sales CSV</button></div>
+<div class="card"><h2>🏆 Top Products</h2><div class="tblwrap" id="toprep"></div></div>
+</section>
+
+<section class="page" id="page-codes">
+<div class="card"><h2>🔑 Driver / Salesman Code</h2>
+<div class="grid2"><div><label>Driver name *</label><input id="dc_name"></div><div><label>Mobile</label><input id="dc_phone"></div></div>
+<button class="btn gold" onclick="genDriverCode()">🔑 Generate Code</button><span id="dc_msg" class="muted"></span>
+<p class="muted">নতুন driver/salesman account-এর জন্য এই code দিতে হবে। Code বন্ধ করলে আর চলবে না।</p></div>
+<div class="card"><h2>Codes</h2><div class="tblwrap" id="dclist"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+<div class="card"><h2>⚙️ Delivery Charge</h2>
+<div class="grid3"><div><label>Dubai (AED)</label><input id="st_dubai" type="number" step="0.01" min="0"></div>
+<div><label>Other emirates (AED)</label><input id="st_other" type="number" step="0.01" min="0"></div>
+<div><label>Free delivery above (AED)</label><input id="st_free" type="number" step="1" min="0"></div></div>
+<div><label>Low stock alert (pcs-এর নিচে হলে)</label><input id="st_low" type="number" min="0"></div></div>
+<div class="card"><h2>🏢 Company Info (invoice-এ ছাপা হবে)</h2>
+<div class="grid2"><div><label>Company name</label><input id="st_coname"></div><div><label>TRN</label><input id="st_cotrn"></div></div>
+<div class="grid2"><div><label>Shop number / WhatsApp</label><input id="st_coshop"></div><div><label>Email</label><input id="st_coemail"></div></div>
+<div class="grid2"><div><label>Complaints</label><input id="st_cocomp"></div><div><label>Sales by</label><input id="st_cosales"></div></div>
+<label>Address</label><input id="st_coaddr">
+<button class="btn gold" onclick="saveSettings()">💾 Save Settings</button><span id="st_msg" class="muted"></span></div>
+</section>
+
+</main></div>
+<div id="printOnly"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.3/qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-/* Company তথ্য এখানে বসাও (invoice-এ ছাপা হবে) */
 var DQ_COMPANY={name:'DUBAI QUEEN',trn:'',shopNumber:'+971 55 805 6920 (WHATSAPP)',email:'',complaints:'',address:'Dubai, UAE',salesBy:''};
+var SEED=[{"id": 1, "code": "", "name": "Hydraulic Pedicure Chair with Foot Spa Basin", "cat": "furniture", "price": 1250.0, "pack": "", "stock": 10}, {"id": 2, "code": "YP6881B", "name": "Shampoo Bed with Water System Heater — Model YP-6881", "cat": "furniture", "price": 3200.0, "pack": "", "stock": 10}, {"id": 3, "code": "", "name": "Pedicure Chair with Fiberglass Base", "cat": "furniture", "price": 4600.0, "pack": "", "stock": 10}, {"id": 4, "code": "", "name": "Reclining Salon Treatment / Massage Bed", "cat": "furniture", "price": 1000.0, "pack": "", "stock": 10}, {"id": 5, "code": "", "name": "Reclining Salon Treatment / Massage Bed", "cat": "furniture", "price": 2300.0, "pack": "", "stock": 10}, {"id": 6, "code": "WL-01", "name": "Multifunctional Electric Beauty Bed (3 Motors)", "cat": "furniture", "price": 3100.0, "pack": "", "stock": 10}, {"id": 7, "code": "RF059", "name": "Massage Bed Adjustable", "cat": "furniture", "price": 1300.0, "pack": "", "stock": 10}, {"id": 8, "code": "", "name": "Salon Styling Chair", "cat": "furniture", "price": 1050.0, "pack": "", "stock": 10}, {"id": 9, "code": "", "name": "Salon Styling Chair", "cat": "furniture", "price": 1350.0, "pack": "", "stock": 10}, {"id": 10, "code": "", "name": "Salon Shampoo Wash Unit", "cat": "furniture", "price": 2850.0, "pack": "", "stock": 10}, {"id": 11, "code": "", "name": "Salon Shampoo Wash Unit", "cat": "furniture", "price": 3000.0, "pack": "", "stock": 10}, {"id": 12, "code": "", "name": "Salon Styling Chair", "cat": "furniture", "price": 900.0, "pack": "", "stock": 10}, {"id": 13, "code": "", "name": "Barber Chair", "cat": "furniture", "price": 2300.0, "pack": "", "stock": 10}, {"id": 14, "code": "JQ01", "name": "Non-Woven Bedroll", "cat": "supplies", "price": 174.0, "pack": "6 roll ctn", "stock": 10}, {"id": 15, "code": "JQ02", "name": "Non-Woven Bedroll", "cat": "supplies", "price": 150.8, "pack": "6 roll ctn", "stock": 10}, {"id": 16, "code": "JQ03", "name": "Non-Woven Bedroll", "cat": "supplies", "price": 139.2, "pack": "6 roll ctn", "stock": 10}, {"id": 17, "code": "DF002", "name": "Disposable Non-Woven Sheet", "cat": "supplies", "price": 69.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 18, "code": "CZY1016", "name": "Disposable Fitted Bed Sheet with Face Hole", "cat": "supplies", "price": 20.88, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 19, "code": "HJ01", "name": "Non-Woven Fitted Bedsheet", "cat": "supplies", "price": 32.48, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 20, "code": "HJ02", "name": "Non-Woven Fitted Bedsheet", "cat": "supplies", "price": 34.8, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 21, "code": "CP-4011", "name": "Pedicure Towel", "cat": "supplies", "price": 29.0, "pack": "80 pcs 1 pack", "stock": 10}, {"id": 22, "code": "JY1001", "name": "Manicure Towel", "cat": "supplies", "price": 58.0, "pack": "180 pcs 1 pack", "stock": 10}, {"id": 23, "code": "CP-4080A", "name": "Hair Towel", "cat": "supplies", "price": 52.2, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 24, "code": "CP-4080B", "name": "Hair Towel", "cat": "supplies", "price": 46.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 25, "code": "CP-4041", "name": "Hair Towel Individual", "cat": "supplies", "price": 58.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 26, "code": "NEK1001 / CP-4085C", "name": "Hair Towel Roll", "cat": "supplies", "price": 34.8, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 27, "code": "CP-4085", "name": "Hair Towel", "cat": "supplies", "price": 29.0, "pack": "40 pcs 1 pack", "stock": 10}, {"id": 28, "code": "CP-0090", "name": "Hair Towel Individual", "cat": "supplies", "price": 40.6, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 29, "code": "CP-1012", "name": "Hair Towel", "cat": "supplies", "price": 75.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 30, "code": "CP-1058", "name": "Hair Towel", "cat": "supplies", "price": 58.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 31, "code": "CP-4094", "name": "Bath Towel", "cat": "supplies", "price": 46.4, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 32, "code": "CP-4095", "name": "Bath Towel", "cat": "supplies", "price": 40.6, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 33, "code": "LL014", "name": "Hair Towel Roll Mix Color", "cat": "supplies", "price": 11.6, "pack": "100 rolls 1 pack", "stock": 10}, {"id": 34, "code": "CZY1008", "name": "Hair Towel Roll Mix Color", "cat": "supplies", "price": 7.54, "pack": "100 rolls 1 pack", "stock": 10}, {"id": 35, "code": "LFZ005", "name": "Cotton Facial Roll White", "cat": "supplies", "price": 13.92, "pack": "100 rolls 1 pack", "stock": 10}, {"id": 36, "code": "CZY1010", "name": "Disposable Face Pad Towel", "cat": "supplies", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 37, "code": "DF002", "name": "Disposable U Shape Pillow Cover", "cat": "supplies", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 38, "code": "04010086 / 0600024 / 0600057", "name": "Disposable Face Mask / KN95 Mask", "cat": "supplies", "price": 6.96, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 39, "code": "CZY1012 / CZY1022 / CZY1014", "name": "Disposable Tube Gown", "cat": "supplies", "price": 23.2, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 40, "code": "CZY1025 / CZY1026 / CZY1005", "name": "Disposable Bra", "cat": "supplies", "price": 69.6, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 41, "code": "CZY1023", "name": "Disposable T-Panty Black", "cat": "supplies", "price": 46.4, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 42, "code": "5020 / HJ007 / HJ006", "name": "Full Panty", "cat": "supplies", "price": 58.0, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 43, "code": "CP-5001 / CP-5023 / CP-5037 / CP-5033", "name": "Non-Woven Short", "cat": "supplies", "price": 37.12, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 44, "code": "SR023", "name": "Neck Roll Paper", "cat": "supplies", "price": 13.92, "pack": "5 pcs 1 pack", "stock": 10}, {"id": 45, "code": "04010090", "name": "Disposable Apron", "cat": "supplies", "price": 11.6, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 46, "code": "04010111", "name": "Disposable Cutting Cape", "cat": "supplies", "price": 7.54, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 47, "code": "01020159 / 01020160 / 01020161", "name": "NB Nylon Roll", "cat": "supplies", "price": 34.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 48, "code": "WX003", "name": "Plastic Ear Cap", "cat": "supplies", "price": 9.28, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 49, "code": "MXE-H005 / MXE006", "name": "Mingzier Shower Cap", "cat": "supplies", "price": 5.8, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 50, "code": "WX001 / WX002", "name": "Plastic Shower Cap", "cat": "supplies", "price": 13.92, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 51, "code": "CS1001 / CS1002", "name": "Non-Woven Shower Cap", "cat": "supplies", "price": 13.92, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 52, "code": "CC01 / CC02", "name": "Non-Woven Headband", "cat": "supplies", "price": 29.0, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 53, "code": "No.1145", "name": "Elastic Cotton Headband", "cat": "supplies", "price": 5.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 54, "code": "", "name": "Plastic Moroccan Bedsheet", "cat": "supplies", "price": 29.0, "pack": "90 pcs 1 pack", "stock": 10}, {"id": 55, "code": "QQ1002", "name": "Plastic Foot Barrel Bag", "cat": "supplies", "price": 13.92, "pack": "90 pcs 1 pack", "stock": 10}, {"id": 56, "code": "CZY1013", "name": "Elastic Foot Barrel Bag with Tub Liner", "cat": "supplies", "price": 29.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 57, "code": "04010104", "name": "Tissue Roll", "cat": "supplies", "price": 139.2, "pack": "10 rolls 1 pack", "stock": 10}, {"id": 58, "code": "SM001", "name": "Facial Soft Wettable Tissue", "cat": "supplies", "price": 162.4, "pack": "400 sheets with 4 layers", "stock": 10}, {"id": 59, "code": "BJ201", "name": "Sterilization Pouch", "cat": "supplies", "price": 17.4, "pack": "", "stock": 10}, {"id": 60, "code": "BJ202", "name": "Sterilization Pouch", "cat": "supplies", "price": 32.48, "pack": "", "stock": 10}, {"id": 61, "code": "0600073 to 77", "name": "Vinyl, Nitrile, Latex Gloves", "cat": "supplies", "price": 25.52, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 62, "code": "0600084 to 90", "name": "Vinyl, Nitrile, Latex Gloves", "cat": "supplies", "price": 29.0, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 63, "code": "JB1004 / JB1002", "name": "White Loofah / Hoopoe Classic Eco Loofah", "cat": "supplies", "price": 2.32, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 64, "code": "JB1003", "name": "Loofah / Hoopoe Classic Eco Loofah", "cat": "supplies", "price": 2.9, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 65, "code": "JB1001", "name": "Hoopoe Black VIP Loofah", "cat": "supplies", "price": 3.48, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 66, "code": "1127 / 1128 / 1132 / 1133 / 1153 / 1155", "name": "Paraffin Foot and Hand Cloth", "cat": "supplies", "price": 13.92, "pack": "", "stock": 10}, {"id": 67, "code": "CZY1039 / CZY1040", "name": "Paraffin Hand Gloves", "cat": "supplies", "price": 52.2, "pack": "6 pairs 1 pack", "stock": 10}, {"id": 68, "code": "CZY1041 / CZY1042", "name": "Paraffin Feet Glove", "cat": "supplies", "price": 52.2, "pack": "6 pairs 1 pack", "stock": 10}, {"id": 69, "code": "LFZ001 / LFZ002 / LFZ003", "name": "EVA Slipper", "cat": "supplies", "price": 8.12, "pack": "12 pairs 1 pack", "stock": 10}, {"id": 70, "code": "P0001", "name": "Close Toe Hotel Slipper", "cat": "supplies", "price": 1.74, "pack": "1 pair 1 pack", "stock": 10}, {"id": 71, "code": "QQ1007", "name": "Disposable Cotton Buds", "cat": "supplies", "price": 17.4, "pack": "24 bags 1 pack", "stock": 10}, {"id": 72, "code": "04010140", "name": "Absorbent Cotton Wool", "cat": "supplies", "price": 17.4, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 73, "code": "04010156", "name": "Absorbent Cotton Wool", "cat": "supplies", "price": 34.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 74, "code": "RF1019", "name": "Wax Paper Strips", "cat": "supplies", "price": 5.8, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 75, "code": "CZY1060", "name": "Wax Paper Roll", "cat": "supplies", "price": 18.56, "pack": "20 rolls 1 pack", "stock": 10}, {"id": 76, "code": "NEK505 / NEK1004", "name": "Wax Paper Roll", "cat": "supplies", "price": 15.08, "pack": "40 rolls 1 pack", "stock": 10}, {"id": 77, "code": "C-900", "name": "Organica Eyebrow Thread", "cat": "supplies", "price": 5.8, "pack": "8 pcs 1 pack", "stock": 10}, {"id": 78, "code": "SR019 / SR020", "name": "Little Bud Cotton Balls / Pad", "cat": "supplies", "price": 4.64, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 79, "code": "XH001 / XH002", "name": "PVA Cleansing Sponge", "cat": "supplies", "price": 69.6, "pack": "2 pcs 1 pack / 60 pcs 1 pack", "stock": 10}, {"id": 80, "code": "CZY1055 / CZY1056 / CZY1057 / CZY1058", "name": "Chivey Facial Sponge", "cat": "supplies", "price": 5.8, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 81, "code": "03010479", "name": "Makeup Puff Triangular White", "cat": "supplies", "price": 13.92, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 82, "code": "M6035", "name": "Compressed Facial Mask", "cat": "supplies", "price": 17.4, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 83, "code": "M6036", "name": "Compressed Facial Towel", "cat": "supplies", "price": 11.6, "pack": "30 pcs 1 pack", "stock": 10}, {"id": 84, "code": "HG101 / HG02", "name": "Refreshing Towel", "cat": "supplies", "price": 34.8, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 85, "code": "RB1061", "name": "Eyelash Extension Tapes Pink Cloth Tape", "cat": "supplies", "price": 6.96, "pack": "1500 pcs 1 pack", "stock": 10}, {"id": 86, "code": "RB1099", "name": "Eyelash Extension Tapes Pink Cloth Tape", "cat": "supplies", "price": 5.8, "pack": "1500 pcs 1 pack", "stock": 10}, {"id": 87, "code": "0201010088 - 0201010108", "name": "Collagen Facial Mask 60g Gold White", "cat": "supplies", "price": 5.8, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 88, "code": "0201010087", "name": "Gold Collagen Crystal Eye Mask", "cat": "supplies", "price": 2.32, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 89, "code": "LL001 / LL016", "name": "Eyepatch", "cat": "supplies", "price": 29.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 90, "code": "RB1098", "name": "Y-Shaped Eyelash Brush", "cat": "supplies", "price": 5.8, "pack": "600 pcs 1 pack", "stock": 10}, {"id": 91, "code": "1147", "name": "Eyelash Perming Kit", "cat": "supplies", "price": 10.44, "pack": "", "stock": 10}, {"id": 92, "code": "RB1083", "name": "Eyelash Perm Silicone Pads", "cat": "supplies", "price": 6.96, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 93, "code": "PP-901 / JK004", "name": "Microbrush Applicator", "cat": "supplies", "price": 3.48, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 94, "code": "SR1015", "name": "Disposable Eyeliner Applicator", "cat": "supplies", "price": 11.6, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 95, "code": "JK1002", "name": "Disposable Mascara Brush", "cat": "supplies", "price": 20.88, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 96, "code": "JK1001", "name": "Disposable Lip Brush", "cat": "supplies", "price": 15.08, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 97, "code": "ES-L/P", "name": "Individual Lashes 0.10-C", "cat": "cosmetics", "price": 5.8, "pack": "", "stock": 10}, {"id": 98, "code": "RB1078 / RB1079 / RB1080", "name": "Individual Lashes", "cat": "cosmetics", "price": 9.28, "pack": "", "stock": 10}, {"id": 99, "code": "RB1074 / RB1075", "name": "Spike Lashes", "cat": "cosmetics", "price": 17.4, "pack": "", "stock": 10}, {"id": 100, "code": "AD1283-1 / 2 / 3 / 4", "name": "6D Mink Eyelash Extension", "cat": "cosmetics", "price": 5.8, "pack": "", "stock": 10}, {"id": 101, "code": "RB1003 to RB1010", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 102, "code": "RB1043 to RB1050", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 103, "code": "RB1035 to RB1042", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 104, "code": "RB1066 / RB1067", "name": "Silk Lashes", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 105, "code": "RB1051 / RB-1053", "name": "Silk Lashes", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 106, "code": "RB1019 to RB1026 / RB1070 / RB1071", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 107, "code": "RB1011 to RB1018", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 108, "code": "RB1027 to RB1034", "name": "Silk Lashes", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 109, "code": "RB1068 / RB1069", "name": "Silk Lashes", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 110, "code": "RB1052", "name": "Silk Lashes Easy Fanning", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 111, "code": "YTM-1001", "name": "Cantaloupe Grafting Eyelash Remover", "cat": "cosmetics", "price": 17.4, "pack": "", "stock": 10}, {"id": 112, "code": "YTM-1002", "name": "Eyelash 1 Second Glue", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 113, "code": "23-4716", "name": "Ardell Professional Eyelash Glue", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 114, "code": "RB1081", "name": "Eye Eyelash Adhesive Glue 7G", "cat": "cosmetics", "price": 2.32, "pack": "", "stock": 10}, {"id": 115, "code": "RB1085 / RB1058", "name": "Disposable Glue Rings", "cat": "cosmetics", "price": 9.28, "pack": "", "stock": 10}, {"id": 116, "code": "RB1100", "name": "Eyelash Hand Back Plate / Eyelash Refill", "cat": "cosmetics", "price": 9.28, "pack": "", "stock": 10}, {"id": 117, "code": "RB1097", "name": "7 in 1 Lash Lifting Eyelash Perming Kit Set", "cat": "cosmetics", "price": 46.4, "pack": "", "stock": 10}, {"id": 118, "code": "5610221 - 2560621", "name": "Ryana Henna for Eyebrow", "cat": "cosmetics", "price": 11.6, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 119, "code": "XD9489", "name": "Facial Oil Capsules", "cat": "cosmetics", "price": 5.8, "pack": "90 pcs 1 pack / 70 pcs 1 pack", "stock": 10}, {"id": 120, "code": "SR014 / SR015", "name": "Facial Mask Powder", "cat": "cosmetics", "price": 29.0, "pack": "30 pcs 1 pack", "stock": 10}, {"id": 121, "code": "L2011-2", "name": "Nevo Jojo Aloe Vera Soothing Moisturizing Gel", "cat": "cosmetics", "price": 15.08, "pack": "1 pcs", "stock": 10}, {"id": 122, "code": "L2011A", "name": "Nevo Jojo Aloe Vera Soothing Moisturizing Gel", "cat": "cosmetics", "price": 8.12, "pack": "1 pcs", "stock": 10}, {"id": 123, "code": "0201020092", "name": "Herbal Massage Oil", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 124, "code": "BEY001", "name": "Silk Oil", "cat": "cosmetics", "price": 5.8, "pack": "1 pcs", "stock": 10}, {"id": 125, "code": "QQ1012 / QQ1013 / QQ1014 / QQ1026", "name": "Body Massage Oil", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 126, "code": "01010128 - 01010129 / 01010131", "name": "Body Massage Oil", "cat": "cosmetics", "price": 46.4, "pack": "1 pcs", "stock": 10}, {"id": 127, "code": "SD 648", "name": "Body Massage Oil Lemongrass", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 128, "code": "0201020159, 160 / 0201020163, 164", "name": "After Body Wax Oil", "cat": "cosmetics", "price": 58.0, "pack": "1 pcs", "stock": 10}, {"id": 129, "code": "0201020264 to 266", "name": "After Body Wax Oil", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 130, "code": "2532", "name": "Shower Gel", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 131, "code": "0201020424 to 426 / 0201020456, 457", "name": "Magic Glow Shower Gel", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 132, "code": "BAS1001", "name": "Olive Oil Massage Cream", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 133, "code": "0201020466", "name": "Moroccan Bath Whitening & Peeling Cream", "cat": "cosmetics", "price": 32.48, "pack": "1 pcs", "stock": 10}, {"id": 134, "code": "0201020165 - 0201020166", "name": "Body Massage Lotion", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 135, "code": "0201020471 - 75", "name": "SPA Body and Feet Lotion", "cat": "cosmetics", "price": 34.8, "pack": "1 pcs", "stock": 10}, {"id": 136, "code": "QQ1024 / MG0022", "name": "Moroccan Bath Soap", "cat": "cosmetics", "price": 46.4, "pack": "1 pcs", "stock": 10}, {"id": 137, "code": "GIL03 / 4 / 5 / 6", "name": "Foot & Body Scrub", "cat": "cosmetics", "price": 34.8, "pack": "1 pcs", "stock": 10}, {"id": 138, "code": "GIL07 / GIL08 / GIL09", "name": "Foot & Body Bath Salt", "cat": "spa", "price": 40.6, "pack": "1 pcs", "stock": 10}, {"id": 139, "code": "0201020406, 0420, 0436 / 0201020420", "name": "Foot Soak Lemon & Lavender", "cat": "spa", "price": 40.6, "pack": "1 pcs", "stock": 10}, {"id": 140, "code": "B-202", "name": "Hand & Foot Soap Flower", "cat": "spa", "price": 40.6, "pack": "15 pcs 1 pack", "stock": 10}, {"id": 141, "code": "B-509 (Rose) / B-060 (Milk)", "name": "Manicure & Pedicure Spa Soak", "cat": "spa", "price": 52.2, "pack": "1 pcs", "stock": 10}, {"id": 142, "code": "0201020587 / 0201020588", "name": "IBR CERA Wax Cake", "cat": "spa", "price": 34.8, "pack": "1 pcs", "stock": 10}, {"id": 143, "code": "0201020589 / 0201020605", "name": "IBR CERA Wax Tube", "cat": "spa", "price": 5.8, "pack": "1 pcs", "stock": 10}, {"id": 144, "code": "MC1006-1 / 1006-2 / 1006-3", "name": "Versa Liposoluble Wax", "cat": "spa", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 145, "code": "PW101A", "name": "Kongsung Paraffin Wax", "cat": "spa", "price": 11.6, "pack": "9 pcs 1 pack", "stock": 10}, {"id": 146, "code": "BB10034", "name": "Bath Bomb", "cat": "spa", "price": 52.2, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 147, "code": "DW204", "name": "Kongsung Wax Bean", "cat": "spa", "price": 34.8, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 148, "code": "DW203C", "name": "Kongsung Wax Bean", "cat": "spa", "price": 20.88, "pack": "36 pcs 1 pack", "stock": 10}, {"id": 149, "code": "DW208", "name": "Kongsung Wax Bean", "cat": "spa", "price": 11.6, "pack": "72 pcs 1 pack", "stock": 10}, {"id": 150, "code": "DW302", "name": "Kongsung Hot Wax", "cat": "spa", "price": 23.2, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 151, "code": "ST3010-6 / WF-3049", "name": "Wooden Foot File", "cat": "spa", "price": 5.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 152, "code": "ST-849-1", "name": "Foot File Plastic Handle Only", "cat": "spa", "price": 3.48, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 153, "code": "ST008 / 10012", "name": "Foot File White", "cat": "spa", "price": 3.48, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 154, "code": "DZ-0847 / DZ0800", "name": "Shovel Shape and U Shape Foot File", "cat": "spa", "price": 4.64, "pack": "300 pcs 1 pack", "stock": 10}, {"id": 155, "code": "DX-C003", "name": "Stainless Steel Foot File With Refill", "cat": "spa", "price": 20.88, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 156, "code": "ST-849-2", "name": "Foot File Refill + Handle", "cat": "spa", "price": 23.2, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 157, "code": "10013 to 10016", "name": "Foot File Sticker", "cat": "spa", "price": 11.6, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 158, "code": "XS001 to XS004", "name": "Foot File Sticker Thick", "cat": "spa", "price": 23.2, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 159, "code": "10036 - 10037", "name": "Metal Thick Foot File Sticker", "cat": "spa", "price": 11.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 160, "code": "ST010 to ST013", "name": "Metal Foot File Sticker", "cat": "spa", "price": 11.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 161, "code": "YS2361", "name": "Derma Roller 4 in 1 / Single", "cat": "supplies", "price": 17.4, "pack": "", "stock": 10}, {"id": 162, "code": "RB1150 / RB1151", "name": "Facial Bowl Plastic Big", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 163, "code": "QQ-1004 / QQ1003", "name": "Rubber Bowl White / Plastic Spatula", "cat": "supplies", "price": 2.32, "pack": "Rubber Bowl: 10 pcs 1 pack; Spatula: 100 pcs 1 pack", "stock": 10}, {"id": 164, "code": "QQ1016 / 7053 / MXE-M014", "name": "Wooden and Plastic Facial Makeup Brush", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 165, "code": "GT-003 / GT-001", "name": "Sunshine Silver Tweezers", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 166, "code": "ESD-15 / ESD-12", "name": "Eyelash Tweezer", "cat": "supplies", "price": 6.96, "pack": "", "stock": 10}, {"id": 167, "code": "A-0070 / A-0077", "name": "Baol Tweezer", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 168, "code": "A-0674 / A-0407", "name": "Bao Eyelash Tweezer", "cat": "supplies", "price": 8.12, "pack": "", "stock": 10}, {"id": 169, "code": "1425 / 1745", "name": "Baol Eyelash Tweezer", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 170, "code": "H-3053 / H-0223 / H-2976 / H-2547 / H-1148", "name": "Baol Nail Pusher Steel", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 171, "code": "I-0105 / I-0109", "name": "Baol Eyebrow Scissor", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 172, "code": "C2901", "name": "Baol Eyelash Curler", "cat": "supplies", "price": 8.12, "pack": "", "stock": 10}, {"id": 173, "code": "G-0541 / G-608 / G-1833 / G-1837", "name": "Baol Nail Cutter", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 174, "code": "HJ001 / HJ002", "name": "Manicure/Pedicure Set Steel", "cat": "supplies", "price": 17.4, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 175, "code": "BLL1002 / BLL1001", "name": "Empty Bottle Acetone Dispenser", "cat": "supplies", "price": 5.8, "pack": "200 pcs 1 pack", "stock": 10}, {"id": 176, "code": "SL-0106 / SL-0101 / SL-0103", "name": "Ranim Cuticle Pusher", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 177, "code": "P27 / P02 / P22", "name": "Sunshine Cuticle Pusher", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 178, "code": "03010209 - 03010210", "name": "Oro Solingen Nipper", "cat": "supplies", "price": 23.2, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 179, "code": "03010009 - 03010029", "name": "Edge Acrylic Nails Cutter", "cat": "supplies", "price": 8.12, "pack": "Pink: 40 pcs 1 pack; Steel: 30 pcs 1 pack", "stock": 10}, {"id": 180, "code": "ST-013 / ST009 / WT001 / WT002 / WT-015 / ST-003", "name": "Cuticle Brush", "cat": "supplies", "price": 9.28, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 181, "code": "NA8506-3-1 / NA8506-3-2", "name": "Nail Tips", "cat": "cosmetics", "price": 34.8, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 182, "code": "NA8506-4-2", "name": "Nail Extension Almond", "cat": "cosmetics", "price": 34.8, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 183, "code": "NA8506-2-1 / NA8506-2-2", "name": "Nail Extension", "cat": "cosmetics", "price": 34.8, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 184, "code": "1145 / 1146", "name": "Nail Tips Water Drop Shape", "cat": "cosmetics", "price": 34.8, "pack": "100 packs", "stock": 10}, {"id": 185, "code": "1122 / 1123", "name": "Stiletto Nail Tips", "cat": "cosmetics", "price": 34.8, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 186, "code": "JL002-1", "name": "Nail Extension Full Cover Long Square", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 187, "code": "JL006-1 / JL006-2 / JL006-3", "name": "Nail Extension Full Long Ballerina Shape", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 188, "code": "JP-025", "name": "Nail Extension Full Half Cover Medium Coffin", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 189, "code": "JP-006-2", "name": "Nail Extension Half Cover Long Square", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 190, "code": "JL004-1 / JL004-2", "name": "Nail Extension Full Almond Nails Shape", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 191, "code": "JL005-1 / JL005-2", "name": "Nail Extension Full Short Almond Shape", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 192, "code": "JL002-2", "name": "Nail Extension Full Medium Square Shape", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 193, "code": "JL007-1 / JL007-2", "name": "Nail Extension Full Long Stiletto", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 194, "code": "JL001-1 / JL001-2", "name": "Nail Tips Half Cover Medium Square", "cat": "cosmetics", "price": 23.2, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 195, "code": "JL003-1", "name": "Nail Extension Full Medium Almond Shape", "cat": "cosmetics", "price": 13.92, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 196, "code": "JL-006-5 / JL-007-7 / JL-008-14", "name": "Tips Ballerina Full and Tips U Shape", "cat": "cosmetics", "price": 11.6, "pack": "120 pcs 1 pack", "stock": 10}, {"id": 197, "code": "1125 / 1102 / 1124 / 1103", "name": "Nail Ring Plate Oval, Pointed", "cat": "cosmetics", "price": 4.64, "pack": "50 pcs 1 pack / 40 pcs 1 pack", "stock": 10}, {"id": 198, "code": "1152 / 1115", "name": "Nail Display Stand", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 199, "code": "1107 to 1113", "name": "Wooden Acrylic Nail Brush", "cat": "cosmetics", "price": 25.52, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 200, "code": "PEN-001 / 1151 / 1119", "name": "Nail Art Dotting Tools Kit", "cat": "cosmetics", "price": 11.6, "pack": "5 pcs 1 pack", "stock": 10}, {"id": 201, "code": "LL010", "name": "Nail Art Wooden Brush Set", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 202, "code": "1149", "name": "Nail Art Brush Purple", "cat": "cosmetics", "price": 17.4, "pack": "7 pcs 1 pack", "stock": 10}, {"id": 203, "code": "1142", "name": "Nail Art Brush White", "cat": "cosmetics", "price": 13.92, "pack": "15 pcs 1 pack", "stock": 10}, {"id": 204, "code": "1126", "name": "Nail Art Brush", "cat": "cosmetics", "price": 17.4, "pack": "3 pcs 1 pack", "stock": 10}, {"id": 205, "code": "401", "name": "401 Nail Glue", "cat": "cosmetics", "price": 11.6, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 206, "code": "BNG-10", "name": "Lidan Brush On Nail Glue", "cat": "cosmetics", "price": 9.28, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 207, "code": "UT204", "name": "Lidan Oil Vitamin E for Nails", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 208, "code": "UP10", "name": "Lidan Nail Primer", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 209, "code": "AP-2", "name": "Lidan Acrylic Powder", "cat": "cosmetics", "price": 44.08, "pack": "", "stock": 10}, {"id": 210, "code": "AP-05", "name": "Lidan Acrylic Powder", "cat": "cosmetics", "price": 29.0, "pack": "", "stock": 10}, {"id": 211, "code": "03020029", "name": "Lidan Acrylic Powder Mixed Color", "cat": "cosmetics", "price": 10.44, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 212, "code": "MCB", "name": "Lidan Nail Art Chrome", "cat": "cosmetics", "price": 9.28, "pack": "", "stock": 10}, {"id": 213, "code": "LMA-002 / LMA-003 / LMA-006 / LMA-008 / LMA-010 / LMA-011", "name": "Lidan Cuticle Revitalizer Oil", "cat": "cosmetics", "price": 6.96, "pack": "70 pcs 1 pack", "stock": 10}, {"id": 214, "code": "RB1087 to RB1092", "name": "Lidan Soak Off Poly Gel", "cat": "cosmetics", "price": 13.92, "pack": "", "stock": 10}, {"id": 215, "code": "1298", "name": "Lidan UV Gel", "cat": "cosmetics", "price": 406.0, "pack": "", "stock": 10}, {"id": 216, "code": "1308-BG", "name": "Lidan Professional UV Gel", "cat": "cosmetics", "price": 34.8, "pack": "", "stock": 10}, {"id": 217, "code": "AL-1 / AL-2 / AL-4", "name": "Lidan Nail Acrylic Liquid", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 218, "code": "NR-15", "name": "Lidan Magic Gel Polish Remover", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 219, "code": "03020038 - 39 / 03020166", "name": "Callus and Corn Remover", "cat": "cosmetics", "price": 15.08, "pack": "1 pcs", "stock": 10}, {"id": 220, "code": "03020045 - 03020046", "name": "Nail Polish Remover", "cat": "cosmetics", "price": 22.04, "pack": "1 pcs", "stock": 10}, {"id": 221, "code": "03020044 - 03020087", "name": "Cuticle Remover", "cat": "cosmetics", "price": 20.88, "pack": "1 pcs", "stock": 10}, {"id": 222, "code": "03020047 - 03020048", "name": "Nail Tint Sanitizer", "cat": "cosmetics", "price": 20.88, "pack": "1 pcs", "stock": 10}, {"id": 223, "code": "1138", "name": "Double Side Nail Gel Brush", "cat": "cosmetics", "price": 13.92, "pack": "", "stock": 10}, {"id": 224, "code": "1148 / 03010012", "name": "Acrylic Glass Mixer with Lid Cover", "cat": "cosmetics", "price": 11.6, "pack": "", "stock": 10}, {"id": 225, "code": "LFZ006 to LFZ009", "name": "Nail Separator", "cat": "cosmetics", "price": 17.4, "pack": "100 pairs 1 pack", "stock": 10}, {"id": 226, "code": "BLL1006 / BLL1007 / BLL1008 / BLL1009", "name": "Reusable Nail / Toe Keeper", "cat": "cosmetics", "price": 17.4, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 227, "code": "1140 / 03010150", "name": "Nail Container", "cat": "cosmetics", "price": 19.72, "pack": "", "stock": 10}, {"id": 228, "code": "1139", "name": "Acrylic Nail Tips Clip", "cat": "cosmetics", "price": 11.6, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 229, "code": "1157 / 1131 / 1159", "name": "Robert Practice Hand / Practice Head", "cat": "cosmetics", "price": 69.6, "pack": "", "stock": 10}, {"id": 230, "code": "WMP-001", "name": "Absorbent Cotton Pads", "cat": "cosmetics", "price": 29.0, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 231, "code": "03010195", "name": "OPI Nail Wipes Remover", "cat": "cosmetics", "price": 9.28, "pack": "325 pcs 1 pack", "stock": 10}, {"id": 232, "code": "1114", "name": "Acrylic Nail Form Sticker Gold Big", "cat": "cosmetics", "price": 29.0, "pack": "500 pcs 1 pack", "stock": 10}, {"id": 233, "code": "1129 / 1130", "name": "Acrylic Nail Form Sticker", "cat": "cosmetics", "price": 29.0, "pack": "300 pcs 1 pack", "stock": 10}, {"id": 234, "code": "03020366", "name": "Nail Color Paint", "cat": "cosmetics", "price": 29.0, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 235, "code": "YY1006", "name": "AS Magic Remover Gel", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 236, "code": "YY1004", "name": "AS Nail Adhesive Glue", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 237, "code": "YY1005", "name": "AS Non-Wipe Top Coat", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 238, "code": "WG-009", "name": "AS Nail Pre Dehydrator / Acid Free Primer", "cat": "cosmetics", "price": 20.88, "pack": "1 pcs", "stock": 10}, {"id": 239, "code": "TT-008", "name": "AS Push Type Remover Nails Liquid", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 240, "code": "YY1001", "name": "AS Gel Polish Set 60+3 pcs", "cat": "cosmetics", "price": 754.0, "pack": "3 sets", "stock": 10}, {"id": 241, "code": "CBT-SET", "name": "AS Gel Polish 30 Colors Pastel Gel Set", "cat": "cosmetics", "price": 406.0, "pack": "1 pcs", "stock": 10}, {"id": 242, "code": "DRN-SET", "name": "AS Gel Polish 18 Colors Gel Set", "cat": "cosmetics", "price": 266.8, "pack": "1 pcs", "stock": 10}, {"id": 243, "code": "A7-SET", "name": "AS Gel Polish 5 Colors – A7 Series", "cat": "cosmetics", "price": 81.2, "pack": "1 pcs", "stock": 10}, {"id": 244, "code": "A4-SET", "name": "AS Gel Polish 5 Colors – A4 Series", "cat": "cosmetics", "price": 81.2, "pack": "1 pcs", "stock": 10}, {"id": 245, "code": "No.1,2,3,4,5,6,7 / 03020165-72", "name": "LUGX Poly Gel", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 246, "code": "", "name": "VVS Normal Nail Polish", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 247, "code": "", "name": "VVS Nail Gel Polish / Top Coat / Base Coat", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 248, "code": "YN1001 / YN1120 / HB01", "name": "Wooden Sticks", "cat": "cosmetics", "price": 8.12, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 249, "code": "10002", "name": "Manicure & Pedicure Kit Small", "cat": "cosmetics", "price": 2.9, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 250, "code": "10001", "name": "Manicure & Pedicure Kit Big", "cat": "cosmetics", "price": 3.48, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 251, "code": "WT-009 / WT-010", "name": "Square Buffer White", "cat": "cosmetics", "price": 25.52, "pack": "50 pcs 1 pack / 60 pcs 1 pack", "stock": 10}, {"id": 252, "code": "WT-014 / WT012", "name": "Square Buffer", "cat": "cosmetics", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 253, "code": "Q4 / MQ4", "name": "Sunshine Shiner Big / Small", "cat": "cosmetics", "price": 0.93, "pack": "30 pcs 1 pack; 15 pcs 1 pack", "stock": 10}, {"id": 254, "code": "S7MIX", "name": "Sunshine Nail Buffer Triangular", "cat": "cosmetics", "price": 2.32, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 255, "code": "FC001 to FC004 / FC006 to FC008", "name": "Sunshine Nail Buffer Triangular", "cat": "cosmetics", "price": 1.74, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 256, "code": "WT-004 / WT-005 / WT-006 / WT-008", "name": "Sunshine Nail Buffer Small", "cat": "cosmetics", "price": 1.74, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 257, "code": "C9BK-D / C9ZB-P / C9WT-D / C10ZB-P / C10WT-D", "name": "Sunshine Nail File Moon / Banana Shape", "cat": "cosmetics", "price": 1.74, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 258, "code": "C4HS/LY / P4PK / C4ZB-P / C4WT-D", "name": "Sunshine Nail File Oblong", "cat": "cosmetics", "price": 1.74, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 259, "code": "C7WT-D / C7BK-D / C7ZB-P", "name": "Sunshine Nail File Triangular", "cat": "cosmetics", "price": 1.74, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 260, "code": "FC015 / FC016 / FC013 / FC019", "name": "OPI Nail File Grey", "cat": "cosmetics", "price": 1.74, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 261, "code": "FC19 / FC014 / FC012", "name": "OPI Nail File Black", "cat": "cosmetics", "price": 1.74, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 262, "code": "FC011", "name": "Nail Buffer Square", "cat": "cosmetics", "price": 1.74, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 263, "code": "WT011", "name": "OPI Square Nail Buffer", "cat": "supplies", "price": 2.9, "pack": "30 pcs 1 pack", "stock": 10}, {"id": 264, "code": "RC1002 to RC1006", "name": "Nail Buffer Mini Small", "cat": "cosmetics", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 265, "code": "FC023", "name": "Sun Smile Shiner", "cat": "cosmetics", "price": 8.12, "pack": "15 pcs 1 pack", "stock": 10}, {"id": 266, "code": "MP-035 to MP-038", "name": "Nail Sunshine Shiner", "cat": "cosmetics", "price": 1.16, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 267, "code": "MP-030 to MP-034 / MP0342", "name": "Nail Sunshine Nail Buffer Triangular", "cat": "cosmetics", "price": 1.16, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 268, "code": "MP-001 to MP-005", "name": "Nail Sunshine Wooden Nail File", "cat": "cosmetics", "price": 29.0, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 269, "code": "MP-009 / MP-012 / MP-011 / MP-014", "name": "Nail Sunshine Nail File Flower", "cat": "cosmetics", "price": 1.16, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 270, "code": "MP-007 / MP-008", "name": "Nail File Waterproof Green", "cat": "cosmetics", "price": 1.16, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 271, "code": "MP-019 / MP-017 / MP-020 / MP-018 / MP-021 / MP-024", "name": "Nail Sunshine Nail File", "cat": "cosmetics", "price": 1.16, "pack": "25 pcs 1 pack", "stock": 10}, {"id": 272, "code": "FC010", "name": "Nail File", "cat": "cosmetics", "price": 23.2, "pack": "50 pcs 1 pack / 100 pcs 1 pack", "stock": 10}, {"id": 273, "code": "02020300021 / 02020300022 / 02020300023", "name": "Ranim Nail File Steel Plastic Handle White", "cat": "cosmetics", "price": 4.64, "pack": "", "stock": 10}, {"id": 274, "code": "N1 to N10", "name": "Ceramic and Steel Nail Drill Bits", "cat": "cosmetics", "price": 17.4, "pack": "", "stock": 10}, {"id": 275, "code": "W7", "name": "White Ceramic Nail Bit", "cat": "cosmetics", "price": 52.2, "pack": "", "stock": 10}, {"id": 276, "code": "M10", "name": "Colorful Tungsten Steel Nail Bit Set", "cat": "cosmetics", "price": 146.16, "pack": "", "stock": 10}, {"id": 277, "code": "BQ-777", "name": "5 in 1 Nail Drill Machine", "cat": "cosmetics", "price": 348.0, "pack": "8 pcs 1 pack", "stock": 10}, {"id": 278, "code": "STE-101 / BQ-101", "name": "Portable Nail Drill Machine", "cat": "cosmetics", "price": 139.2, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 279, "code": "BQ758", "name": "Nail Drill Machine Recharge", "cat": "cosmetics", "price": 185.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 280, "code": "BQ-113", "name": "Nail Drill Machine White", "cat": "cosmetics", "price": 174.0, "pack": "", "stock": 10}, {"id": 281, "code": "BQ-112", "name": "Nail Drill Polisher Machine", "cat": "cosmetics", "price": 150.8, "pack": "", "stock": 10}, {"id": 282, "code": "BQ-504", "name": "Portable Nail Polisher Drill Machine", "cat": "cosmetics", "price": 220.4, "pack": "", "stock": 10}, {"id": 283, "code": "BQ-520", "name": "Portable Nail Drill Machine", "cat": "cosmetics", "price": 185.6, "pack": "", "stock": 10}, {"id": 284, "code": "858-3 & 858-3 Pro", "name": "4 in 1 Nail Drill Machine with Nail Dust Collector", "cat": "cosmetics", "price": 174.0, "pack": "", "stock": 10}, {"id": 285, "code": "701", "name": "High Speed Nail Drill Machine", "cat": "cosmetics", "price": 348.0, "pack": "", "stock": 10}, {"id": 286, "code": "QH-801 / 802", "name": "Recharge Nail Drill", "cat": "cosmetics", "price": 116.0, "pack": "", "stock": 10}, {"id": 287, "code": "211", "name": "Nail Master Drill Machine", "cat": "cosmetics", "price": 139.2, "pack": "", "stock": 10}, {"id": 288, "code": "BQ-72W", "name": "2 in 1 LED UV Gel Nail Lamp", "cat": "cosmetics", "price": 110.2, "pack": "16 pcs 1 pack", "stock": 10}, {"id": 289, "code": "Q005", "name": "3 in 1 UV LED Gel Nail Lamp Machine", "cat": "cosmetics", "price": 139.2, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 290, "code": "Modern 6", "name": "Dual UV LED Gel Nail Lamp", "cat": "cosmetics", "price": 69.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 291, "code": "BQ-V8", "name": "UV Gel Nail Lamp Machine", "cat": "cosmetics", "price": 75.4, "pack": "", "stock": 10}, {"id": 292, "code": "BQ-V3", "name": "UV Gel Nail Lamp with LCD Touch Screen", "cat": "cosmetics", "price": 110.2, "pack": "", "stock": 10}, {"id": 293, "code": "S50", "name": "LIDAN Wireless Nail Lamp", "cat": "cosmetics", "price": 162.4, "pack": "", "stock": 10}, {"id": 294, "code": "BQ-V2", "name": "BLUEQUE Nail Lamp", "cat": "cosmetics", "price": 133.4, "pack": "", "stock": 10}, {"id": 295, "code": "BQ-V5", "name": "Nail Lamp", "cat": "cosmetics", "price": 69.6, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 296, "code": "WC-001", "name": "Weichun Nail Drying Machine", "cat": "cosmetics", "price": 255.2, "pack": "", "stock": 10}, {"id": 297, "code": "KQ2971", "name": "Keratine Queen 3 in 1 Set", "cat": "cosmetics", "price": 174.0, "pack": "1 pcs", "stock": 10}, {"id": 298, "code": "KQ0038", "name": "Keratine Queen 3 in 1 Set", "cat": "cosmetics", "price": 174.0, "pack": "1 pcs", "stock": 10}, {"id": 299, "code": "KQ0090", "name": "Keratine Queen 3 in 1 Set", "cat": "cosmetics", "price": 174.0, "pack": "1 pcs", "stock": 10}, {"id": 300, "code": "KQ1001", "name": "Keratine Queen Brazilian Thermal Keratine Treatment", "cat": "cosmetics", "price": 92.8, "pack": "1 pcs", "stock": 10}, {"id": 301, "code": "KQ1002", "name": "Keratine Queen Keratin Set", "cat": "cosmetics", "price": 174.0, "pack": "1 pcs", "stock": 10}, {"id": 302, "code": "KQ5262", "name": "Keratine Queen Hair Botox Set", "cat": "cosmetics", "price": 150.8, "pack": "1 pcs", "stock": 10}, {"id": 303, "code": "KQ1007", "name": "Protein Brazilian Treatment", "cat": "cosmetics", "price": 81.2, "pack": "1 pcs", "stock": 10}, {"id": 304, "code": "KQ1523", "name": "Keratine Queen Dust Free Bleaching Powder", "cat": "cosmetics", "price": 20.88, "pack": "", "stock": 10}, {"id": 305, "code": "KQ2582", "name": "Keratine Queen No Yellow Shampoo", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 306, "code": "KQ7307", "name": "Keratine Queen Ampoules for Damage Hair", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 307, "code": "KQ0674 / KQ0681", "name": "Argan Hair Shampoo", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 308, "code": "KQ6424 / KQ6431 / KQ6417", "name": "Natural Spa CPS Collagen Moisturizing & Nourish Shampoo / Conditioner / Hair Mask", "cat": "cosmetics", "price": 29.0, "pack": "", "stock": 10}, {"id": 309, "code": "KQ6652 / KQ6669 / KQ6645 / KQ6638", "name": "Keratine Queen Moisturizing Protein Brazilian Shampoo / Conditioner / Serum / Mask", "cat": "cosmetics", "price": 34.8, "pack": "", "stock": 10}, {"id": 310, "code": "KQ2063 / KQ2087 / KQ2070 / KQ2094", "name": "Gold Caviar Beluga Shampoo / Conditioner / Hair Mask / Serum", "cat": "cosmetics", "price": 34.8, "pack": "", "stock": 10}, {"id": 311, "code": "KQ7973 / KQ7966 / KQ7980", "name": "Keratine Queen Protein Shampoo / Conditioner / Mask", "cat": "cosmetics", "price": 23.2, "pack": "1 pcs", "stock": 10}, {"id": 312, "code": "KQ8533 / KQ8519 / KQ8540 / KQ8526", "name": "Keratine Queen Protein Brazilian Shampoo / Conditioner / Serum / Hair Mask", "cat": "cosmetics", "price": 40.6, "pack": "", "stock": 10}, {"id": 313, "code": "KQ1003 / KQ1004 / KQ1005 / KQ1006", "name": "Keratine Queen Argan Oil and Protein Shampoo / Conditioner / Hair Mask / Serum", "cat": "cosmetics", "price": 20.88, "pack": "", "stock": 10}, {"id": 314, "code": "MX1031 / MX1032 / MX1033", "name": "Molus Argan Oil Shampoo / Conditioner / Serum / Hair Mask", "cat": "cosmetics", "price": 46.4, "pack": "", "stock": 10}, {"id": 315, "code": "KQ9369 / KQ9376 / KQ9390 / KQ9383", "name": "Keratine Queen Tea Tree Hair Shampoo / Conditioner / Hair Mask / Serum", "cat": "cosmetics", "price": 29.0, "pack": "", "stock": 10}, {"id": 316, "code": "KQ2391 / KQ2407 / KQ2414", "name": "Keratine Queen Argan Hair Nourishing Shampoo / Conditioner / Mask", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 317, "code": "KQ1356 / KQ2858 / KQ72698 / KQ2520", "name": "Keratine Complex Keratine Care Smoothing Shampoo / Conditioner / Hair Mask / Serum", "cat": "cosmetics", "price": 34.8, "pack": "", "stock": 10}, {"id": 318, "code": "01010214 to 422", "name": "Kera Look Hair Coloring Cream with Keratine Complex", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 319, "code": "01010068 - 74", "name": "Kera Look Hydrogen Peroxide", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 320, "code": "10036 / DA001 / 10035", "name": "Bleaching Powder", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 321, "code": "6573", "name": "Shampoo", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 322, "code": "01010618", "name": "Amazon Flower Professional Hair Straightening Cream", "cat": "cosmetics", "price": 359.6, "pack": "1 pcs", "stock": 10}, {"id": 323, "code": "01010843", "name": "Amazonico Professional Advance Brazilian Protein", "cat": "cosmetics", "price": 382.8, "pack": "1 pcs", "stock": 10}, {"id": 324, "code": "01010789 / 90 / 91", "name": "Amazon Flower Green Blend Tech Shampoo / Conditioner / Mask", "cat": "cosmetics", "price": 40.6, "pack": "1 pcs", "stock": 10}, {"id": 325, "code": "01010168 / 172 / 173 / 174", "name": "A Tonic Hair Treatment Set – Hair Mask / Shampoo / Conditioner", "cat": "cosmetics", "price": 139.2, "pack": "1 pcs", "stock": 10}, {"id": 326, "code": "DA002 / DA003", "name": "Cosplex Hair Moisturized and Shiny Set", "cat": "cosmetics", "price": 116.0, "pack": "1 pcs", "stock": 10}, {"id": 327, "code": "MG00", "name": "Shampoo", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 328, "code": "MG00", "name": "Conditioner", "cat": "cosmetics", "price": 23.2, "pack": "1 pcs", "stock": 10}, {"id": 329, "code": "01010112", "name": "Krastin Purple Shampoo", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 330, "code": "SR017", "name": "Hair Extension Glue Remover", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 331, "code": "MX1029", "name": "ORS Olive Oil Hair Spray", "cat": "cosmetics", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 332, "code": "01010053 - 01010175", "name": "Butterfly Shadow Hair Spray / Hair Mousse", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 333, "code": "01010012", "name": "Hair Soften Essence Oil", "cat": "cosmetics", "price": 9.28, "pack": "60 pcs 1 pack", "stock": 10}, {"id": 334, "code": "01010510", "name": "Hair Fiber Spray Applicator", "cat": "cosmetics", "price": 17.4, "pack": "240 pcs 1 pack", "stock": 10}, {"id": 335, "code": "01010408 / 01010626 / 627", "name": "Dexe Black Hair Shampoo Bubble Shampoo", "cat": "cosmetics", "price": 11.6, "pack": "1 pcs", "stock": 10}, {"id": 336, "code": "01010006 / 008 / 010", "name": "Dexe Hair Building Fiber", "cat": "cosmetics", "price": 11.6, "pack": "", "stock": 10}, {"id": 337, "code": "01010007 / 008 / 011", "name": "Dexe Hair Building Fiber + Locking Spray", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 338, "code": "01010437", "name": "Dexe Anti Hair Loss Lotion", "cat": "cosmetics", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 339, "code": "YCT1001", "name": "Dexe Hair Thickener Spray", "cat": "cosmetics", "price": 17.4, "pack": "1 pcs", "stock": 10}, {"id": 340, "code": "AY", "name": "Braiding Hair Extension", "cat": "cosmetics", "price": 6.96, "pack": "", "stock": 10}, {"id": 341, "code": "BY", "name": "Braiding Hair Extension", "cat": "cosmetics", "price": 8.12, "pack": "", "stock": 10}, {"id": 342, "code": "#NA-27 / ZSY1002", "name": "REMY Human Hair Extensions – Hair Weft", "cat": "cosmetics", "price": 255.2, "pack": "", "stock": 10}, {"id": 343, "code": "#NA-27 / ZSY1003", "name": "REMY Human Hair Extensions – Hair Weft", "cat": "cosmetics", "price": 440.8, "pack": "", "stock": 10}, {"id": 344, "code": "KM-8012", "name": "KEMEI Electric Hair Dryer Hot Air Brush", "cat": "supplies", "price": 75.4, "pack": "", "stock": 10}, {"id": 345, "code": "L618 / L611A", "name": "Professional Hair Extensions Iron Machine", "cat": "supplies", "price": 67.28, "pack": "", "stock": 10}, {"id": 346, "code": "CMS01 / CMS02", "name": "Hoopoe Professional Hair Straightener", "cat": "supplies", "price": 139.2, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 347, "code": "CH2019A / CH2019B", "name": "Hoopoe Digital Titanium Flat Iron", "cat": "supplies", "price": 116.0, "pack": "27 pcs 1 pack", "stock": 10}, {"id": 348, "code": "V10", "name": "Hoopoe Hair Curler 480F", "cat": "supplies", "price": 127.6, "pack": "", "stock": 10}, {"id": 349, "code": "HS323", "name": "Hoopoe Professional Hair Dryer Black Line", "cat": "supplies", "price": 127.6, "pack": "", "stock": 10}, {"id": 350, "code": "HS310", "name": "Hoopoe Professional Hair Dryer White", "cat": "supplies", "price": 146.16, "pack": "", "stock": 10}, {"id": 351, "code": "HS326", "name": "Hoopoe Professional Hair Dryer Black", "cat": "supplies", "price": 116.0, "pack": "", "stock": 10}, {"id": 352, "code": "HS315", "name": "Hoopoe Professional Hair Dryer Black with White Line", "cat": "supplies", "price": 133.4, "pack": "", "stock": 10}, {"id": 353, "code": "MX1007", "name": "Neck Powder Brush Gray w/Button", "cat": "supplies", "price": 8.12, "pack": "", "stock": 10}, {"id": 354, "code": "8760-1 / 8760-2 / 8760-3", "name": "Neck Powder Brush", "cat": "supplies", "price": 11.6, "pack": "", "stock": 10}, {"id": 355, "code": "F1 / F8 / F9", "name": "Barber Powder Brush", "cat": "supplies", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 356, "code": "0588", "name": "Beard Brush Double Side", "cat": "supplies", "price": 10.44, "pack": "", "stock": 10}, {"id": 357, "code": "RF57", "name": "Barber Beard Finger Brush", "cat": "supplies", "price": 6.96, "pack": "60 pcs 1 pack", "stock": 10}, {"id": 358, "code": "LL9188", "name": "Gorro Mechas Tipping Cap HIGHLIGHT CAP", "cat": "supplies", "price": 13.92, "pack": "200 pcs 1 pack", "stock": 10}, {"id": 359, "code": "DM-001", "name": "Electronic Suffocated Oil Cap", "cat": "supplies", "price": 34.8, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 360, "code": "MX1023 / MX1024", "name": "Hair Net", "cat": "supplies", "price": 20.88, "pack": "144 pcs 1 pack", "stock": 10}, {"id": 361, "code": "MX-1001 to MX-1005", "name": "Hashwa", "cat": "supplies", "price": 6.96, "pack": "", "stock": 10}, {"id": 362, "code": "3335-8 / SR021", "name": "Rubber Band", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 363, "code": "SR001-1 to 7", "name": "Rubber Hair Roller", "cat": "supplies", "price": 13.92, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 364, "code": "C152-15 / C152-12 / C152-10", "name": "Choctaek Aluminium Foil Roll", "cat": "supplies", "price": 23.2, "pack": "", "stock": 10}, {"id": 365, "code": "RF1053", "name": "Color Tube Squeezer Silver", "cat": "supplies", "price": 17.4, "pack": "120 pcs 1 pack", "stock": 10}, {"id": 366, "code": "YMY1008", "name": "Barber Hair Cut Silicone Shawl", "cat": "supplies", "price": 23.2, "pack": "", "stock": 10}, {"id": 367, "code": "MX1019 / MX1018", "name": "Tony & Guy Cutting Cape", "cat": "supplies", "price": 11.6, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 368, "code": "MX1020", "name": "Schwarzkopf Cutting Cape", "cat": "supplies", "price": 13.92, "pack": "", "stock": 10}, {"id": 369, "code": "LH-125", "name": "Cutting Cape Black Stripe", "cat": "supplies", "price": 11.6, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 370, "code": "LH-103", "name": "Cutting Cape Red/Blue Stripe", "cat": "supplies", "price": 11.6, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 371, "code": "RF1040", "name": "Apron Black Back Cross", "cat": "supplies", "price": 17.4, "pack": "10 pcs 1 pack", "stock": 10}, {"id": 372, "code": "1117", "name": "Double Color Cutting Cape", "cat": "supplies", "price": 13.92, "pack": "", "stock": 10}, {"id": 373, "code": "Y026", "name": "Barber Apron Black", "cat": "supplies", "price": 13.92, "pack": "300 pcs 1 pack", "stock": 10}, {"id": 374, "code": "YMY1006 / YMY1007", "name": "Cutting Cape with Sleeves", "cat": "supplies", "price": 29.0, "pack": "", "stock": 10}, {"id": 375, "code": "MX914", "name": "Crocodile Hair Clips", "cat": "supplies", "price": 6.96, "pack": "6 pcs 1 pack; 100 pcs 1 pack", "stock": 10}, {"id": 376, "code": "MX9254", "name": "Hair Clip Black Plastic", "cat": "supplies", "price": 9.28, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 377, "code": "CH85539 / YB909", "name": "Hair Clip Plastic With Steel Back", "cat": "supplies", "price": 8.12, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 378, "code": "CH85239", "name": "Professional Hair Clip Steel", "cat": "supplies", "price": 5.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 379, "code": "B289", "name": "Hair Clips Steel Small", "cat": "supplies", "price": 17.4, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 380, "code": "RF1038 / RF1037 / RF905", "name": "Butterfly Hair Clips", "cat": "supplies", "price": 6.96, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 381, "code": "YB33", "name": "Hair Perming Rod Clips", "cat": "supplies", "price": 17.4, "pack": "", "stock": 10}, {"id": 382, "code": "RF1025 / RF1026 / RF1027 / RF1028 / RF1029 / RF1030", "name": "Hair Pin", "cat": "supplies", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 383, "code": "RF3335-5 / LL013 / RF3335-6 / YB-109", "name": "Hair Coloring Brush & Bowl", "cat": "supplies", "price": 5.8, "pack": "Single and Set", "stock": 10}, {"id": 384, "code": "20211", "name": "Wooden Ceramic Hair Brush", "cat": "supplies", "price": 13.92, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 385, "code": "DY-2030 / 2031 / 2032 / 2033 / 2034 / 2035 / 2036", "name": "Red Series Comb", "cat": "supplies", "price": 18.56, "pack": "", "stock": 10}, {"id": 386, "code": "GP1001 to GP1006", "name": "Vent Thermal Series Hair Brush", "cat": "supplies", "price": 25.52, "pack": "", "stock": 10}, {"id": 387, "code": "DY2015", "name": "Wooden Hair Brush", "cat": "supplies", "price": 13.92, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 388, "code": "P2 / C819L / RF6011", "name": "NB Comb Steel Comb / 7 Tooth Comb Black", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 389, "code": "06931 / 6112 / 167 / 0712 / 980", "name": "Tony & Guy Carbon Comb", "cat": "supplies", "price": 5.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 390, "code": "06413 / 06926 / 06300 / 06969 / 06979", "name": "Tony & Guy Carbon Comb", "cat": "supplies", "price": 5.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 391, "code": "4204 / 1062 / P-1020", "name": "TH Collection Tail Comb / Plastic Steel Tail Comb", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 392, "code": "HT11 / HT19 / HT16 / HT19 / HT24", "name": "Wooden Aluminium Hair Brush", "cat": "supplies", "price": 17.4, "pack": "", "stock": 10}, {"id": 393, "code": "908 / 905 / 8504", "name": "Tipped Vented Hair Comb", "cat": "supplies", "price": 6.96, "pack": "", "stock": 10}, {"id": 394, "code": "QX1004", "name": "Bristles Paddle Brush", "cat": "supplies", "price": 9.28, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 395, "code": "RF85861-1 / RF85861-2 / 1003", "name": "Wooden Paddle Brush Rubber Base", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 396, "code": "DY-497", "name": "Wooden Keratin Hair Straightening Brush", "cat": "supplies", "price": 17.4, "pack": "", "stock": 10}, {"id": 397, "code": "SR-1-1 / SR-1-5", "name": "Barber Hair Brush Sponge", "cat": "supplies", "price": 13.92, "pack": "", "stock": 10}, {"id": 398, "code": "YMY1009 / YMY1010", "name": "Hair Clippers Magnetic Barber Tools Non Slip Pad", "cat": "supplies", "price": 69.6, "pack": "", "stock": 10}, {"id": 399, "code": "RF1049 / B2219", "name": "Barberide Jar Glass with Rubber & Without Rubber", "cat": "supplies", "price": 34.8, "pack": "", "stock": 10}, {"id": 400, "code": "SW502", "name": "Rubber Rectangular Mirror", "cat": "supplies", "price": 20.88, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 401, "code": "SR006 / HS-02339", "name": "Plastic Square Mirror With Handle", "cat": "supplies", "price": 17.4, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 402, "code": "SW503 / YB503", "name": "Salon Rubber Mirror Round", "cat": "supplies", "price": 20.88, "pack": "", "stock": 10}, {"id": 403, "code": "RF1012 / HS54739", "name": "Plastic Round Mirror With Handle", "cat": "supplies", "price": 17.4, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 404, "code": "YB-508", "name": "Salon Plastic Mirror Round", "cat": "supplies", "price": 25.52, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 405, "code": "JA-008", "name": "Blow Dryer Stand Small with Marble Base", "cat": "supplies", "price": 40.6, "pack": "", "stock": 10}, {"id": 406, "code": "MX1037 / MX1038", "name": "Blow Dryer Stand Small with Electroplated Marble Base", "cat": "supplies", "price": 6.96, "pack": "", "stock": 10}, {"id": 407, "code": "JA1031517", "name": "Blow Dryer Stand Spiral Big With Circle Plate Marble Base", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 408, "code": "MX1035 / MX1036", "name": "Blow Dryer Stand Big Electroplated Plastic Base", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 409, "code": "JA-001", "name": "Blow Dryer Stand Spiral Big with Marble Base", "cat": "supplies", "price": 17.4, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 410, "code": "RF10033", "name": "Blow Dryer Stand with Spiral Hang Steel Base", "cat": "supplies", "price": 139.2, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 411, "code": "SR003 / MX1025", "name": "Measuring Bottle / Applicator Bottle", "cat": "supplies", "price": 6.96, "pack": "1 pcs", "stock": 10}, {"id": 412, "code": "RF-1015 / 2011-27", "name": "Spray Bottle with Scissor Design", "cat": "supplies", "price": 2.32, "pack": "1 pcs", "stock": 10}, {"id": 413, "code": "MX613-1 / MX613-2", "name": "Sprayer Water Bottle", "cat": "supplies", "price": 18.56, "pack": "144 pcs 1 pack", "stock": 10}, {"id": 414, "code": "Y9009", "name": "Hair Sprayer Water Bottle", "cat": "supplies", "price": 9.28, "pack": "", "stock": 10}, {"id": 415, "code": "SR005 / SR025 / SR022", "name": "H2O Water Bottle Spray", "cat": "supplies", "price": 13.92, "pack": "1 pcs", "stock": 10}, {"id": 416, "code": "", "name": "Beiyin Spray Bottle", "cat": "supplies", "price": 29.0, "pack": "1 pcs", "stock": 10}, {"id": 417, "code": "04020012 - 04020080", "name": "Cotton Shower Towel Thick", "cat": "supplies", "price": 17.4, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 418, "code": "04020008 - 04020050", "name": "Cotton Hair Towel", "cat": "supplies", "price": 11.6, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 419, "code": "CZY1051", "name": "Rectangular Bamboo Tray", "cat": "supplies", "price": 29.0, "pack": "", "stock": 10}, {"id": 420, "code": "QQ1024", "name": "Stainless Steel Spatula With Wooden Handle", "cat": "supplies", "price": 5.8, "pack": "", "stock": 10}, {"id": 421, "code": "RF-1053", "name": "Wooden Spatula", "cat": "supplies", "price": 5.8, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 422, "code": "RF1061", "name": "Wooden Small Spatula", "cat": "supplies", "price": 2.9, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 423, "code": "QQ1011", "name": "Herbal Spa Massage Bag White", "cat": "supplies", "price": 13.92, "pack": "100 pcs 1 pack", "stock": 10}, {"id": 424, "code": "CZY1050 / CZY1048", "name": "Fish Fork / Scraping Plate Tool Massager", "cat": "supplies", "price": 40.6, "pack": "", "stock": 10}, {"id": 425, "code": "CZY1035", "name": "Wooden Cellulite & Shape Body Massager", "cat": "supplies", "price": 32.48, "pack": "", "stock": 10}, {"id": 426, "code": "CZY1049", "name": "Wooden Body Massager", "cat": "supplies", "price": 40.6, "pack": "", "stock": 10}, {"id": 427, "code": "CZY1032", "name": "Wooden Body Massager", "cat": "spa", "price": 40.6, "pack": "", "stock": 10}, {"id": 428, "code": "CZY1033", "name": "Wooden Body Massager", "cat": "spa", "price": 25.52, "pack": "", "stock": 10}, {"id": 429, "code": "QQ1001", "name": "Plastic Cupping Massage Vacuum Kit", "cat": "supplies", "price": 58.0, "pack": "", "stock": 10}, {"id": 430, "code": "B12 / B4", "name": "Plastic Cupping Massage Kit", "cat": "supplies", "price": 46.4, "pack": "12 pcs 1 pack / 24 pcs 1 pack", "stock": 10}, {"id": 431, "code": "QQ025 / QQ1027", "name": "Glass Cupping Massage Vacuum Kit", "cat": "supplies", "price": 69.6, "pack": "8 pcs 1 pack", "stock": 10}, {"id": 432, "code": "QQ1005", "name": "Glass Cupping Massage Vacuum Set", "cat": "supplies", "price": 76.56, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 433, "code": "QQ1028", "name": "Glass Cupping Set", "cat": "supplies", "price": 92.8, "pack": "12 pcs 1 pack + scissor + cotton ball", "stock": 10}, {"id": 434, "code": "0202010009", "name": "Comfort Essential Hot Stone Set", "cat": "supplies", "price": 110.2, "pack": "16 pcs 1 pack", "stock": 10}, {"id": 435, "code": "CZY1017", "name": "Hot Stone Heating Box", "cat": "supplies", "price": 98.6, "pack": "20 pcs 1 pack", "stock": 10}, {"id": 436, "code": "KA-6Q", "name": "Top Massage Stone Heater Pot + Spoon", "cat": "supplies", "price": 382.8, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 437, "code": "SE02", "name": "Ear Candle Horn Shape w/Earplug", "cat": "spa", "price": 46.4, "pack": "50 pairs 1 pack", "stock": 10}, {"id": 438, "code": "SE01", "name": "Ear Candle Straight w/Earplug", "cat": "spa", "price": 46.4, "pack": "50 pairs 1 pack", "stock": 10}, {"id": 439, "code": "CZY1036 / CZY1015", "name": "Foldable Foot Massager", "cat": "spa", "price": 46.4, "pack": "18 pcs 1 pack", "stock": 10}, {"id": 440, "code": "SQ806", "name": "Folding Foot Bath Massager", "cat": "spa", "price": 92.8, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 441, "code": "JY-868A", "name": "Foot Massager Machine", "cat": "spa", "price": 150.8, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 442, "code": "588A / 588B", "name": "Chasall Foot Bath Massager Machine Automatic", "cat": "spa", "price": 255.2, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 443, "code": "2010C", "name": "Foot Spa Massager Machine", "cat": "spa", "price": 139.2, "pack": "", "stock": 10}, {"id": 444, "code": "8327B", "name": "4 in 1 Depilatory Wax Heater", "cat": "spa", "price": 232.0, "pack": "", "stock": 10}, {"id": 445, "code": "MX1006 / SM-500", "name": "Pro Wax 100 Heater", "cat": "spa", "price": 40.6, "pack": "", "stock": 10}, {"id": 446, "code": "YSM-5003A", "name": "Professional Wax Pro Heating Machine", "cat": "spa", "price": 52.2, "pack": "1 pcs", "stock": 10}, {"id": 447, "code": "SS-002A", "name": "Professional Wax Pro Heating Machine", "cat": "spa", "price": 52.2, "pack": "1 pcs", "stock": 10}, {"id": 448, "code": "SR004 / SM-64 / SR027", "name": "Depilatory Heater Single W/out Base", "cat": "spa", "price": 17.4, "pack": "50 pcs 1 pack", "stock": 10}, {"id": 449, "code": "DM-002 / SM-65 / MX-8202 / SM-66", "name": "Depilatory Heater Double Single W/ Base", "cat": "spa", "price": 55.68, "pack": "24 pcs 1 pack", "stock": 10}, {"id": 450, "code": "LM-102-3 / SM-67", "name": "Depilatory Heater Triple W/ Base", "cat": "spa", "price": 87.0, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 451, "code": "02040078 / JL010", "name": "Wax Warmer Steel with Rubber / Without Rubber Single", "cat": "spa", "price": 87.0, "pack": "", "stock": 10}, {"id": 452, "code": "02040076 / JL011", "name": "Wax Warmer Steel with Rubber / Without Rubber Double", "cat": "spa", "price": 121.8, "pack": "", "stock": 10}, {"id": 453, "code": "WN608-1", "name": "Paraffin Wax Heater Machine", "cat": "spa", "price": 98.6, "pack": "8 pcs 1 pack", "stock": 10}, {"id": 454, "code": "SM-508", "name": "Wax Heating Machine", "cat": "spa", "price": 150.8, "pack": "1 pcs", "stock": 10}, {"id": 455, "code": "02040258", "name": "Wax Heater Tutti Frutti Depilatory", "cat": "spa", "price": 174.0, "pack": "", "stock": 10}, {"id": 456, "code": "GJ-16A", "name": "Electric Towel Warmer Single", "cat": "spa", "price": 266.8, "pack": "", "stock": 10}, {"id": 457, "code": "NV-216A-23A", "name": "UV Sterilizer Towel Warmer Machine 23A", "cat": "spa", "price": 301.6, "pack": "", "stock": 10}, {"id": 458, "code": "NV-216", "name": "Electric Towel Warmer Single (with Front Circle Design)", "cat": "spa", "price": 348.0, "pack": "", "stock": 10}, {"id": 459, "code": "RTD-32A / MX-1006", "name": "Electric Towel Warmer Double", "cat": "spa", "price": 440.8, "pack": "", "stock": 10}, {"id": 460, "code": "RTD-48A", "name": "Electric Towel Warmer Triple", "cat": "spa", "price": 696.0, "pack": "", "stock": 10}, {"id": 461, "code": "209", "name": "UV Sterilizer Machine", "cat": "supplies", "price": 203.0, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 462, "code": "208A", "name": "UV Sterilizer Machine", "cat": "supplies", "price": 197.2, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 463, "code": "208B", "name": "UV Towel Sterilizer Machine", "cat": "supplies", "price": 220.4, "pack": "", "stock": 10}, {"id": 464, "code": "9006", "name": "UV Sterilizer Steel Black Pull Out", "cat": "supplies", "price": 203.0, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 465, "code": "SM-360A", "name": "Mini High Temperature Sterilizer", "cat": "supplies", "price": 208.8, "pack": "8 pcs 1 pack", "stock": 10}, {"id": 466, "code": "220", "name": "High Temperature Sterilization Box", "cat": "supplies", "price": 266.8, "pack": "", "stock": 10}, {"id": 467, "code": "WX-C12", "name": "Mini High Temperature Sterilizer", "cat": "supplies", "price": 208.8, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 468, "code": "KH-360C", "name": "High Temperature Sterilizer Machine", "cat": "supplies", "price": 208.8, "pack": "", "stock": 10}, {"id": 469, "code": "CH-360T", "name": "Mini Sterilizer High Temperature", "cat": "supplies", "price": 139.2, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 470, "code": "KH-360B", "name": "High Temperature Sterilizer Machine", "cat": "supplies", "price": 208.8, "pack": "", "stock": 10}, {"id": 471, "code": "209B", "name": "UV Sterilizer Machine", "cat": "supplies", "price": 170.52, "pack": "", "stock": 10}, {"id": 472, "code": "SM-9008", "name": "UV Sterilizer Machine", "cat": "supplies", "price": 87.0, "pack": "12 pcs 1 pack", "stock": 10}, {"id": 473, "code": "ZX-506", "name": "UV Sterilizer Plastic Pull Out Cover", "cat": "supplies", "price": 139.2, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 474, "code": "SM-504 / SM-504B", "name": "Germix UV Sterilizer Single", "cat": "supplies", "price": 104.4, "pack": "6 pcs 1 pack", "stock": 10}, {"id": 475, "code": "XDQ-504 / SM-504A", "name": "Germix UV Sterilizer Double", "cat": "supplies", "price": 162.4, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 476, "code": "901", "name": "6 in 1 Function Beauty Machine", "cat": "supplies", "price": 928.0, "pack": "4 pcs 1 pack", "stock": 10}, {"id": 477, "code": "SM 2.7", "name": "Hydra Facial Machine 7 in 1 – 2nd Generation", "cat": "supplies", "price": 928.0, "pack": "", "stock": 10}, {"id": 478, "code": "SR022", "name": "Hydra Facial Solution 400 ml Set", "cat": "supplies", "price": 58.0, "pack": "1 pcs", "stock": 10}, {"id": 479, "code": "HD828-KHF", "name": "Professional Hair Steamer", "cat": "supplies", "price": 290.0, "pack": "", "stock": 10}, {"id": 480, "code": "HD2238L-111", "name": "Hair Dryer With Stand", "cat": "supplies", "price": 336.4, "pack": "", "stock": 10}, {"id": 481, "code": "HD-3928-1", "name": "Professional Hair Mist Steamer", "cat": "supplies", "price": 1392.0, "pack": "", "stock": 10}, {"id": 482, "code": "L-101", "name": "Magnifying Beauty LED Lamp", "cat": "supplies", "price": 232.0, "pack": "", "stock": 10}, {"id": 483, "code": "LED-C", "name": "Magnifying Beauty LED Lamp", "cat": "supplies", "price": 174.0, "pack": "", "stock": 10}, {"id": 484, "code": "HS1001", "name": "Magnifying Beauty LED Lamp", "cat": "supplies", "price": 139.2, "pack": "", "stock": 10}, {"id": 485, "code": "MX-H5050", "name": "Sonia 9 in 1 Beauty Instrument Facial Steamer", "cat": "supplies", "price": 3480.0, "pack": "", "stock": 10}, {"id": 486, "code": "MX-RU-9000", "name": "10 in 1 Beauty Instrument Facial Steamer + UV", "cat": "supplies", "price": 2088.0, "pack": "", "stock": 10}, {"id": 487, "code": "HD-307", "name": "Facial Steamer With Light 2 in 1", "cat": "supplies", "price": 1102.0, "pack": "", "stock": 10}, {"id": 488, "code": "DT-A939", "name": "Digital 2 in 1 Facial Steamer with Stand", "cat": "supplies", "price": 255.2, "pack": "", "stock": 10}, {"id": 489, "code": "DT-A838", "name": "Digital Double Tube Hot & Cold Facial Steamer", "cat": "supplies", "price": 290.0, "pack": "", "stock": 10}, {"id": 490, "code": "DT-368B", "name": "Double Tube Hot & Cold Facial Steamer", "cat": "supplies", "price": 324.8, "pack": "", "stock": 10}, {"id": 491, "code": "DT-118", "name": "Single Tube Facial Steamer", "cat": "supplies", "price": 208.8, "pack": "", "stock": 10}, {"id": 492, "code": "HD707", "name": "Facial Steamer With Stand", "cat": "supplies", "price": 290.0, "pack": "", "stock": 10}, {"id": 493, "code": "RF1020 / 8376-1", "name": "Beauty Facial Steamer Atmosphere", "cat": "supplies", "price": 52.2, "pack": "", "stock": 10}, {"id": 494, "code": "DT-03", "name": "Ion Vapour Face Steamer", "cat": "supplies", "price": 127.6, "pack": "", "stock": 10}, {"id": 495, "code": "DT-A03A", "name": "Digital Ion Vapour Steamer", "cat": "supplies", "price": 150.8, "pack": "", "stock": 10}, {"id": 496, "code": "LQ-3328A", "name": "ION Facial Steamer Single and 2 in 1", "cat": "supplies", "price": 139.2, "pack": "", "stock": 10}, {"id": 497, "code": "LQ-3328", "name": "ION Facial Steamer Single and 2 in 1", "cat": "supplies", "price": 174.0, "pack": "", "stock": 10}, {"id": 498, "code": "101 / 102", "name": "Glass Trolley", "cat": "furniture", "price": 162.5, "pack": "2 pcs 1 pack", "stock": 10}, {"id": 499, "code": "RF1056", "name": "Beauty Machine Trolley", "cat": "furniture", "price": 118.75, "pack": "", "stock": 10}, {"id": 500, "code": "XL010", "name": "3 Layers Beauty Trolley", "cat": "furniture", "price": 212.5, "pack": "", "stock": 10}, {"id": 501, "code": "A24-1", "name": "Professional Lockable Trolley", "cat": "furniture", "price": 50.0, "pack": "", "stock": 10}, {"id": 502, "code": "XL628", "name": "Lockable Trolley", "cat": "furniture", "price": 30.0, "pack": "2 pcs 1 pack", "stock": 10}, {"id": 503, "code": "D28B-2 / XL668", "name": "Lockable Beauty Trolley with 4 Steel Hang", "cat": "furniture", "price": 100.0, "pack": "", "stock": 10}, {"id": 504, "code": "C5-01 / 02", "name": "5 Layer Beauty Trolley Matte / Black Shine", "cat": "furniture", "price": 150.0, "pack": "2 pcs 1 pack", "stock": 10}, {"id": 505, "code": "XL701", "name": "Hair Division Trolley", "cat": "furniture", "price": 150.0, "pack": "", "stock": 10}, {"id": 506, "code": "XL901", "name": "Hair Division Trolley", "cat": "furniture", "price": 143.75, "pack": "", "stock": 10}, {"id": 507, "code": "802", "name": "Plastic Trolley", "cat": "furniture", "price": 162.5, "pack": "2 pcs 1 pack", "stock": 10}, {"id": 508, "code": "XL810 / XL903", "name": "4 Layers Hair Division Trolley", "cat": "furniture", "price": 131.25, "pack": "", "stock": 10}, {"id": 509, "code": "AM-3886", "name": "Professional Hair Trolley", "cat": "furniture", "price": 80.0, "pack": "", "stock": 10}, {"id": 510, "code": "B8", "name": "5 Layers Salon Trolley with 1 Basket", "cat": "furniture", "price": 60.0, "pack": "", "stock": 10}, {"id": 511, "code": "JC-B6", "name": "5 Layers Salon Trolley with 2 Baskets", "cat": "furniture", "price": 100.0, "pack": "", "stock": 10}, {"id": 512, "code": "XL206A / T0154", "name": "Coloring Bowl Stand with Hexagon Plate Plastic Base", "cat": "furniture", "price": 81.25, "pack": "", "stock": 10}, {"id": 513, "code": "XL833", "name": "Manicure Rolling Drawer", "cat": "furniture", "price": 237.5, "pack": "2 pcs 1 pack", "stock": 10}, {"id": 514, "code": "HL001", "name": "Vintage Barber Chair with Round Back Rest", "cat": "furniture", "price": 2300.0, "pack": "", "stock": 10}, {"id": 515, "code": "HL002", "name": "Vintage Barber Chair with Round Back Rest", "cat": "furniture", "price": 2100.0, "pack": "", "stock": 10}, {"id": 516, "code": "HL033", "name": "HOOPOE Vintage Barber Chair", "cat": "furniture", "price": 2100.0, "pack": "", "stock": 10}, {"id": 517, "code": "HL019", "name": "Professional Barber Chair", "cat": "furniture", "price": 2100.0, "pack": "", "stock": 10}, {"id": 518, "code": "HL032", "name": "Salon Chair", "cat": "furniture", "price": 1900.0, "pack": "", "stock": 10}, {"id": 519, "code": "HL004", "name": "Salon Barber Chair", "cat": "furniture", "price": 1600.0, "pack": "", "stock": 10}, {"id": 520, "code": "HL005", "name": "Salon Barber Chair", "cat": "furniture", "price": 1100.0, "pack": "", "stock": 10}, {"id": 521, "code": "HL022", "name": "Professional Salon Barber Chair", "cat": "furniture", "price": 1300.0, "pack": "", "stock": 10}, {"id": 522, "code": "YP8612S", "name": "Professional Barber Chair", "cat": "furniture", "price": 1600.0, "pack": "", "stock": 10}];
 firebase.initializeApp({"apiKey": "AIzaSyBfkArvHbm6aqDZAjqW8m1R30cAX__upso", "authDomain": "hk-cosmetics-live.firebaseapp.com", "projectId": "hk-cosmetics-live", "databaseURL": "https://hk-cosmetics-live-default-rtdb.firebaseio.com"});
-var ORDERS={};
+var ORDERS={},USERS={},CUSTOMERS={},PRODUCTS=null,SETTINGS={},DRIVERCODES={},STOCKHIST={},ME=null,SEEDED=false;
+var STATUS={new:'🆕 New',preparing:'📦 Preparing',out:'🚚 Out for Delivery',delivered:'✅ Delivered',cancelled:'❌ Cancelled'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function db(){return firebase.database()}
+function ref(p){return db().ref('dubaiqueen/'+p)}
+function money(n){return 'AED '+Number(n||0).toFixed(2)}
+function dstr(ts){var d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function tstr(d){d=(d instanceof Date)?d:new Date(d);return dstr(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function lowAt(){var n=Number(SETTINGS.lowStockAt);return isNaN(n)?5:n}
+function audit(action,detail){try{ref('history').push({at:Date.now(),by:(ME&&ME.email)||'',action:action,detail:String(detail||'')})}catch(e){}}
+/* ---------- product helpers (pure) ---------- */
+function seedPrices(p){var b=Number(p.price)||0;return{individual:b,salon:b,trading:b,staff:b}}
+function mergeProducts(seed,server){
+  var map={};
+  (seed||[]).forEach(function(p){map[String(p.id)]={id:p.id,code:p.code||'',name:p.name||'',cat:p.cat||'',pack:p.pack||'',photo:'',stock:Number(p.stock)||0,active:true,prices:seedPrices(p),price:Number(p.price)||0,_seed:true}});
+  if(server)Object.keys(server).forEach(function(k){var s=server[k]||{},id=s.id!=null?s.id:k;
+    var base=map[String(id)]||{id:id,code:'',name:'',cat:'',pack:'',photo:'',stock:0,active:true,prices:seedPrices(s),price:Number(s.price)||0};
+    ['code','name','cat','pack','photo'].forEach(function(f){if(s[f])base[f]=s[f]});
+    if(s.stock!=null)base.stock=Number(s.stock)||0;
+    if(s.active!=null)base.active=s.active!==false;
+    if(s.prices)base.prices={individual:Number(s.prices.individual!=null?s.prices.individual:base.prices.individual)||0,salon:Number(s.prices.salon!=null?s.prices.salon:base.prices.salon)||0,trading:Number(s.prices.trading!=null?s.prices.trading:base.prices.trading)||0,staff:Number(s.prices.staff!=null?s.prices.staff:base.prices.staff)||0};
+    else if(s.price!=null){base.price=Number(s.price)||0;base.prices=seedPrices(s)}
+    base.price=base.prices.salon;base._seed=false;map[String(id)]=base;});
+  return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return (Number(a.id)||0)-(Number(b.id)||0)});
+}
+function productList(){return mergeProducts(SEED,PRODUCTS)}
+function lowStockList(list,at){return list.filter(function(p){return p.active!==false&&(Number(p.stock)||0)<=at}).sort(function(a,b){return a.stock-b.stock})}
+function stockDiff(deducted,desired){
+  var out={},keys={};Object.keys(deducted||{}).forEach(function(k){keys[k]=1});Object.keys(desired||{}).forEach(function(k){keys[k]=1});
+  Object.keys(keys).forEach(function(k){var d=(Number((deducted||{})[k])||0)-(Number((desired||{})[k])||0);if(d!==0)out[k]=d});
+  return out; /* + = stock ফেরত, - = stock কমবে */
+}
+function desiredStockItems(o){
+  if(!o||o.status=='cancelled')return{};
+  var m={};(o.items||[]).forEach(function(x){if(x.id!=null&&x.id!=='')m[String(x.id)]=(m[String(x.id)]||0)+(Number(x.qty)||0)});
+  return m;
+}
+function dashStats(orders,products,users,customers,now){
+  var today=dstr(now||Date.now()),tOrd=0,tSales=0,canc=0,pend=0;
+  Object.keys(orders||{}).forEach(function(k){var o=orders[k]||{};
+    if(o.status=='cancelled')canc++;
+    if(dstr(o.created)==today){tOrd++;if(o.status!='cancelled')tSales+=Number(o.total)||0}});
+  Object.keys(users||{}).forEach(function(k){if((users[k]||{}).status=='pending')pend++});
+  return{todayOrders:tOrd,todaySales:tSales,cancelled:canc,pending:pend,
+    totalOrders:Object.keys(orders||{}).length,
+    products:(products||[]).length,
+    customers:Object.keys(users||{}).length+Object.keys(customers||{}).length,
+    lowStock:lowStockList(products||[],lowAt()).length};
+}
+function dailySales(orders,days,now){
+  var out=[],base=new Date(now||Date.now());base.setHours(0,0,0,0);
+  for(var i=days-1;i>=0;i--){var d=new Date(base);d.setDate(d.getDate()-i);
+    out.push({date:dstr(d),orders:0,sales:0,cancelled:0})}
+  var by={};out.forEach(function(r){by[r.date]=r});
+  Object.keys(orders||{}).forEach(function(k){var o=orders[k]||{},r=by[dstr(o.created)];if(!r)return;
+    if(o.status=='cancelled')r.cancelled++;else{r.orders++;r.sales+=Number(o.total)||0}});
+  return out;
+}
+function topProducts(orders,limit){
+  var m={};Object.keys(orders||{}).forEach(function(k){var o=orders[k]||{};if(o.status=='cancelled')return;
+    (o.items||[]).forEach(function(x){var key=(x.code||'')+'|'+x.name;if(!m[key])m[key]={code:x.code||'',name:x.name,qty:0,amount:0};
+      m[key].qty+=Number(x.qty)||0;m[key].amount+=(Number(x.qty)||0)*(Number(x.price)||0)})});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.qty-a.qty}).slice(0,limit||10);
+}
+function makeDriverCode(rand){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';
+  for(var i=0;i<6;i++)s+=chars[Math.floor((rand?rand():Math.random())*chars.length)];
+  return 'DQ-'+s;
+}
+/* ---------- auth ---------- */
 function login(){
-  firebase.auth().signInWithEmailAndPassword(em.value.trim(),pw.value).then(function(c){
-    /* শুধু admin list-এ থাকলে panel খুলবে */
-    return firebase.database().ref('dubaiqueen/admins/'+c.user.uid).once('value').then(function(s){
-      if(s.val()===true){msg.textContent='Login ✅ Admin';tools.style.display='block';listen()}
-      else{msg.textContent='❌ এই account admin না — panel খুলবে না। Admin list-এ যোগ করতে হবে (SECURITY_RULES step দেখো)।';firebase.auth().signOut()}
-    });
+  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){
+    return firebase.auth().signInWithEmailAndPassword(em.value.trim(),pw.value);
   }).catch(function(e){msg.textContent=e.message});
 }
-function listen(){
-  firebase.database().ref('dubaiqueen/orders').on('value',function(s){ORDERS=s.val()||{};render()});
-  firebase.database().ref('dubaiqueen/users').on('value',function(s){var u=s.val()||{},h='';
-    Object.keys(u).forEach(function(k){if(u[k].status=='pending')h+='<div class="card"><b>'+esc(u[k].name)+'</b> '+esc(u[k].type)+'<br>Licence: '+esc(u[k].licence)+' TRN: '+esc(u[k].trn)+'<br><button onclick="approve(\''+k+'\')">Approve</button></div>'});
-    pending.innerHTML=h||'কেউ pending নাই'});
+function logout(){firebase.auth().signOut()}
+firebase.auth().onAuthStateChanged(function(u){
+  if(!u){ME=null;document.getElementById('layout').style.display='none';document.getElementById('loginwrap').style.display='block';
+    document.getElementById('logoutbtn').style.display='none';document.getElementById('who').textContent='';return}
+  ref('admins/'+u.uid).once('value').then(function(s){
+    if(s.val()===true){ME=u;msg.textContent='Login ✅ Admin';
+      document.getElementById('loginwrap').style.display='none';
+      document.getElementById('layout').style.display='flex';
+      document.getElementById('logoutbtn').style.display='inline-block';
+      document.getElementById('who').textContent='✅ '+u.email;listen();}
+    else{msg.textContent='❌ এই account admin না — panel খুলবে না।';firebase.auth().signOut()}
+  }).catch(function(e){msg.textContent=e.message});
+});
+var _listening=false;
+function listen(){if(_listening)return;_listening=true;
+  ref('orders').on('value',function(s){ORDERS=s.val()||{};renderAll();reconcileAllStock()});
+  ref('users').on('value',function(s){USERS=s.val()||{};renderAll()});
+  ref('customers').on('value',function(s){CUSTOMERS=s.val()||{};renderAll()});
+  ref('products').on('value',function(s){PRODUCTS=s.val();SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();reconcileAllStock()});
+  ref('settings').on('value',function(s){SETTINGS=s.val()||{};applySettings();renderAll()});
+  ref('driverCodes').on('value',function(s){DRIVERCODES=s.val()||{};renderCodes()});
+  ref('stockHistory').limitToLast(200).on('value',function(s){STOCKHIST=s.val()||{};renderStockHist()});
 }
-function approve(k){firebase.database().ref('dubaiqueen/users/'+k+'/status').set('approved')}
-function dstr(ts){var d=ts?new Date(ts):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function tstr(d){return dstr(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')}
+function showPage(p){
+  document.querySelectorAll('#sidebar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')==p)});
+  document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id=='page-'+p)});
+  renderAll();
+}
+function renderAll(){renderDash();renderProducts();renderStock();renderOrders();renderCustomers();renderReports()}
+/* ---------- dashboard ---------- */
+function renderDash(){
+  var list=productList(),st=dashStats(ORDERS,list,USERS,CUSTOMERS);
+  dashstats.innerHTML=
+    '<div class="stat"><div class="num">'+st.todayOrders+'</div><div class="lbl">📦 আজকের Order</div></div>'
+    +'<div class="stat gold"><div class="num">'+money(st.todaySales)+'</div><div class="lbl">💰 আজকের Sales</div></div>'
+    +'<div class="stat"><div class="num">'+st.pending+'</div><div class="lbl">⏳ Pending Approval</div></div>'
+    +'<div class="stat red"><div class="num">'+st.cancelled+'</div><div class="lbl">❌ Cancelled Order</div></div>'
+    +'<div class="stat green"><div class="num">'+st.totalOrders+'</div><div class="lbl">🧾 মোট Order</div></div>'
+    +'<div class="stat"><div class="num">'+st.products+'</div><div class="lbl">🛍️ Product</div></div>'
+    +'<div class="stat"><div class="num">'+st.customers+'</div><div class="lbl">👥 Customer</div></div>'
+    +'<div class="stat red"><div class="num">'+st.lowStock+'</div><div class="lbl">⚠️ Low Stock (≤'+lowAt()+' pcs)</div></div>';
+  var alerts='';
+  if(!SEEDED)alerts+='<div class="alert warn">⚠️ Product এখনো server-এ বসানো হয় নাই। Products page-এ গিয়ে “522 Product Server-এ বসাও” button চাপো — তারপর price/stock app-এ panel থেকে যাবে, order-এ stock কমবে।</div>';
+  if(st.pending)alerts+='<div class="alert warn">⏳ '+st.pending+' জন Trading/Freelancer approval-এর জন্য অপেক্ষা করছে — Customers page দেখো।</div>';
+  if(st.lowStock)alerts+='<div class="alert bad">⚠️ '+st.lowStock+'টা product-এর stock কম (≤'+lowAt()+' pcs) — Stock page দেখো।</div>';
+  dashalerts.innerHTML=alerts;
+  var lb=document.getElementById('lowbadge');lb.style.display=st.lowStock?'inline-block':'none';lb.textContent=st.lowStock;
+  var pb=document.getElementById('pendbadge');pb.style.display=st.pending?'inline-block':'none';pb.textContent=st.pending;
+  var ks=Object.keys(ORDERS).sort(function(a,b){return (ORDERS[b].created||0)-(ORDERS[a].created||0)}).slice(0,8);
+  dashrecent.innerHTML=ks.length?'<table class="tbl"><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr>'
+    +ks.map(function(k){var o=ORDERS[k];return '<tr><td><b>'+esc(o.invoice||k)+'</b><br><span class="muted">'+tstr(o.created||Date.now())+'</span></td><td>'+esc(o.name)+'<br><span class="muted">'+esc(o.phone)+'</span></td><td>'+money(o.total)+'</td><td><span class="pill '+(o.status||'new')+'">'+esc(STATUS[o.status]||o.status||'New')+'</span></td><td><button class="btn sm" onclick="viewOrder(\''+k+'\')">View</button></td></tr>'}).join('')+'</table>'
+    :'<p class="muted">Order নাই</p>';
+  var low=lowStockList(list,lowAt()).slice(0,15);
+  dashlow.innerHTML=low.length?'<table class="tbl"><tr><th>Code</th><th>Product</th><th>Stock</th></tr>'
+    +low.map(function(p){return '<tr><td><b>'+esc(p.code||'—')+'</b></td><td>'+esc(p.name)+'</td><td class="low">'+p.stock+' pcs</td></tr>'}).join('')+'</table>'
+    :'<p class="muted">✅ Low stock নাই</p>';
+}
+/* ---------- products ---------- */
+function renderProducts(){
+  var list=productList();
+  seedbox.innerHTML=SEEDED?'':'<div class="alert warn">⚠️ 522 product এখনো server-এ নাই — নিচে app-এর list দেখাচ্ছে। <button class="btn gold sm" onclick="seedProducts()">⬆️ 522 Product Server-এ বসাও</button> একবার চাপলেই সব price/stock panel থেকে app-এ যাবে।</div>';
+  var cats={};list.forEach(function(p){if(p.cat)cats[p.cat]=1});
+  var cur=pcat.value;
+  pcat.innerHTML='<option value="">All category</option>'+Object.keys(cats).sort().map(function(c){return '<option'+(c==cur?' selected':'')+'>'+esc(c)+'</option>'}).join('');
+  var q=(pq.value||'').toLowerCase();
+  var rows=list.filter(function(p){return (!pcat.value||p.cat==pcat.value)&&(!q||(p.name+' '+p.code+' '+p.cat).toLowerCase().indexOf(q)>=0)});
+  pcount.textContent=rows.length+' product'+(rows.length>100?' (প্রথম 100 দেখাচ্ছে — search করো)':'');
+  plist.innerHTML='<table class="tbl"><tr><th></th><th>Code</th><th>Product</th><th>Category</th><th>Individual</th><th>Salon</th><th>Trading</th><th>Staff</th><th>Stock</th><th>Active</th><th></th></tr>'
+    +rows.slice(0,100).map(function(p){return '<tr><td>'+(p.photo?'<img class="thumb" src="'+esc(p.photo)+'">':'👑')+'</td><td><b>'+esc(p.code||'—')+'</b></td><td>'+esc(p.name)+(p.pack?'<br><span class="muted">'+esc(p.pack)+'</span>':'')+'</td><td>'+esc(p.cat)+'</td><td>'+money(p.prices.individual)+'</td><td>'+money(p.prices.salon)+'</td><td>'+money(p.prices.trading)+'</td><td>'+money(p.prices.staff)+'</td><td class="'+(p.stock<=lowAt()?'low':'')+'">'+p.stock+'</td><td>'+(p.active!==false?'✅':'❌')+'</td><td><button class="btn sm" onclick="editProduct(\''+p.id+'\')">✏️ Edit</button></td></tr>'}).join('')+'</table>';
+  document.getElementById('prodlist').innerHTML=list.map(function(p){return '<option value="'+esc(p.code?p.code+' — '+p.name:p.name)+'">'}).join('');
+}
+function seedProducts(){
+  if(!confirm('522 product server-এ বসাবে? আগের edit থাকলে সেগুলো মুছে যাবে না — শুধু যেগুলো নাই সেগুলো বসবে।'))return;
+  var upd={},n=0;
+  SEED.forEach(function(p){if(!PRODUCTS||!PRODUCTS[String(p.id)]){upd[String(p.id)]={id:p.id,code:p.code||'',name:p.name,cat:p.cat||'',pack:p.pack||'',photo:'',stock:Number(p.stock)||0,active:true,prices:seedPrices(p),price:Number(p.price)||0,updatedAt:Date.now()};n++}});
+  if(!n){alert('সব product আগেই server-এ আছে ✅');return}
+  ref('products').update(upd).then(function(){audit('seed-products',n+' products');alert('✅ '+n+' product server-এ বসেছে। এখন panel থেকে price/stock বদলালে app-এ যাবে।')})
+  .catch(function(e){alert('❌ '+e.message)});
+}
+function editProduct(id){
+  var p=productList().filter(function(x){return String(x.id)==String(id)})[0];if(!p)return;
+  pf_id.value=p.id;pf_name.value=p.name;pf_code.value=p.code;pf_cat.value=p.cat;pf_pack.value=p.pack;
+  pf_stock.value=p.stock;pf_photo.value=(p.photo&&p.photo.indexOf('http')==0)?p.photo:'';
+  pf_pi.value=p.prices.individual;pf_ps.value=p.prices.salon;pf_pt.value=p.prices.trading;pf_pst.value=p.prices.staff;
+  pf_active.checked=p.active!==false;
+  prodformtitle.textContent='✏️ Edit Product — '+p.name;
+  document.getElementById('page-products').scrollIntoView({behavior:'smooth'});
+}
+function clearProductForm(){pf_id.value='';['pf_name','pf_code','pf_cat','pf_pack','pf_photo','pf_pi','pf_ps','pf_pt','pf_pst'].forEach(function(i){document.getElementById(i).value=''});pf_stock.value=10;pf_active.checked=true;prodformtitle.textContent='➕ Add Product';pf_msg.textContent=''}
+function saveProduct(){
+  var name=pf_name.value.trim();if(!name){pf_msg.textContent='❌ Product name লেখো';return}
+  var list=productList(),id=pf_id.value?Number(pf_id.value):(Math.max.apply(null,list.map(function(p){return Number(p.id)||0}).concat([0]))+1);
+  var old=list.filter(function(p){return Number(p.id)==id})[0];
+  var prices={individual:Number(pf_pi.value)||0,salon:Number(pf_ps.value)||0,trading:Number(pf_pt.value)||0,staff:Number(pf_pst.value)||0};
+  var payload={id:id,code:pf_code.value.trim(),name:name,cat:pf_cat.value.trim(),pack:pf_pack.value.trim(),
+    photo:pf_photo.value.trim()||((old&&old.photo&&old.photo.indexOf('http')==0)?old.photo:''),
+    stock:Math.max(0,Number(pf_stock.value)||0),active:pf_active.checked,prices:prices,price:prices.salon,
+    updatedAt:Date.now(),updatedBy:(ME&&ME.email)||''};
+  ref('products/'+id).set(payload).then(function(){
+    if(old&&old.stock!==payload.stock)stockHist(id,payload,'set',payload.stock-old.stock,old.stock,payload.stock,'','panel edit');
+    audit(old?'edit-product':'add-product',payload.code+' '+name);
+    pf_msg.textContent='✅ Save হয়েছে — app-এ price/stock যাবে';clearProductForm();
+  }).catch(function(e){pf_msg.textContent='❌ '+e.message});
+}
+/* ---------- stock ---------- */
+function stockHist(id,p,type,delta,before,after,invoice,note){
+  try{ref('stockHistory').push({at:Date.now(),by:(ME&&ME.email)||'',productId:id,code:(p&&p.code)||'',name:(p&&p.name)||'',
+    type:type,qty:delta,before:before,after:after,invoice:invoice||'',note:note||''})}catch(e){}
+}
+function findProductInput(v){
+  v=String(v||'').trim().toLowerCase();if(!v)return null;
+  var list=productList();
+  return list.filter(function(p){return (p.code&&v.indexOf(p.code.toLowerCase())==0)||p.name.toLowerCase()==v})[0]
+      || list.filter(function(p){return (p.name+' '+p.code).toLowerCase().indexOf(v)>=0})[0]||null;
+}
+function applyStockDelta(id,delta,type,invoice,note){
+  /* transaction: একসাথে দুই panel হলেও হিসাব ঠিক থাকবে */
+  var p=productList().filter(function(x){return String(x.id)==String(id)})[0];
+  return ref('products/'+id+'/stock').transaction(function(cur){
+    var c=(cur==null?(p?p.stock:0):Number(cur)||0);
+    return Math.max(0,c+delta);
+  }).then(function(res){
+    var after=res.snapshot.val(),before=after-delta;if(before<0)before=0;
+    stockHist(id,p,type,delta,before,after,invoice,note);
+    return after;
+  });
+}
+function stockInOut(){
+  var p=findProductInput(sf_prod.value);
+  if(!p){sf_msg.textContent='❌ Product পাওয়া যায় নাই — list থেকে বেছে নাও';return}
+  var qty=Math.abs(Number(sf_qty.value)||0);if(!qty){sf_msg.textContent='❌ Qty দাও';return}
+  if(!SEEDED){sf_msg.textContent='❌ আগে Products page থেকে 522 product server-এ বসাও';return}
+  var delta=sf_type.value=='out'?-qty:qty;
+  applyStockDelta(p.id,delta,sf_type.value,'',sf_note.value.trim()).then(function(after){
+    sf_msg.textContent='✅ '+p.name+' — stock এখন '+after+' pcs';audit('stock-'+sf_type.value,p.code+' '+p.name+' '+delta);
+  }).catch(function(e){sf_msg.textContent='❌ '+e.message});
+}
+function quickStock(id,delta){
+  if(!SEEDED){alert('আগে Products page থেকে 522 product server-এ বসাও');return}
+  applyStockDelta(id,delta,delta>0?'in':'out','','quick').catch(function(e){alert('❌ '+e.message)});
+}
+function setStock(id){
+  if(!SEEDED){alert('আগে Products page থেকে 522 product server-এ বসাও');return}
+  var inp=document.getElementById('stk_'+id),p=productList().filter(function(x){return String(x.id)==String(id)})[0];
+  var val=Math.max(0,Number(inp.value)||0);
+  ref('products/'+id+'/stock').set(val).then(function(){
+    stockHist(id,p,'set',val-(p?p.stock:0),p?p.stock:0,val,'','panel set');audit('stock-set',(p?p.code:'')+' = '+val);
+  }).catch(function(e){alert('❌ '+e.message)});
+}
+function renderStock(){
+  var list=productList(),low=lowStockList(list,lowAt());
+  stockalert.innerHTML=(!SEEDED?'<div class="alert warn">⚠️ আগে Products page থেকে 522 product server-এ বসাও — তারপর stock in/out, order-এ stock কমা সব চলবে।</div>':'')
+    +(low.length?'<div class="alert bad">⚠️ Low stock alert: '+low.length+'টা product ≤'+lowAt()+' pcs — '+low.slice(0,6).map(function(p){return esc(p.code||p.name)+' ('+p.stock+')'}).join(', ')+(low.length>6?' …':'')+'</div>'
+                 :'<div class="alert ok">✅ Low stock নাই</div>');
+  var q=(document.getElementById('sq').value||'').toLowerCase();
+  var rows=list.filter(function(p){return !q||(p.name+' '+p.code).toLowerCase().indexOf(q)>=0})
+               .sort(function(a,b){return a.stock-b.stock});
+  slist.innerHTML='<table class="tbl"><tr><th>Code</th><th>Product</th><th>Stock</th><th>Quick</th><th>Set stock</th></tr>'
+    +rows.slice(0,100).map(function(p){return '<tr><td><b>'+esc(p.code||'—')+'</b></td><td>'+esc(p.name)+'</td><td class="'+(p.stock<=lowAt()?'low':'')+'"><b>'+p.stock+' pcs</b></td>'
+      +'<td><button class="btn sm green" onclick="quickStock(\''+p.id+'\',1)">+1</button><button class="btn sm red" onclick="quickStock(\''+p.id+'\',-1)">−1</button></td>'
+      +'<td><input id="stk_'+p.id+'" type="number" min="0" value="'+p.stock+'" style="width:90px;display:inline-block"> <button class="btn sm" onclick="setStock(\''+p.id+'\')">Save</button></td></tr>'}).join('')+'</table>'
+    +(rows.length>100?'<p class="muted">প্রথম 100 (কম stock আগে) — search করো</p>':'');
+  renderStockHist();
+}
+var HISTLBL={in:'⬆️ In',out:'⬇️ Out',set:'✏️ Set',order:'🧾 Order', 'cancel-return':'↩️ Cancel return','edit-adjust':'✏️ Edit adjust'};
+function renderStockHist(){
+  var el=document.getElementById('shist');if(!el)return;
+  var ks=Object.keys(STOCKHIST).sort(function(a,b){return (STOCKHIST[b].at||0)-(STOCKHIST[a].at||0)}).slice(0,60);
+  el.innerHTML=ks.length?'<table class="tbl"><tr><th>সময়</th><th>Type</th><th>Product</th><th>Qty</th><th>আগে → পরে</th><th>Invoice / Note</th><th>কে</th></tr>'
+    +ks.map(function(k){var h=STOCKHIST[k];return '<tr><td>'+tstr(h.at)+'</td><td>'+esc(HISTLBL[h.type]||h.type)+'</td><td><b>'+esc(h.code||'')+'</b> '+esc(h.name)+'</td><td class="'+(h.qty<0?'low':'')+'"><b>'+(h.qty>0?'+':'')+h.qty+'</b></td><td>'+h.before+' → '+h.after+'</td><td>'+esc(h.invoice||h.note||'')+'</td><td class="muted">'+esc(h.by||'')+'</td></tr>'}).join('')+'</table>'
+    :'<p class="muted">Stock history নাই</p>';
+}
+/* order -> stock: panel reconcile (order/cancel/edit সব) */
+var _reconBusy={};
+function reconcileAllStock(){
+  if(!SEEDED||!ME)return;
+  Object.keys(ORDERS).forEach(function(inv){reconcileOrderStock(inv)});
+}
+function reconcileOrderStock(inv){
+  var o=ORDERS[inv];if(!o||_reconBusy[inv])return;
+  var desired=desiredStockItems(o),deducted=o.stockDeductedItems||{};
+  var diff=stockDiff(deducted,desired);
+  if(!Object.keys(diff).length)return;
+  _reconBusy[inv]=true;
+  /* claim: দুই panel একসাথে চালালে একজনই পাবে */
+  ref('orders/'+inv+'/stockDeductedItems').transaction(function(cur){
+    var curS=JSON.stringify(cur||{}),oldS=JSON.stringify(deducted);
+    if(curS!==oldS)return; /* abort — অন্য panel করেছে */
+    return desired;
+  }).then(function(res){
+    if(!res.committed){_reconBusy[inv]=false;return}
+    var type=o.status=='cancelled'?'cancel-return':(Object.keys(deducted).length?'edit-adjust':'order');
+    var jobs=Object.keys(diff).map(function(id){return applyStockDelta(id,diff[id],type,o.invoice||inv,'')});
+    return Promise.all(jobs).then(function(){
+      ref('orders/'+inv).update({stockDeducted:Object.keys(desired).length>0,stockAt:Date.now()});
+      _reconBusy[inv]=false;
+    });
+  }).catch(function(){_reconBusy[inv]=false});
+}
+/* ---------- orders ---------- */
+function orderRows(ks){
+  return '<table class="tbl"><tr><th>Invoice</th><th>Customer</th><th>Delivery</th><th>Total</th><th>Status</th><th></th></tr>'
+  +ks.map(function(k){var o=ORDERS[k],st=o.status||'new';
+    return '<tr><td><b>'+esc(o.invoice||k)+'</b><br><span class="muted">'+tstr(o.created||Date.now())+'</span>'+(o.editedAt?'<br><span class="pill">✏️ Edited</span>':'')+'</td>'
+    +'<td>'+esc(o.name)+'<br><span class="muted">'+esc(o.phone)+(o.shop?' • '+esc(o.shop):'')+'</span></td>'
+    +'<td>'+esc(o.deliveryWhen||o.deliveryDate||'')+'</td><td><b>'+money(o.total)+'</b></td>'
+    +'<td><select onchange="setOrderStatus(\''+k+'\',this.value)" style="width:auto">'
+    +Object.keys(STATUS).map(function(s){return '<option value="'+s+'"'+(s==st?' selected':'')+'>'+STATUS[s]+'</option>'}).join('')+'</select></td>'
+    +'<td><button class="btn sm" onclick="viewOrder(\''+k+'\')">🧾 Invoice</button></td></tr>'}).join('')+'</table>';
+}
+function renderOrders(){
+  var q=(document.getElementById('oq').value||'').toLowerCase(),f=document.getElementById('ofilter').value;
+  var ks=Object.keys(ORDERS).sort(function(a,b){return (ORDERS[b].created||0)-(ORDERS[a].created||0)})
+    .filter(function(k){var o=ORDERS[k];return (!f||(o.status||'new')==f)
+      &&(!q||((o.invoice||k)+' '+o.name+' '+o.shop+' '+o.phone).toLowerCase().indexOf(q)>=0)});
+  olist.innerHTML=ks.length?orderRows(ks):'<p class="muted">Order নাই</p>';
+}
+function setOrderStatus(inv,st){
+  ref('orders/'+inv).update({status:st,statusAt:Date.now()}).then(function(){
+    audit('order-status',inv+' -> '+st);
+    if(ORDERS[inv]){ORDERS[inv].status=st;reconcileOrderStock(inv)}
+  }).catch(function(e){alert('❌ '+e.message);renderOrders()});
+}
+function viewOrder(inv){
+  showPage('orders');
+  var o=ORDERS[inv];if(!o)return;
+  odetail.innerHTML=invoiceHTML(o);
+  odetail.scrollIntoView({behavior:'smooth'});
+}
+function printInvoice(btn){
+  var inv=btn.closest('.inv');if(!inv)return;
+  document.getElementById('printOnly').innerHTML=inv.outerHTML;
+  window.print();
+}
+/* ---------- customers ---------- */
+function customerRows(){
+  var rows=[];
+  Object.keys(USERS).forEach(function(k){var u=USERS[k]||{};rows.push({key:k,src:'users',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',type:u.type,status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created})});
+  Object.keys(CUSTOMERS).forEach(function(k){var u=CUSTOMERS[k]||{};rows.push({key:k,src:'customers',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',type:u.type,status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created})});
+  return rows.sort(function(a,b){return (b.created||0)-(a.created||0)});
+}
+function renderCustomers(){
+  var q=(document.getElementById('cq').value||'').toLowerCase();
+  var rows=customerRows().filter(function(u){return !q||((u.name||'')+' '+(u.phone||'')+' '+(u.shop||'')+' '+(u.type||'')+' '+(u.email||'')).toLowerCase().indexOf(q)>=0});
+  clist.innerHTML=rows.length?'<table class="tbl"><tr><th>Name</th><th>Mobile / Email</th><th>Shop</th><th>Type</th><th>Licence / TRN</th><th>Status</th><th></th></tr>'
+    +rows.map(function(u){return '<tr><td><b>'+esc(u.name)+'</b>'+(u.src=='customers'?'<br><span class="muted">panel থেকে যোগ</span>':'')+'</td><td>'+esc(u.phone)+'<br><span class="muted">'+esc(u.email||'')+'</span></td><td>'+esc(u.shop)+'</td><td>'+esc(u.type)+'</td><td>'+esc(u.licence||'')+(u.trn?'<br>TRN: '+esc(u.trn):'')+'</td>'
+      +'<td><span class="pill '+(u.status=='pending'?'pending':'approved')+'">'+(u.status=='pending'?'⏳ Pending':'✅ Approved')+'</span></td>'
+      +'<td>'+(u.status=='pending'?'<button class="btn sm green" onclick="approveCustomer(\''+u.src+'\',\''+u.key+'\')">✅ Approve</button><button class="btn sm red" onclick="rejectCustomer(\''+u.src+'\',\''+u.key+'\')">❌ Reject</button>':'')+'</td></tr>'}).join('')+'</table>'
+    :'<p class="muted">Customer নাই</p>';
+}
+function approveCustomer(src,key){ref(src+'/'+key+'/status').set('approved').then(function(){audit('approve-customer',src+'/'+key)}).catch(function(e){alert('❌ '+e.message)})}
+function rejectCustomer(src,key){if(!confirm('এই customer reject করবে?'))return;ref(src+'/'+key+'/status').set('rejected').then(function(){audit('reject-customer',src+'/'+key)}).catch(function(e){alert('❌ '+e.message)})}
+function addCustomer(){
+  var name=cf_name.value.trim(),phone=cf_phone.value.trim();
+  if(!name||!phone){cf_msg.textContent='❌ Name + Mobile লাগবে';return}
+  var ty=cf_type.value;
+  var payload={name:name,phone:phone,email:cf_email.value.trim(),shop:cf_shop.value.trim(),type:ty,
+    trn:cf_trn.value.trim(),licence:cf_lic.value.trim(),address:cf_addr.value.trim(),
+    status:(ty=='Trading'||ty=='Freelancer')?'pending':'approved',source:'panel',created:Date.now(),createdBy:(ME&&ME.email)||''};
+  ref('customers').push(payload).then(function(){audit('add-customer',name+' '+phone);cf_msg.textContent='✅ Customer যোগ হয়েছে'+(payload.status=='pending'?' (approval pending)':'');
+    ['cf_name','cf_phone','cf_email','cf_shop','cf_trn','cf_lic','cf_addr'].forEach(function(i){document.getElementById(i).value=''});
+  }).catch(function(e){cf_msg.textContent='❌ '+e.message});
+}
+/* ---------- reports ---------- */
+function renderReports(){
+  var daily=dailySales(ORDERS,14),now=Date.now();
+  var sum=function(days){return dailySales(ORDERS,days,now).reduce(function(a,r){return{orders:a.orders+r.orders,sales:a.sales+r.sales,cancelled:a.cancelled+r.cancelled}},{orders:0,sales:0,cancelled:0})};
+  var t=sum(1),w=sum(7),m=sum(30);
+  repstats.innerHTML='<div class="stat"><div class="num">'+money(t.sales)+'</div><div class="lbl">আজ ('+t.orders+' order)</div></div>'
+    +'<div class="stat gold"><div class="num">'+money(w.sales)+'</div><div class="lbl">৭ দিন ('+w.orders+' order)</div></div>'
+    +'<div class="stat green"><div class="num">'+money(m.sales)+'</div><div class="lbl">৩০ দিন ('+m.orders+' order)</div></div>'
+    +'<div class="stat red"><div class="num">'+m.cancelled+'</div><div class="lbl">৩০ দিনে Cancelled</div></div>';
+  dailyrep.innerHTML='<table class="tbl"><tr><th>Date</th><th>Orders</th><th>Sales</th><th>Cancelled</th></tr>'
+    +daily.slice().reverse().map(function(r){return '<tr><td><b>'+r.date+'</b></td><td>'+r.orders+'</td><td>'+money(r.sales)+'</td><td>'+r.cancelled+'</td></tr>'}).join('')+'</table>';
+  var top=topProducts(ORDERS,10);
+  toprep.innerHTML=top.length?'<table class="tbl"><tr><th>Code</th><th>Product</th><th>Qty sold</th><th>Amount</th></tr>'
+    +top.map(function(p){return '<tr><td><b>'+esc(p.code||'—')+'</b></td><td>'+esc(p.name)+'</td><td>'+p.qty+'</td><td>'+money(p.amount)+'</td></tr>'}).join('')+'</table>'
+    :'<p class="muted">Sales নাই</p>';
+}
+function downloadCSV(){
+  var rows=[['Invoice','Date','Customer','Phone','Shop','Type','Status','Total AED']];
+  Object.keys(ORDERS).sort().forEach(function(k){var o=ORDERS[k];
+    rows.push([o.invoice||k,dstr(o.created),o.name||'',o.phone||'',o.shop||'',o.type||'',o.status||'new',Number(o.total||0).toFixed(2)])});
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='dubai-queen-sales-'+dstr()+'.csv';a.click();
+}
+/* ---------- driver codes ---------- */
+function genDriverCode(){
+  var name=dc_name.value.trim();if(!name){dc_msg.textContent='❌ Driver name লেখো';return}
+  var code=makeDriverCode();
+  if(DRIVERCODES[code]){genDriverCode();return}
+  ref('driverCodes/'+code).set({code:code,name:name,phone:dc_phone.value.trim(),active:true,created:Date.now(),createdBy:(ME&&ME.email)||''})
+  .then(function(){audit('driver-code',code+' '+name);dc_msg.innerHTML='✅ Code: <b style="font-size:20px">'+code+'</b> — driver-কে দাও';dc_name.value='';dc_phone.value=''})
+  .catch(function(e){dc_msg.textContent='❌ '+e.message});
+}
+function toggleCode(code,active){ref('driverCodes/'+code+'/active').set(active).then(function(){audit('driver-code-'+(active?'on':'off'),code)}).catch(function(e){alert('❌ '+e.message)})}
+function renderCodes(){
+  var ks=Object.keys(DRIVERCODES).sort(function(a,b){return (DRIVERCODES[b].created||0)-(DRIVERCODES[a].created||0)});
+  dclist.innerHTML=ks.length?'<table class="tbl"><tr><th>Code</th><th>Driver</th><th>Mobile</th><th>তৈরি</th><th>Status</th><th></th></tr>'
+    +ks.map(function(k){var c=DRIVERCODES[k];return '<tr><td><b style="font-size:17px">'+esc(c.code||k)+'</b></td><td>'+esc(c.name)+'</td><td>'+esc(c.phone)+'</td><td>'+tstr(c.created)+'</td><td>'+(c.active!==false?'<span class="pill approved">✅ Active</span>':'<span class="pill cancelled">❌ বন্ধ</span>')+'</td><td>'+(c.active!==false?'<button class="btn sm red" onclick="toggleCode(\''+k+'\',false)">বন্ধ করো</button>':'<button class="btn sm green" onclick="toggleCode(\''+k+'\',true)">চালু করো</button>')+'</td></tr>'}).join('')+'</table>'
+    :'<p class="muted">Code নাই</p>';
+}
+/* ---------- settings ---------- */
+function applySettings(){
+  var s=SETTINGS||{};
+  if(document.activeElement&&document.activeElement.id.indexOf('st_')==0)return;
+  st_dubai.value=s.deliveryDubai!=null?s.deliveryDubai:25;
+  st_other.value=s.deliveryOther!=null?s.deliveryOther:40;
+  st_free.value=s.freeAbove!=null?s.freeAbove:500;
+  st_low.value=s.lowStockAt!=null?s.lowStockAt:5;
+  var c=s.company||{};
+  st_coname.value=c.name||DQ_COMPANY.name;st_cotrn.value=c.trn||'';st_coshop.value=c.shopNumber||DQ_COMPANY.shopNumber;
+  st_coemail.value=c.email||'';st_cocomp.value=c.complaints||'';st_cosales.value=c.salesBy||'';st_coaddr.value=c.address||DQ_COMPANY.address;
+  if(s.company)DQ_COMPANY={name:c.name||'DUBAI QUEEN',trn:c.trn||'',shopNumber:c.shopNumber||'',email:c.email||'',complaints:c.complaints||'',address:c.address||'',salesBy:c.salesBy||''};
+}
+function saveSettings(){
+  var payload={deliveryDubai:Number(st_dubai.value)||0,deliveryOther:Number(st_other.value)||0,
+    freeAbove:Number(st_free.value)||0,lowStockAt:Math.max(0,Number(st_low.value)||0),
+    company:{name:st_coname.value.trim()||'DUBAI QUEEN',trn:st_cotrn.value.trim(),shopNumber:st_coshop.value.trim(),
+      email:st_coemail.value.trim(),complaints:st_cocomp.value.trim(),salesBy:st_cosales.value.trim(),address:st_coaddr.value.trim()},
+    updatedAt:Date.now(),updatedBy:(ME&&ME.email)||''};
+  ref('settings').set(payload).then(function(){audit('settings','delivery '+payload.deliveryDubai+'/'+payload.deliveryOther+' free '+payload.freeAbove);
+    st_msg.textContent='✅ Settings save — app-এ delivery charge বদলে যাবে'}).catch(function(e){st_msg.textContent='❌ '+e.message});
+}
+/* ---------- driver search + invoice (v4.4) ---------- */
 function mapsURL(o){
   var loc=String(o.location||'').trim();
   if(/^https?:\/\//i.test(loc))return loc;
@@ -97,9 +632,7 @@ function mapsURL(o){
 }
 function qrHTML(o){
   var url=mapsURL(o),inner='';
-  try{
-    if(typeof qrcode==='function'){var qr=qrcode(0,'M');qr.addData(url);qr.make();inner=qr.createSvgTag({cellSize:4,margin:8,scalable:true});}
-  }catch(e){inner='';}
+  try{if(typeof qrcode==='function'){var qr=qrcode(0,'M');qr.addData(url);qr.make();inner=qr.createSvgTag({cellSize:4,margin:8,scalable:true});}}catch(e){inner='';}
   if(!inner)inner='<img alt="Location QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(url)+'">';
   return '<div class="qrbox" title="Scan for Location">'+inner+'<div class="qrlabel">📍 Scan for Location</div></div>';
 }
@@ -111,19 +644,17 @@ function locationHTML(o){
     +'<p class="loctitle">📍 Delivery Location</p>'
     +'<p class="locaddr"><b>'+esc(o.name||'')+'</b>'+(o.phone?' • 📞 '+esc(o.phone):'')+'<br>'+esc(addr||'Address দেওয়া নাই')+'</p>'
     +(has?'':'<p class="noloc">⚠️ Customer location pin দেয় নাই — address দিয়ে Maps-এ খুঁজুন</p>')
-    +'<a class="locbtn" href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener">📍 Google Maps-এ Location খুলুন</a>'
-    +'</div>';
+    +'<a class="locbtn" href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener">📍 Google Maps-এ Location খুলুন</a></div>';
 }
 function invoiceHTML(o){
   var items=o.items||[],rows='',subEx=0,vatTot=0;
   items.forEach(function(x,i){
-    var line=Number(x.price)*Number(x.qty);          /* দাম VAT সহ ধরা */
+    var line=Number(x.price)*Number(x.qty);
     var ex=line/1.05,vat=line-ex;subEx+=ex;vatTot+=vat;
     rows+='<tr><td>'+(i+1)+'</td><td><b>'+esc(x.code||'—')+'</b></td><td>'+esc(x.name)+(x.code?' '+esc(x.code):'')+((x.pack||x.variant)?' ('+esc(x.pack||x.variant)+')':'')+'</td>'
       +'<td class="n">'+x.qty+'</td><td>pcs</td>'
       +'<td class="n">'+(Number(x.price)/1.05).toFixed(2)+'</td>'
-      +'<td class="n">'+ex.toFixed(2)+'</td>'
-      +'<td class="n">'+vat.toFixed(2)+'</td>'
+      +'<td class="n">'+ex.toFixed(2)+'</td><td class="n">'+vat.toFixed(2)+'</td>'
       +'<td class="n">'+line.toFixed(2)+'</td><td>warehouse</td></tr>';
   });
   var del=Number(o.delivery||0),grand=Number(o.total||0);
@@ -135,7 +666,9 @@ function invoiceHTML(o){
   +'ADDRESS: '+esc(DQ_COMPANY.address)+'</div></div>'
   +'<div class="codbox">COD<br><b>'+grand.toFixed(2)+'</b></div>'+qrHTML(o)+'</div>'
   +'<div class="tax">TAX INVOICE</div>'
-  +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')+(o.editedAt?'<p style="text-align:center;color:#6a1bb0;font-weight:800">✏️ EDITED by customer</p>':'')
+  +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')
+  +(o.status&&o.status!='new'&&o.status!='cancelled'?'<p class="noprint" style="text-align:center;font-weight:800;color:#4c1d95">'+esc(STATUS[o.status]||o.status)+'</p>':'')
+  +(o.editedAt?'<p style="text-align:center;color:#6a1bb0;font-weight:800">✏️ EDITED by customer</p>':'')
   +'<div class="meta">'
   +'<div><b>CLIENT:</b> '+esc(o.name)+'</div><div><b>MOBILE NO.:</b> '+esc(o.phone)+'</div><div><b>BILLING DATE:</b> '+dstr(o.created)+'</div>'
   +'<div><b>CUSTOMER TRN:</b> '+esc(o.trn||'')+'</div><div><b>SALES DEPARTMENT:</b> OUTDOOR</div><div><b>PRINT DATE:</b> '+tstr(new Date())+'</div>'
@@ -162,19 +695,10 @@ function invoiceHTML(o){
   +'</table></div></div>'
   +'<div class="pay"><div>PAYMENT TERM: COD</div><div>AMOUNT RECEIVED:</div><div>DIFFERENCE:</div></div>'
   +'<div class="sign"><div>BILL BY:</div><div>DELIVERY BY:</div><div>ITEM PREPARED BY:</div><div>CONSIGNEE BY:</div></div>'
-  +'<p class="noprint"><button onclick="window.print()">🖨 Print Invoice</button></p>'
+  +'<p class="noprint"><button class="btn" onclick="printInvoice(this)">🖨 Print Invoice</button></p>'
   +'</div>';
 }
-function render(){var ks=Object.keys(ORDERS).sort().reverse();
-  if(!ks.length){orders.innerHTML='<div class="card">Order নাই</div>';return}
-  var act=ks.filter(function(k){return ORDERS[k].status!='cancelled'});
-  var can=ks.filter(function(k){return ORDERS[k].status=='cancelled'});
-  var h='<div class="active-sec"><h2 class="noprint">✅ Active Orders ('+act.length+')</h2>'
-    +(act.length?act.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Active order নাই</div>')+'</div>';
-  h+='<div class="cancel-sec"><h2 class="noprint">❌ Cancelled Orders ('+can.length+') — বাতিল order</h2>'
-    +(can.length?can.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<p>Cancelled order নাই</p>')+'</div>';
-  orders.innerHTML=h}
 function search(){var t=q.value.toLowerCase();
-  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')+' '+(o.items||[]).map(function(x){return (x.code||'')+' '+x.name}).join(' ')).toLowerCase().indexOf(t)>=0});
+  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return ((o.invoice||k)+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')+' '+(o.items||[]).map(function(x){return (x.code||'')+' '+x.name}).join(' ')).toLowerCase().indexOf(t)>=0});
   sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
 </script></body></html>

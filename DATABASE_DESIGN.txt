@@ -27,3 +27,15 @@ v3.0 Security: dubaiqueen/admins/{uid}=true sudhu console theke. Customer
 nijer users/orders chara kichu dekhte parbe na, total/items bodlate parbe na,
 Trading/Freelancer nije approved hote parbe na. Rules: SECURITY_RULES.json,
 step: SECURITY_STEP_BANGLA.txt. Sob FREE, payment option na.
+
+v5.0 panel nodes:
+  products/{id}: id, code, name, cat, pack, photo(URL), stock, active,
+                 prices{individual,salon,trading,staff}, price(=salon, legacy)
+  settings: deliveryDubai, deliveryOther, freeAbove, lowStockAt,
+            company{name,trn,shopNumber,email,complaints,address,salesBy}
+  customers/{pushId}: panel-theke jog kora customer (name,phone,email,shop,type,trn,licence,address,status)
+  driverCodes/{code}: code, name, phone, active, created
+  stockHistory/{pushId}: at, by, productId, code, name, type(in|out|set|order|cancel-return|edit-adjust), qty(delta), before, after, invoice, note
+  history/{pushId}: panel audit (at, by, action, detail)
+  orders/{invoice} + status(new|preparing|out|delivered|cancelled),
+                 stockDeductedItems{id:qty} (stock reconcile claim)

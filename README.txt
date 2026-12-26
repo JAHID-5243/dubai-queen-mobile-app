@@ -124,3 +124,19 @@ v4.4: Invoice print-e alada Location QR code (print-only, Admin/Warehouse
 panel screen-e QR dekhabe na). Driver kagojer invoice scan korlei phone-e
 customer location Google Maps-e khulbe. QR-er niche 'Scan for Location'
 lekha. Location pin na thakle QR address diye Maps search khulbe.
+
+v5.0: Professional Admin/Warehouse/GM panel A-Z (sidebar): Dashboard (ajker
+order/sales, pending, cancelled, low stock), Products search + Add/Edit
+(name, code, 4 type price: Individual / Salon-Spa / Trading-Freelancer / Staff,
+stock, photo URL, category, active/inactive), Stock In/Out + history + low
+stock alert, Orders status (New/Preparing/Out for Delivery/Delivered/Cancelled)
++ invoice print, Customers list + Add + Trading/Freelancer approve/reject,
+Driver invoice search, Reports (daily sales 14 din, top product, CSV),
+Driver code generate, Settings (delivery charge, free above, company info).
+Sob Firebase dubaiqueen/ path-e save (products/settings/customers/driverCodes/
+stockHistory/history). App panel theke price (account type onujayi) + stock +
+delivery charge live nebe; panel-e product na thakle app-er 522 product cholbe.
+Prothombar panel-e '522 Product Server-e bosao' button chapte hobe.
+Order hole stock kombe, cancel hole stock ferot, edit hole hisab milbe —
+panel khola thakle sathe sathe, bondho thakle panel khullei reconcile hobe.
+Trading/Freelancer pending thakle app-e price dekhabe na (approval por dekhabe).

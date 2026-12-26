@@ -1,1 +1,55 @@
-{"_comment":"Dubai Queen node only. DO NOT replace whole existing rules. Add this dubaiqueen block inside the existing rules object, keep every other node exactly as it is. Backup first. See SECURITY_STEP_BANGLA.txt","dubaiqueen":{"$other":{".read":false,".write":false},"admins":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":false}},"orders":{"$invoice":{".read":"auth != null && (data.child('uid').val() === auth.uid || root.child('dubaiqueen/admins/' + auth.uid).val() === true)",".write":"auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid && newData.child('invoice').val() === data.child('invoice').val() && newData.child('total').val() === data.child('total').val() && newData.child('items').val() === data.child('items').val()))"},".indexOn":["uid"],".read":"auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (query.orderByChild === 'uid' && query.equalTo === auth.uid))"},"products":{".read":"auth != null",".write":"auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"},"users":{"$uid":{".read":"auth != null && (auth.uid === $uid || root.child('dubaiqueen/admins/' + auth.uid).val() === true)",".write":"auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (auth.uid === $uid && ((!data.exists() && (((newData.child('type').val() === 'Trading' || newData.child('type').val() === 'Freelancer') && newData.child('status').val() === 'pending') || (newData.child('type').val() !== 'Trading' && newData.child('type').val() !== 'Freelancer'))) || (data.exists() && newData.child('status').val() === data.child('status').val() && newData.child('type').val() === data.child('type').val()))))"}}}}
+{
+  "_comment": "Dubai Queen node only. DO NOT replace whole existing rules. Add this dubaiqueen block inside the existing rules object, keep every other node exactly as it is. Backup first. See SECURITY_STEP_BANGLA.txt",
+  "dubaiqueen": {
+    "$other": {
+      ".read": false,
+      ".write": false
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "orders": {
+      "$invoice": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || root.child('dubaiqueen/admins/' + auth.uid).val() === true)",
+        ".write": "auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid && newData.child('invoice').val() === data.child('invoice').val() && newData.child('total').val() === data.child('total').val() && newData.child('items').val() === data.child('items').val()))"
+      },
+      ".indexOn": [
+        "uid"
+      ],
+      ".read": "auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (query.orderByChild === 'uid' && query.equalTo === auth.uid))"
+    },
+    "products": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('dubaiqueen/admins/' + auth.uid).val() === true)",
+        ".write": "auth != null && (root.child('dubaiqueen/admins/' + auth.uid).val() === true || (auth.uid === $uid && ((!data.exists() && (((newData.child('type').val() === 'Trading' || newData.child('type').val() === 'Freelancer') && newData.child('status').val() === 'pending') || (newData.child('type').val() !== 'Trading' && newData.child('type').val() !== 'Freelancer'))) || (data.exists() && newData.child('status').val() === data.child('status').val() && newData.child('type').val() === data.child('type').val()))))"
+      }
+    },
+    "settings": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    },
+    "customers": {
+      ".read": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    },
+    "driverCodes": {
+      ".read": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    },
+    "stockHistory": {
+      ".read": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    },
+    "history": {
+      ".read": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('dubaiqueen/admins/' + auth.uid).val() === true"
+    }
+  }
+}
