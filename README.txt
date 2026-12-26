@@ -150,3 +150,13 @@ payment, signature photo structure-ei. Dubai Queen naam/colour ar print-only
 Location QR ager motoi thakbe (admin panel screen-e QR dekhabe na).
 
 v5.2: Admin panel Products list-e boro photo thumbnail (76px), 46 real photo panel-eo, photo click-e boro preview, photo na thakle crown placeholder.
+
+v5.3: Admin panel Stock column-e '100 pcs / ctn' (age pcs, pore ctn),
+Stock page + dashboard low-stock list-eo pcs / ctn. App-e 'Stock: 100 pcs'
+ager motoi.
+
+v5.4: Stock hisab ctn-e — pack theke pcs per ctn (6 roll ctn hole
+100 ctn = 600 pcs). Panel Products/Stock/Dashboard ar app-e
+'100 ctn = 600 pcs' dekhabe; pack-e pcs na pele shudhu '100 ctn'.
+
+v5.5: Customer 1 ctn order korte parbe, 1 pcs-o order korte parbe. Product card-e unit select (1 ctn / 1 pcs, duitar dam-i dekhabe; pcs dam = ctn dam / pack pcs). Cart/WhatsApp/Order Done/My Orders/Edit order/Warehouse invoice-e unit (ctn/pcs) dekhabe. Stock ctn hisabe thake: 1 pcs order hole stock theke 1/pack ctn kombe (jemon 100 ctn, 6 pcs/ctn, 1 pcs order -> 99.833 ctn = 599 pcs); cancel hole ferot, edit hole hisab milbe. Pack-e pcs jana na thakle (furniture ityadi) sudhu pcs order hobe.
