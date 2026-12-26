@@ -38,14 +38,14 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 .locbtn:active{transform:scale(.99)}
 .locbox .noloc{color:#b00020;font-weight:800;font-size:16px}
 .cancel-banner{background:#b00020;color:#fff;text-align:center;font-size:22px;font-weight:900;padding:12px;border-radius:12px;margin:0 0 12px}
-.cancel-sec{border:3px solid #b00020;background:#fff1f1;border-radius:16px;padding:14px;margin:18px 0}
+.qrbox{display:none} .cancel-sec{border:3px solid #b00020;background:#fff1f1;border-radius:16px;padding:14px;margin:18px 0}
 .cancel-sec>h2{color:#b00020;margin:0 0 6px}
 .active-sec>h2{color:#0b5c24}
 @media print{
   @page{size:A4;margin:10mm}
   header,#login,#tools,.noprint{display:none!important}
   body{background:#fff}.wrap{max-width:none;padding:0}
-  .inv{border:0;page-break-after:always;margin:0;padding:0}
+  .inv{border:0;page-break-after:always;margin:0;padding:0} .qrbox{display:block!important;text-align:center;width:124px;flex:none;border:2px solid #6a1bb0;border-radius:10px;padding:6px;background:#fff} .qrbox svg,.qrbox img{width:108px;height:108px;display:block;margin:auto} .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
 <header><h1><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><span class="brandname">Dubai Queen</span> — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy) • শুধু admin login-এ খুলবে</p></header>
@@ -60,6 +60,7 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 <h2>⏳ Trading/Freelancer Approve</h2><div id="pending"></div></div>
 <h2 class="noprint">🧾 Orders / Invoice Print</h2><div id="orders"></div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.3/qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -94,6 +95,14 @@ function mapsURL(o){
   var addr=[o.shop,o.shopRoom?('Shop/Room '+o.shopRoom):(o.room?('Room '+o.room):''),o.building,o.address].filter(Boolean).join(', ');
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc||addr||'Dubai, UAE');
 }
+function qrHTML(o){
+  var url=mapsURL(o),inner='';
+  try{
+    if(typeof qrcode==='function'){var qr=qrcode(0,'M');qr.addData(url);qr.make();inner=qr.createSvgTag({cellSize:4,margin:8,scalable:true});}
+  }catch(e){inner='';}
+  if(!inner)inner='<img alt="Location QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(url)+'">';
+  return '<div class="qrbox" title="Scan for Location">'+inner+'<div class="qrlabel">📍 Scan for Location</div></div>';
+}
 function locationHTML(o){
   var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
   var has=!!String(o.location||'').trim();
@@ -124,7 +133,7 @@ function invoiceHTML(o){
   +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
   +'EMAIL: '+esc(DQ_COMPANY.email)+' &nbsp;&nbsp; COMPLAINTS: '+esc(DQ_COMPANY.complaints)+'<br>'
   +'ADDRESS: '+esc(DQ_COMPANY.address)+'</div></div>'
-  +'<div class="codbox">COD<br><b>'+grand.toFixed(2)+'</b></div></div>'
+  +'<div class="codbox">COD<br><b>'+grand.toFixed(2)+'</b></div>'+qrHTML(o)+'</div>'
   +'<div class="tax">TAX INVOICE</div>'
   +(o.status=='cancelled'?'<p class="cancelled" style="text-align:center;font-size:18px">❌ CANCELLED</p>':'')+(o.editedAt?'<p style="text-align:center;color:#6a1bb0;font-weight:800">✏️ EDITED by customer</p>':'')
   +'<div class="meta">'

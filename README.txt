@@ -1,4 +1,4 @@
-Dubai Queen App v4.3 - Full Model Step 1
+Dubai Queen App v4.4 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -118,3 +118,9 @@ green 'Google Maps-e Location khulun' button + customer name/phone/address
 sposto dekhabe (location pin na thakle sotorko lekha + address diye Maps
 search). Cancelled order alada lal 'Cancelled Orders' section-e, active
 order alada section-e. Invoice print ager motoi (location button print-e asbe na).
+
+
+v4.4: Invoice print-e alada Location QR code (print-only, Admin/Warehouse
+panel screen-e QR dekhabe na). Driver kagojer invoice scan korlei phone-e
+customer location Google Maps-e khulbe. QR-er niche 'Scan for Location'
+lekha. Location pin na thakle QR address diye Maps search khulbe.
