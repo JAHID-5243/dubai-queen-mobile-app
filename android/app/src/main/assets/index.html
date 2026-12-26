@@ -116,11 +116,11 @@ window.dqWatchOrderStatus=function(){if(!window.firebase||!window.dqUser||window
 function chatLabels(){let t=document.getElementById('chattitle');if(!t)return;t.textContent=D('title');document.getElementById('chatsub').textContent=D('sub');document.getElementById('chatinput').placeholder=D('ph');document.getElementById('chatsend').textContent=D('send');
  document.getElementById('chatchips').innerHTML=[['chipStatus','status'],['chipSearch','search'],['chipDelivery','delivery'],['chipCOD','cod'],['chipCargo','cargo'],['chipContact','contact'],['chipOrder','order']].map(x=>`<button class="cchip" onclick="chatChip('${x[1]}')">${esc(D(x[0]))}</button>`).join('')}
 function toggleChat(){let p=document.getElementById('chatpanel');p.style.display=p.style.display=='flex'?'none':'flex';chatLabels();
- if(!chatOpened){chatOpened=true;chatBot(D('welcome'))}}
+ try{agSyncFeedback()}catch(e){} if(!chatOpened){chatOpened=true;chatBot(D('welcome'))}}
 function chatBot(txt,html){let m=document.getElementById('chatmsgs');let d=document.createElement('div');d.className='cmsg bot';d.textContent=txt;if(html)d.innerHTML=esc(txt)+html;m.appendChild(d);m.scrollTop=m.scrollHeight}
 function chatUser(txt){let m=document.getElementById('chatmsgs');let d=document.createElement('div');d.className='cmsg user';d.textContent=txt;m.appendChild(d);m.scrollTop=m.scrollHeight}
 function chatChip(a){if(a=='status')osLatest();else if(a=='search')chatBot(D('searchPrompt'));else if(a=='delivery')chatBot(D('delivery'));else if(a=='cod')chatBot(D('cod'));else if(a=='cargo')chatBot(D('cargo'));else if(a=='contact')chatBot(D('contact'));else if(a=='order'){if(!Object.keys(cart).length)chatBot(D('orderEmpty'));else{toggleChat();showCart()}}}
-/* Dubai Queen AI Agent v6.2 - Knowledge Base + Vector (TF-IDF) RAG.
+/* Dubai Queen AI Agent v6.3 - Knowledge Base + Vector (TF-IDF) RAG.
    Same knowledge and rules as backend/agent.py in the PyCharm pack:
    522 product chunks + shop rule chunks, cosine similarity search,
    fixed price for the customer type, never invent, human transfer.
@@ -140,7 +140,7 @@ const AG_POLICY=[
  ['policy:human','human person warehouse manager talk help complaint মানুষ কথা সাহায্য অভিযোগ manus'],
  ['policy:price-rule','price fixed discount bargaining offer less কম দাম ছাড় discount dam kom']];
 let AG_INDEX=null;
-function agBuild(){let chunks=P.map(p=>({key:'product:'+p.id,text:(p.name||'')+' '+(p.code||'')+' '+(p.cat||'')+' '+(p.pack||''),p:p}));
+function agBuild(){let chunks=P.filter(p=>p.active!==false).map(p=>({key:'product:'+p.id,text:(p.name||'')+' '+(p.code||'')+' '+(p.cat||'')+' '+(p.pack||''),p:p}));
  for(let c of AG_POLICY)chunks.push({key:c[0],text:c[1],p:null});
  let df={},lists=chunks.map(c=>{let t=agTokens(c.text);new Set(t).forEach(x=>df[x]=(df[x]||0)+1);return t});
  let idf={};for(let t in df)idf[t]=Math.log((chunks.length+1)/(df[t]+1))+1;
@@ -164,6 +164,9 @@ function agPolicyAnswer(key,bn){const A={
  let a=A[key];return a?(bn?a[1]:a[0]):''}
 function agAnswer(q){
  let low=q.toLowerCase(),bn=agBangla(q);
+ if(agPriceGuard(bn))return true;
+ let exact=agFindCodes(q);
+ if(exact.length){chatBot(bn?'Knowledge base থেকে পেলাম:':'Found in the knowledge base:',exact.slice(0,3).map(agCardHtml).join(''));return true}
  if(/discount|less price|offer|ছাড়|কম দাম|dam kom/.test(low)){chatBot(agPolicyAnswer('policy:price-rule',bn));return true}
  let results=agSearch(q,6);
  let wantsPrice=/price|cost|দাম|dam|koto|কত/.test(low),wantsStock=/stock|available|স্টক|আছে|ache/.test(low);
@@ -176,7 +179,95 @@ function agAnswer(q){
  let head=bn?'Knowledge base থেকে পেলাম:':'Found in the knowledge base:';
  chatBot(head,found.map(p=>`<div class="row"><span><b>${esc(p.name)}</b><br><small>${esc(p.code)} • ${X('stock')}: ${stockLabel(p)}</small><br>AED ${p.price.toFixed(2)} / ${pcsPerCtn(p)>1?'ctn':'pcs'}${pcsPerCtn(p)>1?'<br><small>1 pcs AED '+(p.price/pcsPerCtn(p)).toFixed(2)+'</small>':''}</span><button onclick="add(${p.id});chatBot('${esc(D('addedMsg')).replace(/'/g,'')}')">＋</button></div>`).join(''));
  return true}
+/* Dubai Queen AI Agent v6.3 skills: compare, budget, related,
+   feedback, cart summary. Same rules as backend/agent.py.
+   Live catalog: panel adds/changes a product -> Firebase ->
+   dqMergeProducts -> AG_INDEX=null -> agent rebuilds itself
+   on the next question. No new app build is needed. */
+function agCardHtml(p){return `<div class="row"><span><b>${esc(p.name)}</b><br><small>${esc(p.code)} • ${esc(p.pack||'')} • ${X('stock')}: ${stockLabel(p)}</small><br>AED ${p.price.toFixed(2)} / ${pcsPerCtn(p)>1?'ctn':'pcs'}${pcsPerCtn(p)>1?'<br><small>1 pcs AED '+(p.price/pcsPerCtn(p)).toFixed(2)+'</small>':''}</span><button onclick="add(${p.id});chatBot('${esc(D('addedMsg')).replace(/'/g,'')}')">＋</button></div>`}
+function agFindCodes(q){let out=[];let ms=q.match(/[A-Za-z]{1,4}-?\d{2,6}/g)||[];
+ for(let raw of ms){let w=raw.replace(/-/g,'').toLowerCase();
+  let p=P.find(x=>String(x.code||'').replace(/-/g,'').toLowerCase()==w&&x.active!==false);
+  if(p&&!out.includes(p))out.push(p)}return out}
+function agPriceGuard(bn){try{dqApplyPrices(document.getElementById('type').value)}catch(e){}
+ if(window._dqHidePrice){chatBot(bn?'আপনার account approval pending, তাই দাম এখন দেখানো যাচ্ছে না। Warehouse approve করলে দাম দেখা যাবে।':'Your account approval is pending, so prices are hidden until the Warehouse approves.');return true}return false}
+function agSyncFeedback(){if(!window.firebase||!window.dqUser)return;let q=[];
+ try{q=JSON.parse(localStorage.getItem('dq_feedback_queue')||'[]')}catch(e){}
+ if(!q.length)return;let f=q[0];
+ firebase.database().ref('dubaiqueen/orders/'+f.invoice).once('value').then(function(sn){
+  let o=sn.val();if(!o||o.uid!==dqUser.uid){q.shift();localStorage.setItem('dq_feedback_queue',JSON.stringify(q));agSyncFeedback();return}
+  return firebase.database().ref('dubaiqueen/orders/'+f.invoice).update({feedback:{rating:f.rating,comment:f.comment||'',at:f.at,uid:dqUser.uid}});
+ }).then(function(){q.shift();localStorage.setItem('dq_feedback_queue',JSON.stringify(q));agSyncFeedback()}).catch(function(){})}
+function agSkill(q){
+ let low=q.toLowerCase(),bn=agBangla(q);
+ /* Feedback: invoice + rating, saved on own order -> panel sees it */
+ if(/feedback|review|rating|মতামত|রেটিং|স্টার|\bstar\b/.test(low)){
+  let invM=q.toUpperCase().match(/DQ-\d{6}-\d{4}/);
+  let rateM=low.match(/([1-5])\s*(star|স্টার|\/\s*5)/)||low.match(/rating\s*[:=]?\s*([1-5])/);
+  if(invM&&rateM){
+   let comment=q.replace(/DQ-\d{6}-\d{4}/i,'').replace(/[1-5]\s*(star|স্টার|\/\s*5)/i,'').replace(/feedback|review|rating/i,'').trim();
+   let f={invoice:invM[0],rating:parseInt(rateM[1],10),comment:comment,at:Date.now()};
+   try{let all=JSON.parse(localStorage.getItem('dq_feedback')||'[]');all.push(f);localStorage.setItem('dq_feedback',JSON.stringify(all));
+    let qu=JSON.parse(localStorage.getItem('dq_feedback_queue')||'[]');qu.push(f);localStorage.setItem('dq_feedback_queue',JSON.stringify(qu))}catch(e){}
+   agSyncFeedback();
+   chatBot(bn?('ধন্যবাদ। Invoice '+f.invoice+'-এর feedback save হয়েছে: '+f.rating+' star। Warehouse panel-এ দেখা যাবে।'+(window.dqUser?'':' Login করলে server-এ যাবে।'))
+             :('Thank you. Feedback saved for invoice '+f.invoice+': '+f.rating+' star. The Warehouse panel can see it.'+(window.dqUser?'':' It will send to the server after login.')));
+  }else{
+   chatBot(bn?'আপনার invoice number আর rating লিখুন, যেমন: feedback DQ-261226-1608 5 star, product ভালো।'
+             :'Please write your invoice number and rating, for example: feedback DQ-261226-1608 5 star, very good product.');}
+  return true}
+ /* Cart summary: customer confirms, agent never places order */
+ if(/confirm order|checkout|cart summary|অর্ডার করব|order korbo|order confirm/.test(low)){
+  try{dqApplyPrices(document.getElementById('type').value)}catch(e){}
+  let it=items();
+  if(!it.length){chatBot(bn?'আপনার cart খালি। আগে product যোগ করুন, তারপর আমি cart summary দেখাব, আপনি নিজে Confirm চেপে checkout-এ যাবেন।'
+                           :'Your cart is empty. Add a product first, then I will show the cart summary and you press Confirm yourself to go to checkout.');return true}
+  let sub=it.reduce((s,x)=>s+x.uprice*x.q,0),del=delCharge(sub,'dubai');
+  let lines=it.map(x=>x.p.name+' ['+(x.p.code||'')+'] x '+x.q+' '+x.unit+' = AED '+(x.uprice*x.q).toFixed(2)).join('\n');
+  chatBot((bn?'আপনার cart:\n':'Your cart:\n')+lines+'\nSubtotal AED '+sub.toFixed(2)+', delivery AED '+del.toFixed(2)+', grand total AED '+(sub+del).toFixed(2)+', Cash on Delivery.\n'+(bn?'আপনি নিজে Confirm চাপলে checkout-এ যাবেন - আমি নিজে order বসাব না।':'Press Confirm yourself to go to checkout - I will not place the order.'),
+   '<div class="row"><button onclick="toggleChat();showCart()">✅ '+(bn?'Confirm / Checkout':'Confirm / Checkout')+'</button></div>');
+  return true}
+ /* Compare */
+ if(/compare|তুলনা|পার্থক্য|\bvs\b|versus|কোনটা ভালো/.test(low)){
+  if(agPriceGuard(bn))return true;
+  let prods=agFindCodes(q);
+  if(prods.length<2){for(let r of agSearch(q,8)){if(r.chunk.p&&!prods.includes(r.chunk.p))prods.push(r.chunk.p);if(prods.length>=2)break}}
+  if(prods.length>=2){prods=prods.slice(0,4);
+   let cheap=prods.reduce((a,b)=>a.price<=b.price?a:b);
+   chatBot((bn?'তুলনা (আপনার fixed দাম):':'Compare (your fixed price):'),
+    prods.map(agCardHtml).join('')+'<div class="row"><span>'+(bn?'সবচেয়ে কম দাম: ':'Lowest price: ')+'<b>'+esc(cheap.name)+' ['+esc(cheap.code)+'] AED '+cheap.price.toFixed(2)+'</b></span></div>');
+  }else chatBot(bn?'তুলনা করতে দুইটা product code লিখুন, যেমন: compare JQ01 and JQ02।':'Write two product codes to compare, for example: compare JQ01 and JQ02.');
+  return true}
+ /* Budget */
+ let amtM=low.match(/(\d[\d,]*(?:\.\d+)?)\s*(aed|dirham|দিরহাম|টাকা)?/);
+ if(/budget|বাজেট|within|মধ্যে|moddhe|\bunder\b/.test(low)&&amtM){
+  if(agPriceGuard(bn))return true;
+  let amount=parseFloat(amtM[1].replace(/,/g,''));
+  let ranked=[],seen=new Set();
+  for(let r of agSearch(q,40)){if(r.chunk.p&&!seen.has(r.chunk.p.id)){seen.add(r.chunk.p.id);ranked.push(r.chunk.p)}}
+  let cards=ranked.filter(p=>p.active!==false&&(Number(p.stock)||0)>0&&p.price<=amount).slice(0,5);
+  if(cards.length<3){for(let p of [...P].sort((a,b)=>a.price-b.price)){
+   if(p.active!==false&&(Number(p.stock)||0)>0&&p.price<=amount&&!cards.includes(p))cards.push(p);
+   if(cards.length>=5)break}}
+  if(cards.length)chatBot((bn?('AED '+amount.toFixed(2)+' বাজেটের মধ্যে (আপনার fixed দাম, stock আছে):'):('Inside AED '+amount.toFixed(2)+' budget (your fixed price, in stock):')),cards.map(agCardHtml).join(''));
+  else chatBot(bn?('দুঃখিত, AED '+amount.toFixed(2)+'-এর মধ্যে stock আছে এমন product পাইনি। বানিয়ে বলব না।'):('Sorry, no in-stock product inside AED '+amount.toFixed(2)+'. I will not invent one.'));
+  return true}
+ /* Related */
+ if(/related|similar|একই|suggest|সাজেশন|আরো দেখাও|more like/.test(low)){
+  if(agPriceGuard(bn))return true;
+  let prod=agFindCodes(q)[0];
+  if(!prod){for(let r of agSearch(q,6)){if(r.chunk.p){prod=r.chunk.p;break}}}
+  if(prod){
+   let baseWords=new Set(agTokens(prod.name));
+   let cards=P.filter(p=>p!==prod&&p.cat===prod.cat&&p.active!==false&&(Number(p.stock)||0)>0)
+    .sort((a,b)=>{let sa=agTokens(a.name).filter(w=>baseWords.has(w)).length,sb=agTokens(b.name).filter(w=>baseWords.has(w)).length;
+     return sb-sa||Math.abs(a.price-prod.price)-Math.abs(b.price-prod.price)}).slice(0,4);
+   if(cards.length){chatBot((bn?(prod.name+' ['+(prod.code||'')+']-এর related product (একই category)। আপনার কথা ছাড়া cart-এ কিছু যোগ করব না:')
+                                   :('Related to '+prod.name+' ['+(prod.code||'')+'] (same category). I will not add anything to your cart without you:')),cards.map(agCardHtml).join(''));return true}}
+  return false}
+ return false}
 function chatSend(ev){ev.preventDefault();let inp=document.getElementById('chatinput');let q=inp.value.trim();if(!q)return;inp.value='';chatUser(q);let low=q.toLowerCase();
+ if(agSkill(q))return;
  let invM=q.toUpperCase().match(/DQ[- ]?\d{6}[- ]?\d{3,}/);if(invM){osLookup(invM[0].replace(/ /g,'-'));return}
  if(/order status|track|position|kothai|kobe|driver|অর্ডার.*কোথায়|order.*কোথায়|কোন position|বের হবে|حالة الطلب|ഓർഡർ.*സ്ഥിതി|ऑर्डर.*स्थिति/.test(low)){osLatest();return}
  if(/human|person|মানুষ|إنسان|insan/.test(low)){chatBot(D('contact'));return}
@@ -216,7 +307,7 @@ window.dqMergeProducts=function(server){if(!server)return;Object.keys(server).fo
  if(s.active!=null)p.active=s.active!==false;
  if(s.prices)p.prices=s.prices; else if(s.price!=null)p._basePrice=Number(s.price)||0;
  p._s=(p.name+' '+p.code+' '+p.cat).toLowerCase();});
- try{buildChips()}catch(e){} try{render()}catch(e){}};
+ try{AG_INDEX=null}catch(e){} try{buildChips()}catch(e){} try{render()}catch(e){}};
 window.dqMergeSettings=function(s){if(!s)return;if(s.deliveryDubai!=null)DELIVERY.dubai=Number(s.deliveryDubai)||0;if(s.deliveryOther!=null)DELIVERY.other=Number(s.deliveryOther)||0;if(s.freeAbove!=null)FREE_ABOVE=Number(s.freeAbove)||0;try{updTotals()}catch(e){}};
 
 function setColor(id,c,el){selColor[id]=c;if(el&&el.parentNode){el.parentNode.querySelectorAll('.sw').forEach(function(b){b.classList.toggle('on',b===el)});let sp=el.parentNode.querySelectorAll('span');if(sp[1])sp[1].textContent=c}}
