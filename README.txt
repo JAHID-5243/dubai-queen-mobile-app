@@ -148,3 +148,5 @@ DESCRIPTION / QTY / UNIT / UNIT PRICE / AMOUNT / VAT(5%) / TOTAL AMOUNT /
 outgoing. Header, TAX INVOICE, client/mobile/billing, terms, totals,
 payment, signature photo structure-ei. Dubai Queen naam/colour ar print-only
 Location QR ager motoi thakbe (admin panel screen-e QR dekhabe na).
+
+v5.2: Admin panel Products list-e boro photo thumbnail (76px), 46 real photo panel-eo, photo click-e boro preview, photo na thakle crown placeholder.
