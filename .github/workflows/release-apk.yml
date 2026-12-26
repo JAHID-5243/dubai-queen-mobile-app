@@ -1,4 +1,4 @@
-name: Release APK v3.2
+name: Release APK v3.4
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/release-apk.yml"
-      - "dubai-queen-mobile-app-v32.zip"
+      - "dubai-queen-mobile-app-v34.zip"
 
 permissions:
   contents: write
@@ -19,16 +19,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish v3.2 source from zip to repo root (keep android/app/debug.p12 same)
+      - name: Publish v3.4 source from zip to repo root (keep android/app/debug.p12 same)
         run: |
           set -e
-          if [ ! -f dubai-queen-mobile-app-v32.zip ]; then echo "dubai-queen-mobile-app-v32.zip missing"; exit 1; fi
+          if [ ! -f dubai-queen-mobile-app-v34.zip ]; then echo "dubai-queen-mobile-app-v34.zip missing"; exit 1; fi
           if [ ! -f android/app/debug.p12 ]; then echo "Existing android/app/debug.p12 missing; cannot preserve"; exit 1; fi
           cp android/app/debug.p12 /tmp/debug.p12.keep
           sha256sum android/app/debug.p12
-          rm -rf /tmp/v32 && mkdir -p /tmp/v32
-          unzip -q dubai-queen-mobile-app-v32.zip -d /tmp/v32
-          ANDROID_DIR=$(find /tmp/v32 -maxdepth 5 -type d -name android | head -n 1)
+          rm -rf /tmp/v34 && mkdir -p /tmp/v34
+          unzip -q dubai-queen-mobile-app-v34.zip -d /tmp/v34
+          ANDROID_DIR=$(find /tmp/v34 -maxdepth 5 -type d -name android | head -n 1)
           if [ -z "$ANDROID_DIR" ]; then echo "No android folder found in zip"; exit 1; fi
           SRC=$(dirname "$ANDROID_DIR")
           echo "Extracting from: $SRC"
@@ -37,11 +37,11 @@ jobs:
           mkdir -p android/app
           cp /tmp/debug.p12.keep android/app/debug.p12
           sha256sum android/app/debug.p12
-          rm -f dubai-queen-mobile-app-v32.zip
+          rm -f dubai-queen-mobile-app-v34.zip dubai-queen-mobile-app-v33.zip
           ls -la
           ls -la android/app
 
-      - name: Commit published v3.2 source to main
+      - name: Commit published v3.4 source to main
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -51,7 +51,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No source changes to commit"
           else
-            git commit -m "Publish Dubai Queen v3.2 source (extract zip to root, keep debug.p12)"
+            git commit -m "Publish Dubai Queen v3.4 source (extract zip to root, keep debug.p12)"
             git push origin HEAD:main
           fi
 
@@ -64,28 +64,28 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK v3.2 (assembleDebug)
+      - name: Build debug APK v3.4 (assembleDebug)
         working-directory: android
         run: |
           set -e
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           chmod +x gradlew || true
-          sed -i -E 's/versionName[[:space:]]*=?[[:space:]]*"[^"]+"/versionName "3.2"/' app/build.gradle.kts || true
-          sed -i -E 's/versionCode[[:space:]]*=?[[:space:]]*[0-9]+/versionCode 32/' app/build.gradle.kts || true
+          sed -i -E 's/versionName[[:space:]]*=?[[:space:]]*"[^"]+"/versionName "3.4"/' app/build.gradle.kts || true
+          sed -i -E 's/versionCode[[:space:]]*=?[[:space:]]*[0-9]+/versionCode 34/' app/build.gradle.kts || true
           grep -E 'version(Code|Name)' app/build.gradle.kts || true
           if [ -x ./gradlew ]; then ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
           find app/build/outputs -type f -name '*.apk' -ls
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/DubaiQueen-v3.2.apk"
-          ls -lh "$GITHUB_WORKSPACE/DubaiQueen-v3.2.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/DubaiQueen-v3.4.apk"
+          ls -lh "$GITHUB_WORKSPACE/DubaiQueen-v3.4.apk"
 
-      - name: Create GitHub Release v3.2 with DubaiQueen-v3.2.apk
+      - name: Create GitHub Release v3.4 with DubaiQueen-v3.4.apk
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.2
-          name: Dubai Queen v3.2
+          tag_name: v3.4
+          name: Dubai Queen v3.4
           body: |
-            Dubai Queen v3.2 debug APK.
-            Built with assembleDebug from dubai-queen-mobile-app-v32.zip extracted to repo root; existing android/app/debug.p12 preserved.
-            Download: DubaiQueen-v3.2.apk
-          files: DubaiQueen-v3.2.apk
+            Dubai Queen v3.4 debug APK.
+            Built with assembleDebug from dubai-queen-mobile-app-v34.zip extracted to repo root; existing android/app/debug.p12 preserved.
+            Download: DubaiQueen-v3.4.apk
+          files: DubaiQueen-v3.4.apk
           fail_on_unmatched_files: true
