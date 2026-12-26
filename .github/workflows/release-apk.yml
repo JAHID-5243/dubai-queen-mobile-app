@@ -54,10 +54,10 @@ jobs:
       - name: Build debug APK (assembleDebug, pack signing exactly)
         run: |
           set -e
-          chmod +x android/gradlew || true
-          cd android
-          ./gradlew assembleDebug --no-daemon
-          ls -lh app/build/outputs/apk/debug/
+          echo Using pack workflow build command exactly
+          pwd
+          gradle -p android assembleDebug
+          ls -lh android/app/build/outputs/apk/debug/
 
       - name: Verify APK is signed with apksigner
         run: |
