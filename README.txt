@@ -173,3 +173,11 @@ Server-e bosate dq-products-final-prices.json Firebase dubaiqueen/products node-
 import korte hobe (stock 100 ctn oporibortito; import-e stock 100 reset hobe).
 
 v5.8: Agent order status bolte parbe - invoice number dile position (New/Preparing/Out for Delivery/Delivered), delivery date/time, driver ber hole janabe (app khola thakle status bodlale agent nije janabe). My Orders-e status timeline.
+
+v5.9: Mobile app My Orders-e Remove Invoice option - shudhu nijer
+cancelled order-e button asbe, confirm korle invoice My Orders theke
+remove hobe, server theke abar fire asbe na. Warehouse panel-e order
+history thakbe (company record delete hobe na). Remove kora old
+invoice My Orders-er niche Removed Invoice list theke Restore kore
+firiye ana jabe (undo). Active/delivered ba
+onner order remove kora jabe na.
