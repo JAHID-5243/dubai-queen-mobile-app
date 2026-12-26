@@ -160,3 +160,14 @@ v5.4: Stock hisab ctn-e — pack theke pcs per ctn (6 roll ctn hole
 '100 ctn = 600 pcs' dekhabe; pack-e pcs na pele shudhu '100 ctn'.
 
 v5.5: Customer 1 ctn order korte parbe, 1 pcs-o order korte parbe. Product card-e unit select (1 ctn / 1 pcs, duitar dam-i dekhabe; pcs dam = ctn dam / pack pcs). Cart/WhatsApp/Order Done/My Orders/Edit order/Warehouse invoice-e unit (ctn/pcs) dekhabe. Stock ctn hisabe thake: 1 pcs order hole stock theke 1/pack ctn kombe (jemon 100 ctn, 6 pcs/ctn, 1 pcs order -> 99.833 ctn = 599 pcs); cancel hole ferot, edit hole hisab milbe. Pack-e pcs jana na thakle (furniture ityadi) sudhu pcs order hobe.
+
+v5.6: Trading/Freelancer price = Salon price theke 25% kom (salon x 0.75), sob 522 product. Panel-e Salon price likhlei Trading price auto hisab hobe; app-e Trading/Freelancer customer oi dam-i dekhbe (ctn/pcs duitai). Server-e bosate dq-products-trading25.json Firebase dubaiqueen/products node-e import korte hobe (stock 100 ctn oporibortito).
+
+
+v5.7: Staff price = Salon price theke 35% kom (salon x 0.65), sob 522 product.
+Trading/Freelancer = Salon theke 25% kom (x 0.75), Spa = Salon price same.
+Panel-e Salon price likhlei Trading + Staff price auto hisab hobe (readonly);
+app-e Staff/Trading/Freelancer customer oi dam-i dekhbe (ctn/pcs duitai),
+server-e purono dam thakleo app auto hisab dekhabe.
+Server-e bosate dq-products-final-prices.json Firebase dubaiqueen/products node-e
+import korte hobe (stock 100 ctn oporibortito; import-e stock 100 reset hobe).

@@ -48,7 +48,7 @@ body.dark #chatpanel{background:#241737;color:#f2ecff}
 <div class="bar"><input id="q" placeholder="Search product…" oninput="dqSearch()"><select id="type" onchange="render()"><option>Individual</option><option>Salon / Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
 <div class="langbar"><button class="langbtn" data-lang="en" onclick="setLang('en')">English</button><button class="langbtn" data-lang="ar" onclick="setLang('ar')">العربية</button><button class="langbtn" data-lang="ml" onclick="setLang('ml')">മലയാളം</button><button class="langbtn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button><button class="langbtn" data-lang="bn" onclick="setLang('bn')">বাংলা</button></div><div class="chips" id="chips"></div><div id="counttxt"></div>
 <div id="panel" class="sheet"></div><div class="grid" id="grid"></div><div id="morewrap"><button id="morebtn" onclick="showMore()"></button></div>
-<footer><span style="color:#6a1bb0;font-weight:800;letter-spacing:.6px">DUBAI</span> <span style="color:#b8860b;font-weight:800;letter-spacing:.6px">QUEEN</span> • v5.5</footer>
+<footer><span style="color:#6a1bb0;font-weight:800;letter-spacing:.6px">DUBAI</span> <span style="color:#b8860b;font-weight:800;letter-spacing:.6px">QUEEN</span> • v5.7</footer>
 <button id="darkbtn" onclick="toggleDark()">🌙</button>
 <button id="chatbtn" onclick="toggleChat()" aria-label="Chat">💬</button>
 <div id="chatpanel"><div id="chathead"><div><b id="chattitle"></b><br><small id="chatsub"></small></div><button onclick="toggleChat()">✕</button></div><div id="chatmsgs"></div><div id="chatchips"></div><form id="chatform" onsubmit="chatSend(event)"><input id="chatinput" autocomplete="off"><button id="chatsend" type="submit"></button></form></div>
@@ -119,14 +119,14 @@ function codeHtml(c){return c?'<br><small>'+X('code')+': <b>'+esc(c)+'</b></smal
 const COLHEX={white:'#f7f7f7',pink:'#f27ba7',purple:'#8e5bb5',blue:'#3f8fd2',black:'#2b2b2b'};
 function swHtml(p){let cs=V[p.id].c,sel=selColor[p.id]||cs[0];return '<div class="swrow"><span>'+T('colour')+':</span>'+cs.map(c=>`<button type="button" class="sw ${c==sel?'on':''}" style="background:${COLHEX[c]||'#ccc'}" title="${c}" onclick="setColor(${p.id},'${c}',this)"></button>`).join('')+'<span>'+sel+'</span></div>'}
 P.forEach(function(p){p._s=(p.name+' '+p.code+' '+p.cat).toLowerCase()});const PM=new Map(P.map(function(p){return [String(p.id),p]}));
-P.forEach(function(p){p._basePrice=p.price;if(!p.prices)p.prices={individual:p.price,salon:p.price,trading:p.price,staff:p.price};if(p.active==null)p.active=true});
-function dqTypeKey(t){t=String(t||'');if(t.indexOf('Salon')>=0)return 'salon';if(t=='Trading'||t=='Freelancer')return 'trading';if(t=='Staff')return 'staff';return 'individual'}
-function dqPriceFor(p,type){var k=dqTypeKey(type);if(p.prices&&p.prices[k]!=null)return Number(p.prices[k])||0;if(p.prices&&p.prices.salon!=null)return Number(p.prices.salon)||0;return Number(p._basePrice!=null?p._basePrice:p.price)||0}
+P.forEach(function(p){p._basePrice=p.price;if(!p.prices)p.prices={individual:p.price,salon:p.price,trading:Math.round(p.price*75)/100,staff:Math.round(p.price*65)/100};if(p.active==null)p.active=true});
+function dqTypeKey(t){t=String(t||'');if(t.indexOf('Salon')>=0||t.indexOf('Spa')>=0)return 'salon';if(t=='Trading'||t=='Freelancer')return 'trading';if(t=='Staff')return 'staff';return 'individual'}
+function dqPriceFor(p,type){var k=dqTypeKey(type);if(k=='trading'||k=='staff'){var _s=(p.prices&&p.prices.salon!=null)?Number(p.prices.salon):Number(p._basePrice!=null?p._basePrice:p.price);return Math.round((_s||0)*(k=='trading'?75:65))/100}if(p.prices&&p.prices[k]!=null)return Number(p.prices[k])||0;if(p.prices&&p.prices.salon!=null)return Number(p.prices.salon)||0;return Number(p._basePrice!=null?p._basePrice:p.price)||0}
 function dqEffType(sel){try{if(typeof dqProfile!=='undefined'&&dqProfile&&dqProfile.type)return dqProfile.type}catch(e){}return sel||'Individual'}
 function dqPriceHidden(){try{return !!(typeof dqProfile!=='undefined'&&dqProfile&&dqProfile.status=='pending'&&(dqProfile.type=='Trading'||dqProfile.type=='Freelancer'))}catch(e){return false}}
 function dqApplyPrices(sel){var t=dqEffType(sel);P.forEach(function(p){p.price=dqPriceFor(p,t)});window._dqHidePrice=dqPriceHidden();return t}
 window.dqMergeProducts=function(server){if(!server)return;Object.keys(server).forEach(function(k){var s=server[k]||{},id=s.id!=null?s.id:k,p=PM.get(String(id));
- if(!p){p={id:isNaN(Number(id))?id:Number(id),code:'',name:'',cat:'',pack:'',photo:'',stock:0,active:true,_basePrice:Number(s.price)||0,prices:s.prices||{individual:Number(s.price)||0,salon:Number(s.price)||0,trading:Number(s.price)||0,staff:Number(s.price)||0}};P.push(p);PM.set(String(id),p)}
+ if(!p){p={id:isNaN(Number(id))?id:Number(id),code:'',name:'',cat:'',pack:'',photo:'',stock:0,active:true,_basePrice:Number(s.price)||0,prices:s.prices||{individual:Number(s.price)||0,salon:Number(s.price)||0,trading:Math.round((Number(s.price)||0)*75)/100,staff:Math.round((Number(s.price)||0)*65)/100}};P.push(p);PM.set(String(id),p)}
  ['code','name','cat','pack'].forEach(function(f){if(s[f])p[f]=s[f]});
  if(s.photo&&String(s.photo).indexOf('http')==0)p.photo=s.photo;
  if(s.stock!=null)p.stock=Number(s.stock)||0;

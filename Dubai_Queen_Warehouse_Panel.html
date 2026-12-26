@@ -98,7 +98,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.5</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v5.7</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -138,9 +138,9 @@ table.tbl tr:hover td{background:#faf6ff}
 <label>Photo URL (https://…)</label><input id="pf_photo" placeholder="Photo link — খালি রাখলে আগের photo থাকবে">
 <div class="grid4">
 <div><label>💰 Individual price</label><input id="pf_pi" type="number" step="0.01" min="0"></div>
-<div><label>💰 Salon / Spa price</label><input id="pf_ps" type="number" step="0.01" min="0"></div>
-<div><label>💰 Trading / Freelancer price</label><input id="pf_pt" type="number" step="0.01" min="0"></div>
-<div><label>💰 Staff price</label><input id="pf_pst" type="number" step="0.01" min="0"></div></div>
+<div><label>💰 Salon / Spa price</label><input id="pf_ps" type="number" step="0.01" min="0" oninput="pf_pt.value=tradingPrice(this.value).toFixed(2);pf_pst.value=staffPrice(this.value).toFixed(2)"></div>
+<div><label>💰 Trading / Freelancer price (Salon থেকে 25% কম — auto)</label><input id="pf_pt" type="number" step="0.01" min="0" readonly title="Salon price থেকে auto: 25% কম"></div>
+<div><label>💰 Staff price (Salon থেকে 35% কম — auto)</label><input id="pf_pst" type="number" step="0.01" min="0" readonly title="Salon price থেকে auto: 35% কম"></div></div>
 <label><input type="checkbox" id="pf_active" checked style="width:auto"> Active (customer দেখতে পাবে)</label>
 <div><button class="btn gold" onclick="saveProduct()">💾 Save Product</button><button class="btn grey" onclick="clearProductForm()">Clear / New</button><span id="pf_msg" class="muted"></span></div>
 </div>
@@ -249,7 +249,9 @@ function itemUnit(x,prod){if(x&&x.unit)return x.unit;return pcsPerCtn(prod||x)>1
 function itemCtnQty(x,prod){var q=Number(x&&x.qty)||0;var per=Number(x&&x.pcsPerCtn)||pcsPerCtn(prod||x);return itemUnit(x,prod)=='pcs'&&per>1?q/per:q}
 function audit(action,detail){try{ref('history').push({at:Date.now(),by:(ME&&ME.email)||'',action:action,detail:String(detail||'')})}catch(e){}}
 /* ---------- product helpers (pure) ---------- */
-function seedPrices(p){var b=Number(p.price)||0;return{individual:b,salon:b,trading:b,staff:b}}
+function tradingPrice(salon){return Math.round((Number(salon)||0)*75)/100}
+function staffPrice(salon){return Math.round((Number(salon)||0)*65)/100}
+function seedPrices(p){var b=Number(p.price)||0;return{individual:b,salon:b,trading:tradingPrice(b),staff:staffPrice(b)}}
 function mergeProducts(seed,server){
   var map={};
   (seed||[]).forEach(function(p){map[String(p.id)]={id:p.id,code:p.code||'',name:p.name||'',cat:p.cat||'',pack:p.pack||'',photo:'',stock:Number(p.stock)||0,active:true,prices:seedPrices(p),price:Number(p.price)||0,_seed:true}});
@@ -260,7 +262,7 @@ function mergeProducts(seed,server){
     if(s.active!=null)base.active=s.active!==false;
     if(s.prices)base.prices={individual:Number(s.prices.individual!=null?s.prices.individual:base.prices.individual)||0,salon:Number(s.prices.salon!=null?s.prices.salon:base.prices.salon)||0,trading:Number(s.prices.trading!=null?s.prices.trading:base.prices.trading)||0,staff:Number(s.prices.staff!=null?s.prices.staff:base.prices.staff)||0};
     else if(s.price!=null){base.price=Number(s.price)||0;base.prices=seedPrices(s)}
-    base.price=base.prices.salon;base._seed=false;map[String(id)]=base;});
+    base.prices.trading=tradingPrice(base.prices.salon);base.prices.staff=staffPrice(base.prices.salon);base.price=base.prices.salon;base._seed=false;map[String(id)]=base;});
   return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return (Number(a.id)||0)-(Number(b.id)||0)});
 }
 function productList(){return mergeProducts(SEED,PRODUCTS)}
@@ -397,7 +399,7 @@ function editProduct(id){
   var p=productList().filter(function(x){return String(x.id)==String(id)})[0];if(!p)return;
   pf_id.value=p.id;pf_name.value=p.name;pf_code.value=p.code;pf_cat.value=p.cat;pf_pack.value=p.pack;
   pf_stock.value=p.stock;pf_photo.value=(p.photo&&p.photo.indexOf('http')==0)?p.photo:'';
-  pf_pi.value=p.prices.individual;pf_ps.value=p.prices.salon;pf_pt.value=p.prices.trading;pf_pst.value=p.prices.staff;
+  pf_pi.value=p.prices.individual;pf_ps.value=p.prices.salon;pf_pt.value=tradingPrice(p.prices.salon);pf_pst.value=staffPrice(p.prices.salon);
   pf_active.checked=p.active!==false;
   prodformtitle.textContent='✏️ Edit Product — '+p.name;
   document.getElementById('page-products').scrollIntoView({behavior:'smooth'});
@@ -407,7 +409,7 @@ function saveProduct(){
   var name=pf_name.value.trim();if(!name){pf_msg.textContent='❌ Product name লেখো';return}
   var list=productList(),id=pf_id.value?Number(pf_id.value):(Math.max.apply(null,list.map(function(p){return Number(p.id)||0}).concat([0]))+1);
   var old=list.filter(function(p){return Number(p.id)==id})[0];
-  var prices={individual:Number(pf_pi.value)||0,salon:Number(pf_ps.value)||0,trading:Number(pf_pt.value)||0,staff:Number(pf_pst.value)||0};
+  var prices={individual:Number(pf_pi.value)||0,salon:Number(pf_ps.value)||0,trading:tradingPrice(pf_ps.value),staff:staffPrice(pf_ps.value)};pf_pt.value=prices.trading.toFixed(2);pf_pst.value=prices.staff.toFixed(2);
   var payload={id:id,code:pf_code.value.trim(),name:name,cat:pf_cat.value.trim(),pack:pf_pack.value.trim(),
     photo:pf_photo.value.trim()||((old&&old.photo&&old.photo.indexOf('http')==0)?old.photo:''),
     stock:Math.max(0,Number(pf_stock.value)||0),active:pf_active.checked,prices:prices,price:prices.salon,
