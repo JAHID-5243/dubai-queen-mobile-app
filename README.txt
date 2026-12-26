@@ -1,4 +1,4 @@
-Dubai Queen App v3.7 - Full Model Step 1
+Dubai Queen App v3.8 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -78,3 +78,5 @@ sohoj Banglay (email already use hole Login / Forgot password bolbe).
 v3.7: Delivery time slot dropdown-e ghorir somoy clear lekha —
 As soon as possible (2:00 PM), After 2 hours (4:00 PM),
 After 4 hours (6:00 PM), Specific time (2:00 PM-10:00 PM). 5 bhashatei.
+
+v3.8: Shop + Room number ek line-e pasapasi. App halka: 24 card kore render, search debounce, colour-e full render nai, search index, product map, blur nai.
