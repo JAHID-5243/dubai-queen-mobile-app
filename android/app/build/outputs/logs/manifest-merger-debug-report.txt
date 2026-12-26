@@ -1,0 +1,73 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:1:1-9:37
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:1:1-9:37
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:1:1-9:37
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:1:1-9:37
+	package
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:2:1-62
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:2:18-60
+uses-permission#android.permission.ACCESS_FINE_LOCATION
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:3:1-74
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:3:18-72
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:4:1-76
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:4:18-74
+uses-feature#android.hardware.location.gps
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:1-86
+	android:required
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:60-84
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:15-59
+application
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:1-9:26
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:1-9:26
+	android:extractNativeLibs
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	android:supportsRtl
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:123-149
+	android:label
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:14-41
+	android:roundIcon
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:77-122
+	android:icon
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:42-76
+	android:theme
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:150-213
+activity#com.dubaiqueen.app.MainActivity
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:1-9:12
+	android:exported
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:40-63
+	android:configChanges
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:64-125
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:11-39
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:1-142
+action#android.intent.action.MAIN
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:16-67
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:24-65
+category#android.intent.category.LAUNCHER
+ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:67-126
+	android:name
+		ADDED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:77-124
+uses-sdk
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml

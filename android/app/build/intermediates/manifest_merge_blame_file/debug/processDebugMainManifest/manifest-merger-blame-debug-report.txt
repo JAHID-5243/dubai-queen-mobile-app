@@ -1,0 +1,63 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.dubaiqueen.app"
+4    android:versionCode="20"
+5    android:versionName="3.9" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:2:1-62
+11-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:2:18-60
+12    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+12-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:3:1-74
+12-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:3:18-72
+13    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+13-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:4:1-76
+13-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:4:18-74
+14
+15    <uses-feature
+15-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:1-86
+16        android:name="android.hardware.location.gps"
+16-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:15-59
+17        android:required="false" />
+17-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:5:60-84
+18
+19    <application
+19-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:1-9:26
+20        android:debuggable="true"
+21        android:extractNativeLibs="false"
+22        android:icon="@mipmap/ic_launcher"
+22-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:42-76
+23        android:label="Dubai Queen"
+23-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:14-41
+24        android:roundIcon="@mipmap/ic_launcher_round"
+24-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:77-122
+25        android:supportsRtl="true"
+25-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:123-149
+26        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+26-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:6:150-213
+27        <activity
+27-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:1-9:12
+28            android:name="com.dubaiqueen.app.MainActivity"
+28-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:11-39
+29            android:configChanges="orientation|screenSize|keyboardHidden"
+29-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:64-125
+30            android:exported="true" >
+30-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:7:40-63
+31            <intent-filter>
+31-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:1-142
+32                <action android:name="android.intent.action.MAIN" />
+32-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:16-67
+32-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:24-65
+33
+34                <category android:name="android.intent.category.LAUNCHER" />
+34-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:67-126
+34-->/home/runner/work/dubai-queen-mobile-app/dubai-queen-mobile-app/android/app/src/main/AndroidManifest.xml:8:77-124
+35            </intent-filter>
+36        </activity>
+37    </application>
+38
+39</manifest>

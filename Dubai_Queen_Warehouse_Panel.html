@@ -90,7 +90,7 @@ function invoiceHTML(o){
       +'<td class="n">'+line.toFixed(2)+'</td><td>warehouse</td></tr>';
   });
   var del=Number(o.delivery||0),grand=Number(o.total||0);
-  var addr=[o.shop,o.building?('Building: '+o.building):'',o.room?('Room: '+o.room):'',o.address].filter(Boolean).join(', ');
+  var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
   return '<div class="inv">'
   +'<div class="top"><div class="logo">👑</div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
   +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
@@ -130,6 +130,6 @@ function invoiceHTML(o){
 function render(){var ks=Object.keys(ORDERS).sort().reverse();
   orders.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'<div class="card">Order নাই</div>'}
 function search(){var t=q.value.toLowerCase();
-  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop).toLowerCase().indexOf(t)>=0});
+  var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return (o.invoice+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')).toLowerCase().indexOf(t)>=0});
   sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
 </script></body></html>
