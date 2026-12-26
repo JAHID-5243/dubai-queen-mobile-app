@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Queen Warehouse / GM Panel</title>
 <style>
-body{font-family:system-ui,Arial;margin:0;background:#f7f3fc;color:#1d1430}
-header{background:linear-gradient(135deg,#2b0a5c,#8a2be2);color:#fff;padding:18px}
+body{font-family:system-ui,Arial;margin:0;background:#f7f3fc;color:#1d1430}*{ -webkit-print-color-adjust:exact;print-color-adjust:exact }
+header{background:linear-gradient(135deg,#2b0a5c,#6a1bb0 55%,#8a2be2);color:#fff;padding:18px;border-bottom:4px solid #f2b93b}header h1 .brandname{background:linear-gradient(90deg,#fff3c4,#ffd95e 40%,#f2b93b 68%,#fff0a8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-transform:uppercase;letter-spacing:1px;filter:drop-shadow(0 1px 1px #0008)}header .crown{display:inline-grid;place-items:center;vertical-align:middle;width:54px;height:54px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#a855f7 0,#6a1bb0 48%,#2b0a5c 100%);border:2px solid #f2b93b;margin-right:10px}
 .wrap{padding:14px;max-width:960px;margin:auto}
 .card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #0001}
 input{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:5px 0;box-sizing:border-box}
@@ -9,17 +9,17 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
 /* ---- TAX INVOICE: photo structure ---- */
 .inv{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;border:1px solid #999;padding:18px 20px;margin:14px 0}
 .inv .top{display:flex;justify-content:space-between;gap:12px}
-.inv .logo{font-size:40px}
-.inv h1{font-size:24px;letter-spacing:1px;margin:0;text-align:center}
+.inv .logo{width:72px;height:72px;border-radius:16px;background:radial-gradient(circle at 50% 42%,#a855f7 0,#6a1bb0 48%,#2b0a5c 100%);border:2px solid #f2b93b;display:grid;place-items:center;flex:none}.inv .logo svg{width:56px;height:40px}
+.inv h1{font-size:27px;font-weight:900;letter-spacing:2px;margin:0;text-align:center;background:linear-gradient(90deg,#2b0a5c,#6a1bb0 38%,#8a2be2 62%,#b8860b 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .inv .co{text-align:center;font-size:12px;line-height:1.7}
-.inv .tax{text-align:center;font-size:22px;letter-spacing:4px;margin:10px 0;border-top:2px solid #000;border-bottom:1px solid #000;padding:4px}
-.inv .codbox{border:1px solid #000;text-align:center;padding:4px 14px;font-size:13px;height:fit-content}
+.inv .tax{text-align:center;font-size:22px;font-weight:800;color:#4c1d95;letter-spacing:4px;margin:10px 0;border-top:3px solid #f2b93b;border-bottom:2px solid #6a1bb0;padding:4px}
+.inv .codbox{border:2px solid #6a1bb0;background:linear-gradient(180deg,#fff7d6,#ffe9a8);color:#2b0a5c;text-align:center;padding:4px 14px;font-size:13px;height:fit-content;border-radius:8px}
 .inv .meta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px 18px;font-size:12.5px;margin:8px 0}
 .inv .meta b{font-weight:700}
 .inv .remark{font-size:12.5px;border-bottom:1px solid #000;padding-bottom:4px;display:flex;justify-content:space-between}
 .inv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
 .inv th,.inv td{border:1px solid #000;padding:5px 6px;text-align:left}
-.inv th{text-align:center;font-size:11px}
+.inv th{text-align:center;font-size:11px;background:linear-gradient(180deg,#6a1bb0,#4c1d95);color:#ffe9a8}
 .inv td.n,.inv th.n{text-align:right}
 .inv .bottom{display:flex;gap:0;margin-top:10px}
 .inv .terms{flex:1.4;border:1px solid #000;padding:8px;font-size:11px;line-height:1.55}
@@ -38,7 +38,7 @@ button{background:#6a1bb0;color:#fff;border:0;border-radius:10px;padding:10px 16
   .inv{border:0;page-break-after:always;margin:0;padding:0}
 }
 </style></head><body>
-<header><h1>👑 Dubai Queen — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy) • শুধু admin login-এ খুলবে</p></header>
+<header><h1><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><span class="brandname">Dubai Queen</span> — Warehouse / GM Panel</h1><p>একই panel দুইজনেই ব্যবহার করবে (same copy) • শুধু admin login-এ খুলবে</p></header>
 <div class="wrap">
 <div class="card" id="login"><h2>Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -92,7 +92,7 @@ function invoiceHTML(o){
   var del=Number(o.delivery||0),grand=Number(o.total||0);
   var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
   return '<div class="inv">'
-  +'<div class="top"><div class="logo">👑</div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
+  +'<div class="top"><div class="logo"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
   +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
   +'EMAIL: '+esc(DQ_COMPANY.email)+' &nbsp;&nbsp; COMPLAINTS: '+esc(DQ_COMPANY.complaints)+'<br>'
   +'ADDRESS: '+esc(DQ_COMPANY.address)+'</div></div>'

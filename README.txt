@@ -1,4 +1,4 @@
-Dubai Queen App v4.0 - Full Model Step 1
+Dubai Queen App v4.2 - Full Model Step 1
 Account (Individual/Salon-Spa/Trading/Freelancer/Staff), Trading/Freelancer licence+TRN pending approve,
 522 product, 46 real photo, cart, checkout full fill, COD only, invoice.
 Order Firebase (free) dubaiqueen/orders-e jabe; offline hole phone-e save, pore auto jabe.
@@ -103,3 +103,11 @@ Cart, My Orders, Edit Order, Order Done invoice ar WhatsApp order-eo
 code dekhabe. Order data-te item-er id/code/pack save hobe; purono
 order-e code na thakle product name diye code khuje dekhabe. Warehouse
 search-e product code diyeo khonja jabe.
+
+
+v4.2: Dubai Queen brand colour — website-er purple/gold same to same.
+App header-e DUBAI QUEEN naam gold gradient, purple header, gold border,
+gold crown logo purple badge-e. Warehouse panel header-eo eki colour.
+Invoice print-e DUBAI QUEEN purple/gold gradient, crown logo, TAX INVOICE
+purple/gold line, table header purple/gold, COD box gold — print-eo colour
+asbe (print-color-adjust exact). Icon ager purple/gold crown-i ache.
