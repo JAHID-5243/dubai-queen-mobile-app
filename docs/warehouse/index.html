@@ -102,7 +102,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.7</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.8</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -266,7 +266,7 @@ function lowAt(){var n=Number(SETTINGS.lowStockAt);return isNaN(n)?5:n}
 /* stock unit = ctn; pack theke pcs per ctn (6 roll ctn / 20 pcs 1 pack) */
 function pcsPerCtn(p){var s=String((p&&p.pack)||'').trim().toLowerCase();if(!s)return 0;var m=s.match(/^(\d+)\s*(?:pcs|pc|rolls?|pairs?|bags?|sheets?)\s*\/\s*(?:ctn|carton)\b/);if(m)return parseInt(m[1],10)||0;if(s.indexOf('/')>=0||s.indexOf(';')>=0||s.indexOf(':')>=0)return 0;m=s.match(/^(\d+)\s*(?:pcs|pc|rolls?|pairs?|bags?|sheets?)\b/);if(!m)return 0;var n=parseInt(m[1],10);return n>0?n:0}
 function fmtNum(n){n=Number(n)||0;return String(Math.round(n*1000)/1000)}
-function stockLabel(p,val){var st=Number(val!=null?val:(p&&p.stock))||0;var per=pcsPerCtn(p);return per>1?(fmtNum(st)+' ctn = '+Math.round(st*per)+' pcs'):(fmtNum(st)+' pcs')}
+function stockLabel(p,val){var st=Math.max(0,Number(val!=null?val:(p&&p.stock))||0);var per=pcsPerCtn(p);return per>1?(fmtNum(st)+' ctn = '+Math.round(st*per)+' pcs'):(fmtNum(st)+' pcs')}
 function itemUnit(x,prod){if(x&&x.unit)return x.unit;return pcsPerCtn(prod||x)>1?'ctn':'pcs'}
 function itemCtnQty(x,prod){var q=Number(x&&x.qty)||0;var per=Number(x&&x.pcsPerCtn)||pcsPerCtn(prod||x);return itemUnit(x,prod)=='pcs'&&per>1?q/per:q}
 function audit(action,detail){try{ref('history').push({at:Date.now(),by:(ME&&ME.email)||'',action:action,detail:String(detail||'')})}catch(e){}}
@@ -356,7 +356,7 @@ function listen(){if(_listening)return;_listening=true;
   ref('orders').on('value',function(s){ORDERS=s.val()||{};var e=document.getElementById('ostatus');if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock();autoPrintScan()},function(err){var e=document.getElementById('ostatus');if(e)e.textContent='❌ Order আসে নাই: '+(err&&err.message||err)+' — Refresh চাপো'});
   ref('users').on('value',function(s){USERS=s.val()||{};renderAll()});
   ref('customers').on('value',function(s){CUSTOMERS=s.val()||{};renderAll()});
-  ref('products').on('value',function(s){PRODUCTS=s.val();SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();reconcileAllStock()});
+  ref('products').on('value',function(s){PRODUCTS=s.val();SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();healNegativeStock();reconcileAllStock()});
   ref('settings').on('value',function(s){SETTINGS=s.val()||{};applySettings();renderAll()});
   ref('driverCodes').on('value',function(s){DRIVERCODES=s.val()||{};renderCodes()});
   ref('stockHistory').limitToLast(200).on('value',function(s){STOCKHIST=s.val()||{};renderStockHist()});
@@ -454,16 +454,39 @@ function findProductInput(v){
   return list.filter(function(p){return (p.code&&v.indexOf(p.code.toLowerCase())==0)||p.name.toLowerCase()==v})[0]
       || list.filter(function(p){return (p.name+' '+p.code).toLowerCase().indexOf(v)>=0})[0]||null;
 }
-function applyStockDelta(id,delta,type,invoice,note){
-  /* transaction: একসাথে দুই panel হলেও হিসাব ঠিক থাকবে */
+function applyStockDeltaInfo(id,delta,type,invoice,note){
+  /* transaction: একসাথে দুই panel হলেও হিসাব ঠিক থাকবে; stock কখনো 0-এর নিচে যাবে না */
   var p=productList().filter(function(x){return String(x.id)==String(id)})[0];
+  var applied=delta,beforeVal=null;
   return ref('products/'+id+'/stock').transaction(function(cur){
     var c=(cur==null?(p?p.stock:0):Number(cur)||0);
-    return Math.round(Math.max(0,c+delta)*1e6)/1e6;
+    var nv=Math.round(Math.max(0,c+delta)*1e6)/1e6;
+    applied=Math.round((nv-c)*1e6)/1e6;beforeVal=c;
+    return nv;
   }).then(function(res){
-    var after=res.snapshot.val(),before=after-delta;if(before<0)before=0;
-    stockHist(id,p,type,delta,before,after,invoice,note);
-    return after;
+    var after=Number(res.snapshot.val())||0;
+    stockHist(id,p,type,applied,beforeVal==null?Math.max(0,after-applied):beforeVal,after,invoice,note);
+    return {after:after,applied:applied};
+  });
+}
+function applyStockDelta(id,delta,type,invoice,note){
+  return applyStockDeltaInfo(id,delta,type,invoice,note).then(function(r){return r.after});
+}
+/* পুরনো ভুলে stock minus হয়ে থাকলে 0-তে ঠিক করে দাও (নতুন stock বানানো না) */
+var _healedMinus={};
+function healNegativeStock(){
+  if(!PRODUCTS||!ME)return;
+  Object.keys(PRODUCTS).forEach(function(id){
+    var st=Number(PRODUCTS[id]&&PRODUCTS[id].stock);
+    if(!(st<0)||_healedMinus[id]==st)return;
+    _healedMinus[id]=st;
+    var p=productList().filter(function(x){return String(x.id)==String(id)})[0];
+    ref('products/'+id+'/stock').transaction(function(cur){
+      var c=Number(cur)||0;return c<0?0:c;
+    }).then(function(res){
+      var after=Number(res.snapshot.val())||0;
+      if(after===0)stockHist(id,p,'minus-fix',-st,st,0,'','minus stock 0 করা হলো');
+    }).catch(function(){delete _healedMinus[id]});
   });
 }
 function stockInOut(){
@@ -503,7 +526,7 @@ function renderStock(){
     +(rows.length>100?'<p class="muted">প্রথম 100 (কম stock আগে) — search করো</p>':'');
   renderStockHist();
 }
-var HISTLBL={in:'⬆️ In',out:'⬇️ Out',set:'✏️ Set',order:'🧾 Order', 'cancel-return':'↩️ Cancel return','edit-adjust':'✏️ Edit adjust'};
+var HISTLBL={in:'⬆️ In',out:'⬇️ Out',set:'✏️ Set',order:'🧾 Order', 'cancel-return':'↩️ Cancel return','edit-adjust':'✏️ Edit adjust','delete-return':'🗑️ Delete return','minus-fix':'🩹 Minus stock fix'};
 function renderStockHist(){
   var el=document.getElementById('shist');if(!el)return;
   var ks=Object.keys(STOCKHIST).sort(function(a,b){return (STOCKHIST[b].at||0)-(STOCKHIST[a].at||0)}).slice(0,60);
@@ -512,15 +535,32 @@ function renderStockHist(){
     :'<p class="muted">Stock history নাই</p>';
 }
 /* order -> stock: panel reconcile (order/cancel/edit সব) */
-var _reconBusy={};
+var _reconBusy={},_reconRetryAt={};
+var _purgingDeleted={};
 function reconcileAllStock(){
   if(!PRODUCTS||!ME)return;
-  Object.keys(ORDERS).forEach(function(inv){reconcileOrderStock(inv)});
+  Object.keys(ORDERS).forEach(function(inv){
+    var o=ORDERS[inv];
+    /* app থেকে permanent delete করা cancelled order: আগে stock ফেরত, তারপর panel নিজে order মুছে দেবে */
+    if(o&&o.customerDeleted&&String(o.status||'').toLowerCase()=='cancelled'
+       &&!Object.keys(o.stockDeductedItems||{}).length&&!_reconBusy[inv]&&!_purgingDeleted[inv]){
+      _purgingDeleted[inv]=true;
+      ref('orders/'+inv).remove().then(function(){delete _purgingDeleted[inv]})
+        .catch(function(){delete _purgingDeleted[inv]});
+      return;
+    }
+    reconcileOrderStock(inv);
+  });
 }
 function canonStock(o){var r={};Object.keys(o||{}).sort().forEach(function(k){r[k]=Number(o[k])||0});return JSON.stringify(r)}
 function reconcileOrderStock(inv){
   var o=ORDERS[inv];if(!o||_reconBusy[inv]||!PRODUCTS)return;
+  if(!o.invoice||!Array.isArray(o.items))return; /* অর্ধেক/ভাঙা order node-এ stock হিসাব না */
   var desired=desiredStockItems(o),deducted=o.stockDeductedItems||{};
+  /* stock কম থাকায় যতটুকু কাটা গেছে ততটুকুই final — একই shortfall বারবার চেষ্টা করে loop হবে না;
+     item বদলালে/cancel হলে desired বদলাবে, তখন আবার হিসাব হবে */
+  if(o.stockShortfall&&canonStock(o.stockShortfall)===canonStock(desired))return;
+  if(_reconRetryAt[inv]&&_reconRetryAt[inv].desired===canonStock(desired)&&Date.now()<_reconRetryAt[inv].at)return;
   var diff=stockDiff(deducted,desired);
   if(!Object.keys(diff).length)return;
   /* ordered product server-এ না থাকলে আগে বসাও (stock 100 ctn), তারপর কমাও */
@@ -531,21 +571,47 @@ function reconcileOrderStock(inv){
     if(Object.keys(upd).length){ref('products').update(upd).then(function(){reconcileOrderStock(inv)}).catch(function(){});return}
   }
   _reconBusy[inv]=true;
-  ref('orders/'+inv+'/stockDeductedItems').transaction(function(cur){
-    if(canonStock(cur)!==canonStock(deducted))return;
-    return desired;
+  /* পুরো order node-এ atomic claim: order delete হয়ে গেলে claim নিজে থেকে বাতিল, zombie order তৈরি হবে না */
+  ref('orders/'+inv).transaction(function(cur){
+    if(!cur||!cur.invoice||!Array.isArray(cur.items))return;
+    if(canonStock(cur.stockDeductedItems)!==canonStock(deducted))return;
+    cur.stockDeductedItems=desired;
+    return cur;
   }).then(function(res){
     if(!res.committed){_reconBusy[inv]=false;return}
     var type=String(o.status||'').toLowerCase()=='cancelled'?'cancel-return':(Object.keys(deducted).length?'edit-adjust':'order');
-    var jobs=Object.keys(diff).map(function(id){return applyStockDelta(id,diff[id],type,o.invoice||inv,'')});
-    return Promise.all(jobs).then(function(){
-      return ref('orders/'+inv).update({stockDeducted:Object.keys(desired).length>0,stockAt:Date.now()});
-    }).then(function(){_reconBusy[inv]=false})
-    .catch(function(err){
-      /* stock কমা fail হলে claim ফেরত — পরে আবার চেষ্টা হবে, হিসাব আটকাবে না */
-      _reconBusy[inv]=false;
-      ref('orders/'+inv+'/stockDeductedItems').set(deducted).catch(function(){});
-      var e=document.getElementById('ostatus');if(e)e.textContent='❌ Stock কমে নাই: '+(err&&err.message||err)+' — Refresh চাপো';
+    var ids=Object.keys(diff);
+    var jobs=ids.map(function(id){
+      return applyStockDeltaInfo(id,diff[id],type,o.invoice||inv,'')
+        .then(function(r){return {id:id,ok:true,applied:r.applied}})
+        .catch(function(){return {id:id,ok:false,applied:0}});
+    });
+    return Promise.all(jobs).then(function(results){
+      /* যতটুকু সত্যিই কমেছে/ফিরেছে শুধু ততটুকুই deducted হিসেবে থাকবে:
+         fail হলে শুধু fail-টুকু আবার চেষ্টা হবে, stock 0-তে আটকালে বাড়তি ফেরত যাবে না */
+      var corrected={},changed=false;
+      Object.keys(desired).forEach(function(id){corrected[id]=desired[id]});
+      results.forEach(function(r){
+        var want=diff[r.id];
+        if(!r.ok||r.applied!==want){
+          changed=true;
+          var left=Math.round(((Number(deducted[r.id])||0)-r.applied)*1e6)/1e6;
+          if(left>0)corrected[r.id]=left;else delete corrected[r.id];
+        }
+      });
+      var finish=function(){_reconBusy[inv]=false;if(!changed)reconcileAllStock()};
+      if(changed){
+        _reconRetryAt[inv]={at:Date.now()+30000,desired:canonStock(desired)};
+        var shortfall=results.some(function(r){return r.ok&&r.applied!==diff[r.id]});
+        return ref('orders/'+inv).transaction(function(cur){
+          if(!cur||canonStock(cur.stockDeductedItems)!==canonStock(desired))return;
+          cur.stockDeductedItems=corrected;
+          if(shortfall)cur.stockShortfall=desired;else delete cur.stockShortfall;
+          return cur;
+        }).then(finish).catch(finish);
+      }
+      return ref('orders/'+inv).update({stockDeducted:Object.keys(desired).length>0,stockAt:Date.now(),stockShortfall:null})
+        .then(finish).catch(finish);
     });
   }).catch(function(){_reconBusy[inv]=false});
 }
@@ -564,6 +630,7 @@ function renderOrders(){
   var q=(document.getElementById('oq').value||'').toLowerCase(),f=document.getElementById('ofilter').value;
   var ks=Object.keys(ORDERS).sort(function(a,b){return (ORDERS[b].created||0)-(ORDERS[a].created||0)})
     .filter(function(k){var o=ORDERS[k];return (!f||String(o.status||'new').toLowerCase()==f)
+      &&!o.customerDeleted
       &&(!q||((o.invoice||k)+' '+o.name+' '+o.shop+' '+o.phone).toLowerCase().indexOf(q)>=0)});
   olist.innerHTML=ks.length?orderRows(ks):'<p class="muted">Order নাই</p>';
 }
@@ -585,12 +652,17 @@ function deleteOrderPermanent(inv){
   if(!confirm('⚠️ PERMANENT DELETE?\n'+(o.invoice||inv)+' • '+(o.name||'')+' • '+money(o.total)+' • '+(STATUS[st]||st)+'\nএই order server + panel থেকে চিরদিনের জন্য delete হবে, আর ফিরিয়ে আনা যাবে না।\n'+stockNote))return;
   if(!confirm('শেষ confirm — সত্যিই permanent delete করবে?\n'+(o.invoice||inv)))return;
   _reconBusy[inv]=true;
-  ref('orders/'+inv+'/stockDeductedItems').transaction(function(cur){
-    if(canonStock(cur)!==canonStock(deducted))return;
-    return {};
+  var _returnedIds=[];
+  ref('orders/'+inv).transaction(function(cur){
+    if(!cur||canonStock(cur.stockDeductedItems)!==canonStock(deducted))return;
+    cur.stockDeductedItems={};
+    return cur;
   }).then(function(res){
     if(!res.committed)throw new Error('stock হিসাব বদলে গেছে — Refresh করে আবার চেষ্টা করো');
-    var jobs=Object.keys(returnStock).map(function(id){return applyStockDelta(id,Number(returnStock[id])||0,'delete-return',o.invoice||inv,'permanent delete')});
+    var jobs=Object.keys(returnStock).map(function(id){
+      return applyStockDelta(id,Number(returnStock[id])||0,'delete-return',o.invoice||inv,'permanent delete')
+        .then(function(a){_returnedIds.push(id);return a});
+    });
     return Promise.all(jobs);
   }).then(function(){
     return ref('orders/'+inv).remove();
@@ -604,8 +676,10 @@ function deleteOrderPermanent(inv){
     alert('✅ Order permanent delete হয়েছে\n'+(o.invoice||inv));
   }).catch(function(err){
     _reconBusy[inv]=false;
-    /* delete fail হলে claim ফেরত — reconcile আবার stock হিসাব মিলিয়ে নেবে */
-    ref('orders/'+inv+'/stockDeductedItems').set(deducted).catch(function(){});
+    /* delete fail হলে শুধু যেটুকু ফেরত যায় নাই সেটুকুই claim-এ থাকবে — দ্বিগুণ ফেরত হবে না */
+    var remaining={};
+    Object.keys(deducted).forEach(function(id){if(_returnedIds.indexOf(id)<0)remaining[id]=deducted[id]});
+    ref('orders/'+inv+'/stockDeductedItems').set(remaining).catch(function(){});
     alert('❌ Permanent delete হয় নাই: '+((err&&err.message)||err)+'\nRefresh করে আবার চেষ্টা করো।');
     renderOrders();
   });
