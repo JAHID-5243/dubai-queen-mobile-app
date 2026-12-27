@@ -84,6 +84,8 @@ table.tbl tr:hover td{background:#faf6ff}
 .locbox .locaddr{font-size:16px;line-height:1.5;color:#1d1430;margin:4px 0 10px}
 .locbtn{display:block;text-align:center;background:linear-gradient(135deg,#1b8a3c,#0b5c24);color:#fff!important;text-decoration:none;font-size:20px;font-weight:900;padding:16px 12px;border-radius:12px;margin:8px 0;box-shadow:0 3px 10px #0003}
 .locbox .noloc{color:#b00020;font-weight:800;font-size:16px}
+.locchange-banner{background:#b00020;color:#fff;text-align:center;font-size:24px;font-weight:900;padding:14px;border-radius:12px;margin:0 0 12px;line-height:1.3}
+.locchange-banner small{display:block;font-size:16px;font-weight:800;margin-top:4px}
 .cancel-banner{background:#b00020;color:#fff;text-align:center;font-size:22px;font-weight:900;padding:12px;border-radius:12px;margin:0 0 12px}
 .qrbox{display:none}
 #printOnly{display:none}
@@ -100,7 +102,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.6</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.7</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -551,7 +553,7 @@ function reconcileOrderStock(inv){
 function orderRows(ks){
   return '<table class="tbl"><tr><th>Invoice</th><th>Customer</th><th>Delivery</th><th>Total</th><th>Status</th><th></th></tr>'
   +ks.map(function(k){var o=ORDERS[k],st=o.status||'new';
-    return '<tr><td><b>'+esc(o.invoice||k)+'</b><br><span class="muted">'+tstr(o.created||Date.now())+'</span>'+(o.editedAt?'<br><span class="pill">✏️ Edited</span>':'')+'</td>'
+    return '<tr><td><b>'+esc(o.invoice||k)+'</b><br><span class="muted">'+tstr(o.created||Date.now())+'</span>'+(o.editedAt?'<br><span class="pill">✏️ Edited</span>':'')+(apLocChanged(k)?'<br><span class="pill" style="background:#b00020;color:#fff">📍 LOCATION CHANGED</span>':'')+'</td>'
     +'<td>'+esc(o.name)+'<br><span class="muted">'+esc(o.phone)+(o.shop?' • '+esc(o.shop):'')+'</span></td>'
     +'<td>'+esc(o.deliveryWhen||o.deliveryDate||'')+'</td><td><b>'+money(o.total)+'</b></td>'
     +'<td><select onchange="setOrderStatus(\''+k+'\',this.value)" style="width:auto">'
@@ -611,12 +613,13 @@ function deleteOrderPermanent(inv){
 function viewOrder(inv){
   showPage('orders');
   var o=ORDERS[inv];if(!o)return;
-  odetail.innerHTML=invoiceHTML(o);
+  odetail.innerHTML=invoiceHTML(o,inv);
   odetail.scrollIntoView({behavior:'smooth'});
 }
 function printInvoice(btn){
   var inv=btn.closest('.inv');if(!inv)return;
   document.getElementById('printOnly').innerHTML=inv.outerHTML;
+  if(inv.getAttribute('data-oid'))apMarkPrinted(inv.getAttribute('data-oid'));
   window.print();
 }
 /* ---------- customers ---------- */
@@ -756,7 +759,7 @@ function locationHTML(o){
     +(has?'':'<p class="noloc">⚠️ Customer location pin দেয় নাই — address দিয়ে Maps-এ খুঁজুন</p>')
     +'<a class="locbtn" href="'+esc(mapsURL(o))+'" target="_blank" rel="noopener">📍 Google Maps-এ Location খুলুন</a></div>';
 }
-function invoiceHTML(o){
+function invoiceHTML(o,oid,opts){
   var items=o.items||[],rows='',subEx=0,vatTot=0;var _pm={};try{productList().forEach(function(pr){_pm[String(pr.id)]=pr})}catch(e){}
   items.forEach(function(x,i){
     var line=Number(x.price)*Number(x.qty);
@@ -769,7 +772,9 @@ function invoiceHTML(o){
   });
   var del=Number(o.delivery||0),grand=Number(o.total||0);
   var addr=[o.shop,o.shopRoom?('Shop/Room: '+o.shopRoom):(o.room?('Room: '+o.room):''),o.building?('Building: '+o.building):'',o.address].filter(Boolean).join(', ');
-  return '<div class="inv">'+locationHTML(o)
+  var _locBanner=!!((opts&&opts.banner)||(oid&&apLocChanged(oid)));
+  return '<div class="inv"'+(oid?' data-oid="'+esc(oid)+'"':'')+'>'+locationHTML(o)
+  +(_locBanner?'<div class="locchange-banner">📍 LOCATION CHANGED — USE THIS NEW INVOICE<small>Old invoice invalid / পুরনো invoice বাতিল — driver-কে এই নতুনটাই দাও</small></div>':'')
   +'<div class="top"><div class="logo"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></div><div style="flex:1"><h1>'+esc(DQ_COMPANY.name)+'</h1>'
   +'<div class="co">TRN: '+esc(DQ_COMPANY.trn)+' &nbsp;&nbsp; SHOP NUMBER: '+esc(DQ_COMPANY.shopNumber)+'<br>'
   +'EMAIL: '+esc(DQ_COMPANY.email)+' &nbsp;&nbsp; COMPLAINTS: '+esc(DQ_COMPANY.complaints||'Jahid5243@gmail.com')+'<br>'
@@ -810,7 +815,7 @@ function invoiceHTML(o){
 }
 function search(){var t=q.value.toLowerCase();
   var ks=Object.keys(ORDERS).filter(function(k){var o=ORDERS[k];return ((o.invoice||k)+' '+o.name+' '+o.shop+' '+(o.shopRoom||o.room||'')+' '+(o.items||[]).map(function(x){return (x.code||'')+' '+x.name}).join(' ')).toLowerCase().indexOf(t)>=0});
-  sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k])}).join(''):'পাওয়া যায় নাই'}
+  sres.innerHTML=ks.length?ks.map(function(k){return invoiceHTML(ORDERS[k],k)}).join(''):'পাওয়া যায় নাই'}
 
 /* ---- AI Business Manager + Feedback (admin only page) ---- */
 function feedbackRows(){var rows=[];Object.keys(ORDERS).forEach(function(k){var o=ORDERS[k]||{};
@@ -852,7 +857,7 @@ function bmAsk(){var inp=document.getElementById('bmq');var q=inp.value.trim();i
  box.innerHTML+='<div class="card" style="background:#f1eafd"><b>আপনি:</b> '+esc(q)+'</div>'
   +'<div class="card"><b>🤖 Business Manager:</b><br>'+esc(bmAnswer(q)).replace(/\n/g,'<br>')+'</div>';
  box.scrollTop=box.scrollHeight}
-/* ---------- v6.4 automatic invoice print (Warehouse panel only) ----------
+/* ---------- v6.7 automatic invoice print + location-changed reprint ----------
    Customer order -> invoice auto print. True silent print needs Chrome
    --kiosk-printing (DubaiQueen-AutoPrint.bat launcher). In normal Chrome
    window.print() shows the print dialog instead (manual fallback).
@@ -862,34 +867,63 @@ function bmAsk(){var inp=document.getElementById('bmq');var q=inp.value.trim();i
    - Firebase transaction claim orders/<id>/autoPrintClaim stops a second
      panel printing the same order. Claim error -> missed list, no print.
    - Edited / cancelled / >12h old / auto-print OFF -> never auto print;
-     edited/old/off orders go to the missed list for manual printing. */
-var AP_KEYS={on:'dq_autoprint_on',seen:'dq_autoprint_seen',base:'dq_autoprint_baseline',missed:'dq_autoprint_missed'};
+     edited/old/off orders go to the missed list for manual printing.
+   v6.7 LOCATION CHANGED rule (Jahid approved):
+   - Panel remembers each order's last location (localStorage).
+   - Previously-seen order whose location changes (not cancelled/delivered):
+     red LOCATION CHANGED in list + invoice view, and ONE auto reprint of
+     the new invoice with a big printed banner. Dedup per change
+     (id + hash of new location + editedAt) locally AND via Firebase claim
+     orders/<id>/autoPrintLocClaims/<changeKey>, so refresh / rescan / a
+     second panel never reprints the same change; a later second change
+     reprints once again. Toggle OFF or claim failure -> Missed print entry
+     labelled LOCATION CHANGED for manual printing (banner included).
+   - Banner flag persists panel-side after a location change, so any later
+     manual reprint still warns the driver may hold the old paper. The
+     first-ever print of an order never shows the banner, unless the order
+     first arrives already edited (prior print unknown: one banner print
+     from Missed is safer than two prints). */
+var AP_KEYS={on:'dq_autoprint_on',seen:'dq_autoprint_seen',base:'dq_autoprint_baseline',missed:'dq_autoprint_missed',loc:'dq_autoprint_loc',locChanged:'dq_autoprint_locchanged',locSeen:'dq_autoprint_locseen',printed:'dq_autoprint_printed'};
 var _apQueue=[],_apBusy=false,_apLastPrinted=null;
 function apLoad(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function apSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function apIsOn(){return apLoad(AP_KEYS.on,true)!==false}
 function apSeen(){return apLoad(AP_KEYS.seen,{})}
 function apMarkSeen(id){var s=apSeen();s[id]=1;apSave(AP_KEYS.seen,s)}
-function apMissed(){return apLoad(AP_KEYS.missed,[])}
-function apAddMissed(id){var m=apMissed();if(m.indexOf(id)<0){m.push(id);apSave(AP_KEYS.missed,m)}apRenderStatus()}
-function apRemoveMissed(id){apSave(AP_KEYS.missed,apMissed().filter(function(x){return x!==id}));apRenderStatus()}
+function apLocChanged(id){return !!(id&&apLoad(AP_KEYS.locChanged,{})[id])}
+function apSetLocChanged(id,changeKey){var m=apLoad(AP_KEYS.locChanged,{});m[id]={at:Date.now(),changeKey:changeKey||''};apSave(AP_KEYS.locChanged,m)}
+function apMarkPrinted(id){var m=apLoad(AP_KEYS.printed,{});m[id]=1;apSave(AP_KEYS.printed,m)}
+function apHash(str){var h=5381,i;str=String(str);for(i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))>>>0}return h.toString(16)}
+function apChangeKey(id,o){return apHash(id+'|'+String((o&&o.location)||'').trim()+'|'+((o&&o.editedAt)||''))}
+/* Missed entries: {id,reason,changeKey}; old plain-string entries still read. */
+function apMissed(){return apLoad(AP_KEYS.missed,[]).map(function(e){return typeof e==='string'?{id:e,reason:'',changeKey:''}:e})}
+function apAddMissed(id,reason,changeKey){
+  var m=apMissed(),found=false;
+  m.forEach(function(e){if(e.id===id&&(e.changeKey||'')===(changeKey||'')){found=true;if(reason)e.reason=reason}});
+  if(!found)m.push({id:id,reason:reason||'',changeKey:changeKey||''});
+  apSave(AP_KEYS.missed,m);apRenderStatus();
+}
+function apRemoveMissed(id){apSave(AP_KEYS.missed,apMissed().filter(function(e){return e.id!==id}));apRenderStatus()}
 function apEl(id){return document.getElementById(id)}
 function apRenderStatus(){
   var t=apEl('autoprintToggle');if(t)t.checked=apIsOn();
   var st=apEl('autoprintStatus');
-  if(st)st.textContent=apIsOn()?'✅ Auto Print ON — নতুন order এলেই invoice print হবে (panel খোলা + printer on রাখুন)':'⏸️ Auto Print OFF — নতুন order print হবে না, missed list-এ থাকবে';
+  if(st)st.textContent=apIsOn()?'✅ Auto Print ON — নতুন order এলেই invoice print হবে, location বদলালে নতুন invoice আবার print হবে (panel খোলা + printer on রাখুন)':'⏸️ Auto Print OFF — নতুন order / location change print হবে না, missed list-এ থাকবে';
   var box=apEl('autoprintMissed');if(!box)return;
-  var m=apMissed().filter(function(id){return ORDERS[id]&&String(ORDERS[id].status||'').toLowerCase()!=='cancelled'});
+  var m=apMissed().filter(function(e){return ORDERS[e.id]&&String(ORDERS[e.id].status||'').toLowerCase()!=='cancelled'});
   var html='';
   if(_apLastPrinted&&ORDERS[_apLastPrinted])html+='<p class="muted">🖨️ শেষ auto print: <b>'+esc(ORDERS[_apLastPrinted].invoice||_apLastPrinted)+'</b> — কাগজ আটকে গেলে <button class="btn sm grey" onclick="apManualPrint(\''+_apLastPrinted+'\')">আবার Print</button></p>';
-  if(m.length)html+='<p><b>⚠️ Missed print ('+m.length+') — এগুলো auto print হয় নাই:</b></p>'+m.map(function(id){
-    var o=ORDERS[id];return '<p>'+esc(o.invoice||id)+' • '+esc(o.name||'')+' • '+money(o.total)+' <button class="btn sm" onclick="apManualPrint(\''+id+'\')">🖨 Print</button> <button class="btn sm grey" onclick="apRemoveMissed(\''+id+'\')">বাদ দাও</button></p>'}).join('');
+  if(m.length)html+='<p><b>⚠️ Missed print ('+m.length+') — এগুলো auto print হয় নাই:</b></p>'+m.map(function(e){
+    var o=ORDERS[e.id];
+    var label=e.reason==='location-changed'?' <span class="pill" style="background:#b00020;color:#fff">📍 LOCATION CHANGED</span>':'';
+    return '<p>'+esc(o.invoice||e.id)+' • '+esc(o.name||'')+' • '+money(o.total)+label+' <button class="btn sm" onclick="apManualPrint(\''+e.id+'\')">🖨 Print</button> <button class="btn sm grey" onclick="apRemoveMissed(\''+e.id+'\')">বাদ দাও</button></p>'}).join('');
   box.innerHTML=html;
 }
 function apManualPrint(id){
   var o=ORDERS[id];if(!o)return;
   apRemoveMissed(id);
-  document.getElementById('printOnly').innerHTML=invoiceHTML(o);
+  apMarkPrinted(id);
+  document.getElementById('printOnly').innerHTML=invoiceHTML(o,id);
   window.print();
 }
 function autoPrintToggle(on){
@@ -909,46 +943,89 @@ function apDecide(o,now,on){
   if(o&&o.created&&(now-Number(o.created))>12*60*60*1000)return 'missed';
   return 'print';
 }
+/* Decide a location change on a previously-seen order. Pure, unit-tested.
+   prevLoc undefined = never recorded (baseline/migration): never reprint. */
+function apLocDecide(prevLoc,newLoc,status,on,alreadyHandled){
+  if(prevLoc===undefined||prevLoc===null)return 'baseline';
+  var loc=String(newLoc||'').trim();
+  if(!loc||loc===String(prevLoc).trim())return 'none';
+  var st=String(status||'new').toLowerCase();
+  if(st==='cancelled'||st==='delivered'||st==='completed')return 'skip';
+  if(alreadyHandled)return 'none';
+  return on?'reprint':'missed';
+}
 function autoPrintScan(){
   try{
     var ids=Object.keys(ORDERS||{});
+    var locs=apLoad(AP_KEYS.loc,{});
     if(!apLoad(AP_KEYS.base,0)){ /* first load ever: baseline, print nothing */
-      ids.forEach(function(id){apMarkSeen(id)});
+      ids.forEach(function(id){apMarkSeen(id);locs[id]=String((ORDERS[id]&&ORDERS[id].location)||'').trim()});
+      apSave(AP_KEYS.loc,locs);
       apSave(AP_KEYS.base,1);apRenderStatus();return;
     }
-    var seen=apSeen(),now=Date.now(),on=apIsOn();
+    var seen=apSeen(),now=Date.now(),on=apIsOn(),locSeen=apLoad(AP_KEYS.locSeen,{}),changed=false;
     ids.sort(function(a,b){return (ORDERS[a].created||0)-(ORDERS[b].created||0)});
     ids.forEach(function(id){
-      if(seen[id])return;
-      apMarkSeen(id); /* mark BEFORE any print attempt: never twice */
-      var d=apDecide(ORDERS[id],now,on);
-      if(d==='print'){_apQueue.push(id);apProcessQueue()}
-      else if(d==='missed')apAddMissed(id);
+      var o=ORDERS[id]||{},loc=String(o.location||'').trim();
+      if(!seen[id]){
+        apMarkSeen(id);seen[id]=1; /* mark BEFORE any print attempt: never twice */
+        locs[id]=loc;
+        var d=apDecide(o,now,on);
+        if(d==='print'){_apQueue.push({id:id,kind:'first'});apProcessQueue()}
+        else if(d==='missed'){
+          /* Arrived already edited: a prior print is unknown, so its one
+             manual print carries the LOCATION CHANGED banner (safer). */
+          if(o.editedAt&&loc){apSetLocChanged(id,apChangeKey(id,o));changed=true;apAddMissed(id,'location-changed',apChangeKey(id,o))}
+          else apAddMissed(id);
+        }
+        return;
+      }
+      /* previously-seen order: watch for a delivery-location change */
+      var prev=Object.prototype.hasOwnProperty.call(locs,id)?locs[id]:undefined;
+      var ck=apChangeKey(id,o);
+      var handled=!!(locSeen[id]&&locSeen[id][ck]);
+      var ld=apLocDecide(prev,loc,o.status,on,handled);
+      locs[id]=loc; /* record BEFORE any print attempt: rescan never repeats */
+      if(ld==='reprint'||ld==='missed'){
+        locSeen[id]=locSeen[id]||{};locSeen[id][ck]=1;apSave(AP_KEYS.locSeen,locSeen);
+        apSetLocChanged(id,ck);changed=true;
+        if(ld==='reprint'){_apQueue.push({id:id,kind:'locchange',changeKey:ck});apProcessQueue()}
+        else apAddMissed(id,'location-changed',ck);
+      }
     });
+    apSave(AP_KEYS.loc,locs);
+    if(changed&&typeof renderOrders==='function'){try{renderOrders()}catch(e){}}
     apRenderStatus();
   }catch(e){/* auto print must never break the panel */}
 }
 function apProcessQueue(){
   if(_apBusy||!_apQueue.length)return;
   _apBusy=true;
-  var id=_apQueue.shift(),o=ORDERS[id];
+  var job=_apQueue.shift(),id=job.id,o=ORDERS[id];
   var done=function(){_apBusy=false;apRenderStatus();setTimeout(apProcessQueue,400)};
   if(!o||String(o.status||'').toLowerCase()==='cancelled'){done();return}
+  var claimPath=job.kind==='locchange'?('orders/'+id+'/autoPrintLocClaims/'+job.changeKey):('orders/'+id+'/autoPrintClaim');
   var claim;
-  try{claim=ref('orders/'+id+'/autoPrintClaim').transaction(function(cur){
+  try{claim=ref(claimPath).transaction(function(cur){
     if(cur)return; /* another panel already claimed: abort */
     return {at:Date.now(),by:(ME&&ME.email)||'warehouse'};
-  })}catch(e){apAddMissed(id);done();return}
+  })}catch(e){apAddMissed(id,job.kind==='locchange'?'location-changed':'',job.changeKey||'');done();return}
   claim.then(function(res){
-    if(!res||!res.committed){done();return} /* other panel prints it */
+    if(!res||!res.committed){
+      /* Another panel claimed it. For a location change keep a labelled
+         missed entry as a safety net in case that panel died before
+         printing; warehouse checks before manual printing it. */
+      if(job.kind==='locchange')apAddMissed(id,'location-changed',job.changeKey);
+      done();return;
+    }
     _apLastPrinted=id;
-    document.getElementById('printOnly').innerHTML=invoiceHTML(ORDERS[id]||o);
+    apMarkPrinted(id);
+    document.getElementById('printOnly').innerHTML=invoiceHTML(ORDERS[id]||o,id,{banner:job.kind==='locchange'});
     setTimeout(function(){ /* let print-only QR render/load first */
-      try{window.print()}catch(e){apAddMissed(id)}
+      try{window.print()}catch(e){apAddMissed(id,job.kind==='locchange'?'location-changed':'',job.changeKey||'')}
       setTimeout(done,1200);
     },700);
-  }).catch(function(){apAddMissed(id);done()});
+  }).catch(function(){apAddMissed(id,job.kind==='locchange'?'location-changed':'',job.changeKey||'');done()});
 }
-
 </script><div id="photomodal" onclick="closePhoto()"><div class="box" onclick="event.stopPropagation()"><img id="photoimg" alt="Product photo"><div class="cap" id="photocap"></div><button class="btn" onclick="closePhoto()">✕ Close</button></div></div>
 </body></html>
