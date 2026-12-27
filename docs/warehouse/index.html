@@ -102,7 +102,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v7.2</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v7.4</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -199,7 +199,7 @@ table.tbl tr:hover td{background:#faf6ff}
 <div class="card"><h2>➕ Add Customer</h2>
 <div class="grid2"><div><label>Name *</label><input id="cf_name"></div><div><label>Mobile *</label><input id="cf_phone"></div></div>
 <div class="grid2"><div><label>Email</label><input id="cf_email" type="email"></div><div><label>Shop name</label><input id="cf_shop"></div></div>
-<div class="grid3"><div><label>Type</label><select id="cf_type"><option>Individual</option><option>Salon / Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
+<div class="grid3"><div><label>Type</label><select id="cf_type"><option>Individual</option><option>Salon</option><option>Spa</option><option>Trading</option><option>Freelancer</option><option>Staff</option></select></div>
 <div><label>TRN</label><input id="cf_trn"></div><div><label>Licence no.</label><input id="cf_lic"></div></div>
 <label>Address</label><input id="cf_addr">
 <button class="btn gold" onclick="addCustomer()">💾 Add Customer</button><span id="cf_msg" class="muted"></span></div>
@@ -321,7 +321,8 @@ function dashStats(orders,products,users,customers,now,installs){
   Object.keys(orders||{}).forEach(function(k){var o=orders[k]||{};
     if(o.status=='cancelled')canc++;
     if(dstr(o.created)==today){tOrd++;if(o.status!='cancelled')tSales+=Number(o.total)||0}});
-  Object.keys(users||{}).forEach(function(k){if((users[k]||{}).status=='pending')pend++});
+  Object.keys(users||{}).forEach(function(k){var u=users[k]||{};if(u.status=='pending'||u.typeStatus=='pending')pend++});
+  Object.keys(customers||{}).forEach(function(k){var u=customers[k]||{};if(u.status=='pending'||u.typeStatus=='pending')pend++});
   return{todayOrders:tOrd,todaySales:tSales,cancelled:canc,pending:pend,
     totalOrders:Object.keys(orders||{}).length,
     products:(products||[]).length,
@@ -903,8 +904,8 @@ function viewArchive(key){
 /* ---------- customers ---------- */
 function customerRows(){
   var rows=[];
-  Object.keys(USERS).forEach(function(k){var u=USERS[k]||{};rows.push({key:k,src:'users',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',building:u.building||'',shopRoom:u.shopRoom||'',address:u.address||'',location:u.location||'',type:u.type,status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created,updatedAt:u.updatedAt})});
-  Object.keys(CUSTOMERS).forEach(function(k){var u=CUSTOMERS[k]||{};rows.push({key:k,src:'customers',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',building:u.building||'',shopRoom:u.shopRoom||'',address:u.address||'',location:u.location||'',type:u.type,status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created,updatedAt:u.updatedAt})});
+  Object.keys(USERS).forEach(function(k){var u=USERS[k]||{};rows.push({key:k,src:'users',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',building:u.building||'',shopRoom:u.shopRoom||'',address:u.address||'',location:u.location||'',type:u.type,requestedType:u.requestedType||'',typeStatus:u.typeStatus||'',status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created,updatedAt:u.updatedAt})});
+  Object.keys(CUSTOMERS).forEach(function(k){var u=CUSTOMERS[k]||{};rows.push({key:k,src:'customers',name:u.name,email:u.email,phone:u.phone,shop:u.shop||'',building:u.building||'',shopRoom:u.shopRoom||'',address:u.address||'',location:u.location||'',type:u.type,requestedType:u.requestedType||'',typeStatus:u.typeStatus||'',status:u.status||'approved',trn:u.trn,licence:u.licence,created:u.created,updatedAt:u.updatedAt})});
   return rows.sort(function(a,b){return (b.created||0)-(a.created||0)});
 }
 /* ---------- v7.2 customer profile details ---------- */
@@ -952,10 +953,11 @@ function customerDetailHTML(u,orders){
   +row('Mobile / WhatsApp',dash(u.phone))
   +row('Email',dash(u.email))
   +row('Shop name',dash(u.shop))
-  +row('Account type',dash(u.type))
+  +row('Account type (এখনকার)',dash(u.type))
+  +(u.typeStatus=='pending'&&u.requestedType?row('চাওয়া type (approval pending)','⏳ '+esc(u.type||'—')+' → '+esc(u.requestedType)):'')
   +row('Trade Licence',dash(u.licence))
   +row('TRN',dash(u.trn))
-  +row('Status',u.status=='pending'?'⏳ Pending':(u.status=='rejected'?'❌ Rejected':'✅ Approved'))
+  +row('Status',(u.typeStatus=='pending'&&u.requestedType)?'⏳ Type approval pending':(u.status=='pending'?'⏳ Pending':(u.status=='rejected'?'❌ Rejected':'✅ Approved')))
   +row('Account তৈরি',u.created?esc(tstr(u.created)):'—')
   +row('Building',dash(u.building))
   +row('Shop / Room',dash(u.shopRoom))
@@ -963,6 +965,7 @@ function customerDetailHTML(u,orders){
   +row('Delivery location',locHTML)
   +row('শেষ Order',lo?esc(lo.invoice||'—')+' • '+esc(tstr(lo.created||Date.now()))+' • '+esc(money(lo.total))+' • '+esc(STATUS[lo.status]||lo.status||''):'—')
   +'</table>'
+  +((u.status=='pending'||u.typeStatus=='pending')?'<button class="btn sm green" onclick="approveCustomer(\''+u.src+'\',\''+u.key+'\')">✅ Approve</button> <button class="btn sm red" onclick="rejectCustomer(\''+u.src+'\',\''+u.key+'\')">❌ Reject</button> ':'')
   +'<button class="btn sm" onclick="editCustomer(\''+u.src+'\',\''+u.key+'\')">✏️ Edit</button> '
   +'<button class="btn sm" onclick="document.getElementById(\'custdetail\').innerHTML=\'\'">বন্ধ করো</button></div>'}
 function showCustomerDetail(src,key){
@@ -980,15 +983,46 @@ function renderCustomers(){
      +'<div class="stat"><div class="num">'+(Object.keys(USERS||{}).length+Object.keys(CUSTOMERS||{}).length)+'</div><div class="lbl">👥 Customer Account (মোট)</div></div></div>'
      +warns.map(function(w){return '<div class="alert warn">'+esc(w)+'</div>'}).join('')}
   var q=(document.getElementById('cq').value||'').toLowerCase();
-  var rows=customerRows().filter(function(u){return !q||((u.name||'')+' '+(u.phone||'')+' '+(u.shop||'')+' '+(u.type||'')+' '+(u.email||'')+' '+(u.building||'')+' '+(u.shopRoom||'')+' '+(u.address||'')).toLowerCase().indexOf(q)>=0});
+  var rows=customerRows().filter(function(u){return !q||((u.name||'')+' '+(u.phone||'')+' '+(u.shop||'')+' '+(u.type||'')+' '+(u.requestedType||'')+' '+(u.email||'')+' '+(u.building||'')+' '+(u.shopRoom||'')+' '+(u.address||'')).toLowerCase().indexOf(q)>=0});
   clist.innerHTML=rows.length?'<table class="tbl"><tr><th>Name</th><th>Mobile / Email</th><th>Shop</th><th>Type</th><th>Licence / TRN</th><th>Status</th><th></th></tr>'
-    +rows.map(function(u){return '<tr><td><b>'+dash(u.name)+'</b>'+(u.src=='customers'?'<br><span class="muted">panel থেকে যোগ</span>':'')+'</td><td>'+dash(u.phone)+'<br><span class="muted">'+dash(u.email)+'</span></td><td>'+dash(u.shop)+'</td><td>'+dash(u.type)+'</td><td>'+dash(u.licence)+(u.trn?'<br>TRN: '+esc(u.trn):'')+'</td>'
-      +'<td><span class="pill '+(u.status=='pending'?'pending':'approved')+'">'+(u.status=='pending'?'⏳ Pending':'✅ Approved')+'</span></td>'
-      +'<td><button class="btn sm gold" onclick="showCustomerDetail(\''+u.src+'\',\''+u.key+'\')">👁️ Details</button><button class="btn sm" onclick="editCustomer(\''+u.src+'\',\''+u.key+'\')">✏️ Edit</button>'+(u.status=='pending'?'<button class="btn sm green" onclick="approveCustomer(\''+u.src+'\',\''+u.key+'\')">✅ Approve</button><button class="btn sm red" onclick="rejectCustomer(\''+u.src+'\',\''+u.key+'\')">❌ Reject</button>':'')+'</td></tr>'}).join('')+'</table>'
+    +rows.map(function(u){return '<tr><td><b>'+dash(u.name)+'</b>'+(u.src=='customers'?'<br><span class="muted">panel থেকে যোগ</span>':'')+'</td><td>'+dash(u.phone)+'<br><span class="muted">'+dash(u.email)+'</span></td><td>'+dash(u.shop)+'</td><td>'+dash(u.type)+((u.typeStatus=='pending'&&u.requestedType)?'<br><span class="pill pending">⏳ '+esc(u.type||'—')+' → '+esc(u.requestedType)+' Pending</span>':'')+'</td><td>'+dash(u.licence)+(u.trn?'<br>TRN: '+esc(u.trn):'')+'</td>'
+      +'<td><span class="pill '+((u.status=='pending'||u.typeStatus=='pending')?'pending':'approved')+'">'+(u.typeStatus=='pending'?'⏳ Type Pending':(u.status=='pending'?'⏳ Pending':'✅ Approved'))+'</span></td>'
+      +'<td><button class="btn sm gold" onclick="showCustomerDetail(\''+u.src+'\',\''+u.key+'\')">👁️ Details</button><button class="btn sm" onclick="editCustomer(\''+u.src+'\',\''+u.key+'\')">✏️ Edit</button>'+((u.status=='pending'||u.typeStatus=='pending')?'<button class="btn sm green" onclick="approveCustomer(\''+u.src+'\',\''+u.key+'\')">✅ Approve</button><button class="btn sm red" onclick="rejectCustomer(\''+u.src+'\',\''+u.key+'\')">❌ Reject</button>':'')+'</td></tr>'}).join('')+'</table>'
     :'<p class="muted">'+((_usersWarn||_customersWarn)?'⚠️ Customer list পড়া যাচ্ছে না — উপরের warning দেখো।':'Customer নাই — এখনো কেউ app-এ account খোলেনি, বা account খুললেও profile server-এ আসেনি (customer-কে VPN বন্ধ করে app আবার খুলতে বলো)।')+'</p>';
 }
-function approveCustomer(src,key){ref(src+'/'+key+'/status').set('approved').then(function(){audit('approve-customer',src+'/'+key)}).catch(function(e){alert('❌ '+e.message)})}
-function rejectCustomer(src,key){if(!confirm('এই customer reject করবে?'))return;ref(src+'/'+key+'/status').set('rejected').then(function(){audit('reject-customer',src+'/'+key)}).catch(function(e){alert('❌ '+e.message)})}
+/* ---------- v7.4 account type change approval ---------- */
+function customerApprovePatch(u){
+ u=u||{};
+ if(u.typeStatus=='pending'&&u.requestedType)
+  return{type:u.requestedType,requestedType:'',typeStatus:'approved',status:'approved',updatedAt:Date.now()};
+ return{status:'approved',updatedAt:Date.now()}}
+function customerRejectPatch(u){
+ u=u||{};
+ if(u.typeStatus=='pending'&&u.requestedType&&u.status!='pending')
+  /* type-change reject only: keep old effective type + approved account */
+  return{requestedType:'',typeStatus:'approved',updatedAt:Date.now()};
+ if(u.typeStatus=='pending'&&u.requestedType)
+  return{requestedType:'',typeStatus:'approved',status:'rejected',updatedAt:Date.now()};
+ return{status:'rejected',updatedAt:Date.now()}}
+function findCustomerRow(src,key){var found=null;
+ customerRows().forEach(function(r){if(r.src===src&&r.key===key)found=r});return found}
+function approveCustomer(src,key){
+ var u=findCustomerRow(src,key),patch=customerApprovePatch(u);
+ ref(src+'/'+key).update(patch).then(function(){
+  audit('approve-customer',src+'/'+key+(patch.type?' type->'+patch.type:''));
+  var d=document.getElementById('custdetail');if(d)d.innerHTML='';
+ }).catch(function(e){alert('❌ '+e.message)})}
+function rejectCustomer(src,key){
+ var u=findCustomerRow(src,key);
+ var msg=(u&&u.typeStatus=='pending'&&u.requestedType&&u.status!='pending')
+  ?'Type change reject করবে? Customer আগের type ('+(u.type||'')+')-এই থাকবে।'
+  :'এই customer reject করবে?';
+ if(!confirm(msg))return;
+ var patch=customerRejectPatch(u);
+ ref(src+'/'+key).update(patch).then(function(){
+  audit('reject-customer',src+'/'+key);
+  var d=document.getElementById('custdetail');if(d)d.innerHTML='';
+ }).catch(function(e){alert('❌ '+e.message)})}
 function addCustomer(){
   var name=cf_name.value.trim(),phone=cf_phone.value.trim();
   if(!name||!phone){cf_msg.textContent='❌ Name + Mobile লাগবে';return}
@@ -1188,8 +1222,8 @@ function bmAnswer(q){var low=String(q||'').toLowerCase();
    +lowList.slice(0,10).map(function(p){return '• '+(p.code||'-')+' '+p.name+' — '+stockLabel(p)}).join('\n'))
    :'✅ Low stock নাই।'}
  if(/pending|approval|অনুমোদন/.test(low)){
-  var names=Object.keys(USERS).filter(function(k){return (USERS[k]||{}).status=='pending'})
-   .map(function(k){var u=USERS[k];return '• '+(u.name||'')+' '+(u.type||'')+' '+(u.phone||'')});
+  var names=Object.keys(USERS).filter(function(k){var u=USERS[k]||{};return u.status=='pending'||u.typeStatus=='pending'})
+   .map(function(k){var u=USERS[k];return '• '+(u.name||'')+' '+(u.type||'')+((u.typeStatus=='pending'&&u.requestedType)?' → '+u.requestedType+' (type approval)':'')+' '+(u.phone||'')});
   return st.pending?('⏳ Pending approval '+st.pending+' জন:\n'+names.join('\n')):'✅ Pending approval নাই।'}
  if(/feedback|মতামত|rating/.test(low)){
   return fb.length?('⭐ Feedback '+fb.length+'টা, গড় '+avg.toFixed(2)+' star।\n'
