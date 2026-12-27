@@ -102,7 +102,7 @@ table.tbl tr:hover td{background:#faf6ff}
   .qrlabel{font-weight:900;color:#6a1bb0;font-size:13px;margin-top:4px;line-height:1.25}
 }
 </style></head><body>
-<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.8</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
+<header id="topbar"><span class="crown"><svg viewBox="0 0 100 72" width="44" height="32" aria-label="Dubai Queen crown" role="img"><path d="M8 58 L14 22 L34 42 L50 12 L66 42 L86 22 L92 58 Z" fill="#f2b93b" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M50 12 L66 42 L92 58 L50 58 Z" fill="#e09a1f" opacity=".55"/><circle cx="14" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="50" cy="10" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="86" cy="18" r="7" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><rect x="8" y="58" width="84" height="10" rx="5" fill="#ffd95e" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="50" cy="63" r="3.5" fill="#6a1bb0"/><circle cx="70" cy="63" r="3.5" fill="#6a1bb0"/><path d="M50 38 l6 6 -6 6 -6 -6 Z" fill="#7c3aed"/><path d="M29 44 l5 5 -5 5 -5 -5 Z" fill="#c2185b"/><path d="M71 44 l5 5 -5 5 -5 -5 Z" fill="#00897b"/></svg></span><div><h1><span class="brandname">Dubai Queen</span> Admin Panel</h1><p>Warehouse / GM — একই panel দুইজনেই (same copy) • শুধু admin login-এ খুলবে • v6.9</p></div><div class="sp"></div><span id="who" style="font-weight:800;color:#ffe9a8"></span><button class="btn gold sm" id="logoutbtn" style="display:none" onclick="logout()">Logout</button></header>
 
 <div id="loginwrap"><div class="card"><h2>🔐 Admin Login</h2>
 <input id="em" type="email" placeholder="Warehouse/GM admin email">
@@ -156,7 +156,7 @@ table.tbl tr:hover td{background:#faf6ff}
 </section>
 
 <section class="page" id="page-stock">
-<div id="stockalert"></div>
+<div id="stockalert"></div><div id="orphanNoticeStock"></div>
 <div class="card"><h2>📦 Stock In / Out</h2>
 <label>Product (name/code লিখে বেছে নাও)</label><input id="sf_prod" list="prodlist" placeholder="Product name or code"><datalist id="prodlist"></datalist>
 <div class="grid3"><div><label>Type</label><select id="sf_type"><option value="in">⬆️ Stock In (যোগ)</option><option value="out">⬇️ Stock Out (বাদ)</option></select></div>
@@ -171,6 +171,7 @@ table.tbl tr:hover td{background:#faf6ff}
 </section>
 
 <section class="page" id="page-orders">
+<div id="orphanNoticeOrders"></div>
 <div class="card"><h2>🧾 Orders</h2>
 <div style="border:2px solid #6a1bb0;border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#faf6ff">
 <label style="font-size:17px;display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="autoprintToggle" checked onchange="autoPrintToggle(this.checked)" style="width:22px;height:22px"> 🖨️ Automatic Invoice Print (নতুন order এলেই print)</label>
@@ -353,15 +354,15 @@ firebase.auth().onAuthStateChanged(function(u){
 });
 var _listening=false;
 function listen(){if(_listening)return;_listening=true;
-  ref('orders').on('value',function(s){ORDERS=s.val()||{};var e=document.getElementById('ostatus');if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock();autoPrintScan()},function(err){var e=document.getElementById('ostatus');if(e)e.textContent='❌ Order আসে নাই: '+(err&&err.message||err)+' — Refresh চাপো'});
+  ref('orders').on('value',function(s){ORDERS=s.val()||{};_ordersLoaded=true;var e=document.getElementById('ostatus');if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock();healOrphanStock();autoPrintScan()},function(err){var e=document.getElementById('ostatus');if(e)e.textContent='❌ Order আসে নাই: '+(err&&err.message||err)+' — Refresh চাপো'});
   ref('users').on('value',function(s){USERS=s.val()||{};renderAll()});
   ref('customers').on('value',function(s){CUSTOMERS=s.val()||{};renderAll()});
-  ref('products').on('value',function(s){PRODUCTS=s.val();SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();healNegativeStock();reconcileAllStock()});
+  ref('products').on('value',function(s){PRODUCTS=s.val();_productsLoaded=true;SEEDED=!!(PRODUCTS&&Object.keys(PRODUCTS).length>=SEED.length);renderAll();healNegativeStock();reconcileAllStock();healOrphanStock()});
   ref('settings').on('value',function(s){SETTINGS=s.val()||{};applySettings();renderAll()});
   ref('driverCodes').on('value',function(s){DRIVERCODES=s.val()||{};renderCodes()});
-  ref('stockHistory').limitToLast(200).on('value',function(s){STOCKHIST=s.val()||{};renderStockHist()});
+  ref('stockHistory').limitToLast(1000).on('value',function(s){STOCKHIST=s.val()||{};_histLoaded=true;renderStockHist();healOrphanStock()});
 }
-function refreshOrders(){var e=document.getElementById('ostatus');if(e)e.textContent='⏳ Refresh হচ্ছে…';try{ref('orders').off()}catch(x){}ref('orders').on('value',function(s){ORDERS=s.val()||{};renderAll();reconcileAllStock();autoPrintScan()},function(err){if(e)e.textContent='❌ '+(err&&err.message||err)});ref('orders').once('value').then(function(s){ORDERS=s.val()||{};if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock();autoPrintScan()}).catch(function(err){if(e)e.textContent='❌ '+(err&&err.message||err)})}
+function refreshOrders(){var e=document.getElementById('ostatus');if(e)e.textContent='⏳ Refresh হচ্ছে…';try{ref('orders').off()}catch(x){}ref('orders').on('value',function(s){ORDERS=s.val()||{};_ordersLoaded=true;renderAll();reconcileAllStock();healOrphanStock();autoPrintScan()},function(err){if(e)e.textContent='❌ '+(err&&err.message||err)});ref('orders').once('value').then(function(s){ORDERS=s.val()||{};if(e)e.textContent='✅ '+Object.keys(ORDERS).length+' order • '+new Date().toLocaleTimeString();renderAll();reconcileAllStock();autoPrintScan()}).catch(function(err){if(e)e.textContent='❌ '+(err&&err.message||err)})}
 function showPage(p){
   document.querySelectorAll('#sidebar button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')==p)});
   document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id=='page-'+p)});
@@ -526,13 +527,104 @@ function renderStock(){
     +(rows.length>100?'<p class="muted">প্রথম 100 (কম stock আগে) — search করো</p>':'');
   renderStockHist();
 }
-var HISTLBL={in:'⬆️ In',out:'⬇️ Out',set:'✏️ Set',order:'🧾 Order', 'cancel-return':'↩️ Cancel return','edit-adjust':'✏️ Edit adjust','delete-return':'🗑️ Delete return','minus-fix':'🩹 Minus stock fix'};
+var HISTLBL={in:'⬆️ In',out:'⬇️ Out',set:'✏️ Set',order:'🧾 Order', 'cancel-return':'↩️ Cancel return','edit-adjust':'✏️ Edit adjust','delete-return':'🗑️ Delete return','minus-fix':'🩹 Minus stock fix','orphan-return':'↩️ Deleted order return'};
 function renderStockHist(){
   var el=document.getElementById('shist');if(!el)return;
   var ks=Object.keys(STOCKHIST).sort(function(a,b){return (STOCKHIST[b].at||0)-(STOCKHIST[a].at||0)}).slice(0,60);
   el.innerHTML=ks.length?'<table class="tbl"><tr><th>সময়</th><th>Type</th><th>Product</th><th>Qty</th><th>আগে → পরে</th><th>Invoice / Note</th><th>কে</th></tr>'
     +ks.map(function(k){var h=STOCKHIST[k];return '<tr><td>'+tstr(h.at)+'</td><td>'+esc(HISTLBL[h.type]||h.type)+'</td><td><b>'+esc(h.code||'')+'</b> '+esc(h.name)+'</td><td class="'+(h.qty<0?'low':'')+'"><b>'+(h.qty>0?'+':'')+fmtNum(h.qty)+' ctn</b></td><td>'+fmtNum(h.before)+' → '+fmtNum(h.after)+'</td><td>'+esc(h.invoice||h.note||'')+'</td><td class="muted">'+esc(h.by||'')+'</td></tr>'}).join('')+'</table>'
     :'<p class="muted">Stock history নাই</p>';
+}
+/* ---------- v6.9 orphan stock return ----------
+   Order permanent delete হয়ে গেলে (v6.8-এর আগের bug) order আর থাকে না,
+   কিন্তু কাটা stock ফেরত আসে না — stock 99-এ আটকে থাকে। Panel নিজেই
+   stock history দেখে সেই কাটা qty ফেরত দেবে: history-তে Order type-এ
+   minus আছে, orderটা orders-এ নাই, আর ফেরতের entry-ও নাই।
+   Grace 10 minute: সদ্য order-এর node এক মুহূর্ত load না হলে ভুল ফেরত যাবে না। */
+var ORPHAN_GRACE_MS=10*60*1000;
+var _ordersLoaded=false,_productsLoaded=false,_histLoaded=false;
+var _orphanBusy={},_orphanReturnedSession={};
+function orphanStockReturns(hist,orders,now,graceMs){
+  var existing={};
+  Object.keys(orders||{}).forEach(function(k){existing[k]=1;var o=orders[k];if(o&&o.invoice)existing[o.invoice]=1});
+  var counted={order:1,'cancel-return':1,'delete-return':1,'edit-adjust':1,'orphan-return':1};
+  var groups={};
+  Object.keys(hist||{}).forEach(function(k){
+    var h=hist[k];if(!h||!h.invoice||!counted[h.type])return;
+    if(h.type=='orphan-return'&&h.orphanState&&h.orphanState!='done')return; /* claim চলছে, qty এখনো 0 */
+    var pid=(h.productId!=null&&h.productId!=='')?String(h.productId):('code:'+(h.code||h.name||''));
+    var gk=h.invoice+'|'+pid;
+    if(!groups[gk])groups[gk]={invoice:h.invoice,productId:(h.productId!=null&&h.productId!=='')?h.productId:null,
+      code:h.code||'',name:h.name||'',net:0,lastAt:0,hasOrderDeduction:false};
+    var g=groups[gk];
+    g.net=Math.round((g.net-(Number(h.qty)||0))*1e6)/1e6; /* minus qty = কাটা, plus = ফেরত */
+    if(h.type=='order'&&(Number(h.qty)||0)<0)g.hasOrderDeduction=true;
+    if((Number(h.at)||0)>g.lastAt)g.lastAt=Number(h.at)||0;
+    if(!g.code&&h.code)g.code=h.code;
+    if(!g.name&&h.name)g.name=h.name;
+  });
+  var out=[];
+  Object.keys(groups).forEach(function(gk){
+    var g=groups[gk];
+    if(existing[g.invoice])return;            /* order আছে — পুরনো logic-ই দেখবে */
+    if(!g.hasOrderDeduction||!(g.net>0))return; /* ফেরত বাকি নাই */
+    if(g.lastAt>(now-graceMs))return;          /* grace period — এখনো না */
+    out.push({invoice:g.invoice,productId:g.productId,code:g.code,name:g.name,qty:g.net,lastAt:g.lastAt});
+  });
+  return out;
+}
+function orphanClaimKey(r){
+  var raw=r.invoice+'|'+(r.productId!=null?r.productId:('code:'+(r.code||r.name)))+'|'+r.qty;
+  var hash=5381;for(var i=0;i<raw.length;i++)hash=((hash<<5)+hash+raw.charCodeAt(i))>>>0;
+  return 'orphan_'+hash.toString(36)+'_'+String(r.invoice).replace(/[^A-Za-z0-9_-]/g,'_');
+}
+function renderOrphanNotice(){
+  var invs=Object.keys(_orphanReturnedSession);
+  var html=invs.length?'<div class="alert ok">✅ Deleted order-এর stock ফেরত দেওয়া হয়েছে: <b>'+invs.map(esc).join(', ')+'</b> — Stock History-তে +qty লাইন দেখো।</div>':'';
+  ['orphanNoticeOrders','orphanNoticeStock'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML=html});
+}
+function healOrphanStock(){
+  if(!ME||!_ordersLoaded||!_productsLoaded||!_histLoaded||!PRODUCTS)return;
+  var list=orphanStockReturns(STOCKHIST,ORDERS,Date.now(),ORPHAN_GRACE_MS);
+  list.forEach(function(r){
+    var key=orphanClaimKey(r);
+    if(_orphanBusy[key])return;
+    _orphanBusy[key]=true;
+    /* deterministic history key-তে atomic claim: দুই panel/refresh-এ দ্বিগুণ ফেরত হবে না */
+    ref('stockHistory/'+key).transaction(function(cur){
+      if(cur)return; /* আগেই claim/return হয়ে গেছে */
+      return {at:Date.now(),by:(ME&&ME.email)||'',productId:r.productId,code:r.code||'',name:r.name||'',
+        type:'orphan-return',qty:0,before:0,after:0,invoice:r.invoice,
+        note:'Return — deleted order '+r.invoice+' stock back',orphanState:'claimed',orphanQty:r.qty};
+    }).then(function(res){
+      if(!res.committed){_orphanBusy[key]=false;return}
+      var p=null;
+      if(r.productId!=null&&PRODUCTS[String(r.productId)])p=productList().filter(function(x){return String(x.id)==String(r.productId)})[0];
+      if(!p&&r.code)p=productList().filter(function(x){return x.code&&x.code==r.code})[0];
+      if(!p&&r.name)p=productList().filter(function(x){return x.name==r.name})[0];
+      if(!p){ /* product নাই — skip, claim-এ note থাকবে, বারবার চেষ্টা হবে না */
+        return ref('stockHistory/'+key).update({orphanState:'skipped-no-product',
+          note:'Return skipped — product পাওয়া যায় নাই ('+(r.code||r.name||r.productId)+'), deleted order '+r.invoice})
+          .then(function(){_orphanBusy[key]=false}).catch(function(){_orphanBusy[key]=false});
+      }
+      var beforeVal=null;
+      return ref('products/'+p.id+'/stock').transaction(function(cur){
+        var c=(cur==null?(p?p.stock:0):Number(cur)||0);beforeVal=c;
+        return Math.round(Math.max(0,c+r.qty)*1e6)/1e6;
+      }).then(function(sres){
+        var after=Number(sres.snapshot.val())||0;
+        return ref('stockHistory/'+key).update({at:Date.now(),productId:p.id,code:p.code||r.code||'',name:p.name||r.name||'',
+          qty:r.qty,before:beforeVal==null?Math.max(0,after-r.qty):beforeVal,after:after,orphanState:'done'});
+      }).then(function(){
+        _orphanBusy[key]=false;
+        _orphanReturnedSession[r.invoice]=true;renderOrphanNotice();
+      }).catch(function(){
+        /* stock ফেরত fail — claim মুছে দাও, পরে আবার চেষ্টা হবে */
+        ref('stockHistory/'+key).remove().catch(function(){});
+        _orphanBusy[key]=false;
+      });
+    }).catch(function(){_orphanBusy[key]=false});
+  });
 }
 /* order -> stock: panel reconcile (order/cancel/edit সব) */
 var _reconBusy={},_reconRetryAt={};
